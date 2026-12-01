@@ -1,0 +1,159 @@
+# Estándar de capas para los planos de entrega (propuesta v0.1 - 2026-12-01)
+# Fuente: capas realmente usadas en las entregas de EST-0377, EST-0381 y EST-0386.
+#
+# REGLAS
+# 1. Las capas que exporta CYPECAD (ALZ_*, ARM_*, CIM_*, ESC_*, SEC*, PIL*, VIG_*, ZAP_*,
+#    COLUMNA_*, ALZADO_*, CARGCIM, TABLAS, RECUAD_*) NO se renombran ni se cambian:
+#    son parte del diseño (regla de integridad). Lo que se copia o mueve de CYPE
+#    conserva su capa original.
+# 2. Todo lo que dibuja un agente va SOLO en las capas de este catálogo, y cada
+#    agente solo puede escribir en las capas que tiene asignadas.
+# 3. Todas las cotas van en ACOTA, sin excepción.
+# 4. Al final se purgan las capas, bloques y estilos sin uso del DWG GENERADO.
+#    Nunca se purgan ni se modifican los DWG ya entregados ni los exportados por CYPE.
+#
+# Campos: color (ACI), tipo_linea, grosor (mm; null = PorCapa/Default),
+#         origen (existente = ya la usas; nueva = propuesta), agentes, uso.
+
+capas:
+  ACOTA:
+    color: 1
+    tipo_linea: Continuous
+    grosor: 0.05
+    origen: existente
+    agentes: [cotas_cimentacion, ejes, plantas_placa]
+    uso: Todas las cotas. Estilos "50 - 10" (general), "50 - 10 - VIGUETAS" (viguetas, texto 0.075) y "COTA EJES".
+
+  ACHURADO FUERTE:
+    color: 251
+    tipo_linea: Continuous
+    grosor: 0.15
+    origen: existente
+    agentes: [zapatas]
+    uso: Achurado de zapatas, patrón AR-CONC a escala 0.003, una zapata por achurado.
+
+  ACHURADO SUAVE:
+    color: 253
+    tipo_linea: Continuous
+    grosor: null
+    origen: existente
+    agentes: []
+    uso: Achurados suaves de detalles (sin agente asignado por ahora).
+
+  ZAPATAS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: null
+    origen: existente
+    agentes: [zapatas]
+    uso: Contorno cerrado de la zapata (rectángulo o cuadrado) completado a partir de ZAP_CONTORNO de CYPE.
+
+  ejes:
+    color: 10
+    tipo_linea: HIDDEN
+    grosor: null
+    origen: existente
+    agentes: [ejes]
+    uso: Línea de eje por columnas; si hay desfase se deja el eje que pase por más columnas.
+
+  C-COTAS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: null
+    origen: existente
+    agentes: [ejes]
+    uso: Círculo del nombre del eje, arriba/abajo e izquierda/derecha.
+
+  EJES-TEXTO:
+    color: 3
+    tipo_linea: Continuous
+    grosor: null
+    origen: nueva
+    agentes: [ejes]
+    uso: Letra o número del eje dentro del círculo (hoy va mezclado en TEXTO).
+
+  VIGUETAS:
+    color: 140
+    tipo_linea: Continuous
+    grosor: null
+    origen: nueva
+    agentes: [plantas_placa]
+    uso: Líneas de las viguetas de la placa aligerada (hoy no tienen capa propia). Color por confirmar.
+
+  VIGUETAS-TEXTO:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    origen: nueva
+    agentes: [plantas_placa]
+    uso: Rótulo de vigueta, p. ej. "VTA4 (0.10CX0.45)" (hoy va en TEXTO).
+
+  TITULO:
+    color: 40
+    tipo_linea: Continuous
+    grosor: null
+    origen: existente
+    agentes: [plantas_placa, despiece_zapatas, despiece_vcim]
+    uso: Títulos de planta y despiece ("PLANTA ESTRUCTURAL / N+3.90 / 1:50") con el mismo tamaño y estilo actuales.
+
+  CUADRO-ESPECIFICACIONES:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    origen: nueva
+    agentes: [cuadro_especificaciones]
+    uso: Cuadro "PARAMETROS DE DISEÑO / MATERIALES / NORMAS" con datos tomados de la memoria de cálculo.
+
+  TEXTO:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    origen: existente
+    agentes: []
+    uso: Notas generales que no pertenecen a otra capa.
+
+  MALLAS DE REF:
+    color: 170
+    tipo_linea: Continuous
+    grosor: 0.30
+    origen: existente
+    agentes: []
+    uso: Malla del detalle de losa de contrapiso.
+
+  ROTULO:
+    color: 6
+    tipo_linea: Continuous
+    grosor: null
+    origen: existente
+    agentes: [rotulos]
+    uso: Rótulo y casillas (fecha, versión, código, contenido, geotecnista, diseñador, proyecto, número de hoja).
+
+  ROTULO-BORDE:
+    color: 3
+    tipo_linea: Continuous
+    grosor: null
+    origen: existente
+    agentes: [rotulos]
+    uso: Marco de la hoja A1 (841 x 594).
+
+  IA-REVISAR:
+    color: 1
+    tipo_linea: Continuous
+    grosor: null
+    no_imprimir: true
+    origen: nueva
+    agentes: [todos]
+    uso: Marcas que deja un agente donde necesita revisión humana. No se imprime; el revisor maestro las lista en el reporte.
+
+  Defpoints:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    origen: sistema
+    agentes: []
+    uso: Capa de sistema de AutoCAD (puntos de definición de cotas).
+
+# Capas que hoy aparecen en las entregas y NO pasan al estándar: vienen de planos
+# arquitectónicos o plantillas antiguas (I-FURN, A-DETL-GENF, PDF_*, PDF5_*, *_Pluma_N*,
+# arboles, amoblamiento, CAJAS, TUBERIA, etc.). De las ~800 capas de cada entrega,
+# solo unas 85 son de CYPE y unas 20 son tuyas de verdad.

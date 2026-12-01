@@ -1,0 +1,29 @@
+# Claves y configuración local de cada equipo
+.env
+config/local.yaml
+
+# Entorno virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Planos y salidas: nunca se suben archivos de proyectos de clientes
+*.dwg
+*.DWG
+*.dxf
+*.DXF
+*.bak
+*.dwl
+*.dwl2
+salidas/
+tmp/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+*.log
