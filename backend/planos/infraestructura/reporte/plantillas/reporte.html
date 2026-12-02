@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte $codigo</title>
+<style>$estilos</style>
+</head>
+<body>
+<header>
+  <h1>Reporte de armado de planos · $codigo</h1>
+  <p class="meta">$carpeta<br>Inicio $inicio · Fin $fin</p>
+  <div class="resumen">
+    <div class="tarjeta $clase_integridad"><span>Integridad CYPE</span><b>$integridad</b></div>
+    <div class="tarjeta"><span>Errores</span><b>$errores</b></div>
+    <div class="tarjeta"><span>Avisos</span><b>$avisos</b></div>
+  </div>
+</header>
+<main>
+  <section><h2>Agentes</h2>
+    <table><thead><tr><th>Agente</th><th>Tarea</th><th>Estado</th><th>Tiempo</th></tr></thead><tbody>$filas_agentes</tbody></table>
+  </section>
+  <section><h2>Hojas</h2>
+    <table><thead><tr><th>Hoja</th><th>Contenido</th><th>Doble firma</th></tr></thead><tbody>$hojas</tbody></table>
+  </section>
+  <section><h2>Hallazgos</h2><ul class="hallazgos">$hallazgos</ul></section>
+  <section><h2>Archivos generados</h2><ul>$archivos</ul></section>
+</main>
+</body>
+</html>

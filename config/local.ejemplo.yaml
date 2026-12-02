@@ -1,0 +1,5 @@
+# Copiar como config/local.yaml (no se sube a git) y ajustar a cada PC.
+accoreconsole: 'C:\Program Files\Autodesk\AutoCAD 2021\accoreconsole.exe'
+# carpeta_cache: 'C:\Users\<usuario>\AppData\Local\PlanosCype\cache'
+subcarpeta_salida: PLANOS-IA
+puerto: 8766

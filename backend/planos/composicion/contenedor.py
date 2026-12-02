@@ -1,0 +1,113 @@
+from __future__ import annotations
+
+import os
+from datetime import datetime
+
+from planos.agentes.agente_compaginador import AgenteCompaginador
+from planos.agentes.agente_cotas_cimentacion import AgenteCotasCimentacion
+from planos.agentes.agente_cuadro_especificaciones import AgenteCuadroEspecificaciones
+from planos.agentes.agente_despiece_vcim import AgenteDespieceVcim
+from planos.agentes.agente_despiece_zapatas import AgenteDespieceZapatas
+from planos.agentes.agente_diagramador_vigas import AgenteDiagramadorVigas
+from planos.agentes.agente_ejes import AgenteEjes
+from planos.agentes.agente_inventario import AgenteInventario
+from planos.agentes.agente_memoria import AgenteMemoria
+from planos.agentes.agente_placa_aligerada import AgentePlacaAligerada
+from planos.agentes.agente_planta_cimentacion import AgentePlantaCimentacion
+from planos.agentes.agente_plantas import AgentePlantas
+from planos.agentes.agente_revisor_maestro import AgenteRevisorMaestro
+from planos.agentes.agente_rotulos import AgenteRotulos
+from planos.agentes.agente_titulos import AgenteTitulos
+from planos.agentes.agente_vigas_cimentacion import AgenteVigasCimentacion
+from planos.agentes.agente_zapatas import AgenteZapatas
+from planos.casos_uso.analizar_proyecto import AnalizarProyecto
+from planos.casos_uso.generar_planos import GenerarPlanos
+from planos.composicion.ajustes_locales import AjustesLocales
+from planos.core.contratos.i_agente import IAgente
+from planos.core.contratos.i_conversor_dwg import IConversorDwg
+from planos.core.contratos.i_notificador import INotificador
+from planos.core.modelos.configuracion import Configuracion
+from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
+from planos.core.modelos.datos_proyecto import DatosProyecto
+from planos.core.modelos.parametros_placa import ParametrosPlaca
+from planos.infraestructura.archivos.explorador_proyecto_fs import ExploradorProyectoFs
+from planos.infraestructura.autocad.conversor_accoreconsole import ConversorAccoreconsole
+from planos.infraestructura.configuracion.repositorio_configuracion_yaml import RepositorioConfiguracionYaml
+from planos.infraestructura.dibujo.fabrica_documentos_ezdxf import FabricaDocumentosEzdxf
+from planos.infraestructura.geometria.geometria_paneles_shapely import GeometriaPanelesShapely
+from planos.infraestructura.memoria.lector_memoria_pdf import LectorMemoriaPdf
+from planos.infraestructura.reporte.escritor_reporte_compuesto import EscritorReporteCompuesto
+from planos.infraestructura.reporte.escritor_reporte_html import EscritorReporteHtml
+from planos.infraestructura.reporte.escritor_reporte_json import EscritorReporteJson
+
+
+class Contenedor:
+    """Arma el grafo de objetos. El orden de los agentes es el orden del proceso del usuario."""
+
+    def __init__(self, raiz_repo: str) -> None:
+        self.raiz = raiz_repo
+        self.ajustes = AjustesLocales.cargar(os.path.join(raiz_repo, "config", "local.yaml"))
+        self.configuracion: Configuracion = RepositorioConfiguracionYaml(
+            os.path.join(raiz_repo, "config", "catalogos")
+        ).cargar()
+        self.fabrica = FabricaDocumentosEzdxf()
+        self.explorador = ExploradorProyectoFs()
+        self.conversor: IConversorDwg | None = (
+            ConversorAccoreconsole(self.ajustes.accoreconsole) if os.path.isfile(self.ajustes.accoreconsole) else None
+        )
+
+    def agentes(self) -> list[IAgente]:
+        if self.conversor is None:
+            raise RuntimeError(f"No se encontró AutoCAD (accoreconsole) en {self.ajustes.accoreconsole}")
+        return [
+            AgenteInventario(self.conversor, self.fabrica),
+            AgenteMemoria(LectorMemoriaPdf()),
+            AgentePlantaCimentacion(),
+            AgenteVigasCimentacion(),
+            AgenteZapatas(),
+            AgenteCotasCimentacion(),
+            AgentePlantas(),
+            AgentePlacaAligerada(GeometriaPanelesShapely()),
+            AgenteEjes(),
+            AgenteTitulos(),
+            AgenteDespieceZapatas(),
+            AgenteDespieceVcim(),
+            AgenteDiagramadorVigas(),
+            AgenteCuadroEspecificaciones(),
+            AgenteCompaginador(),
+            AgenteRotulos(),
+            AgenteRevisorMaestro(),
+        ]
+
+    def analizar(self) -> AnalizarProyecto:
+        if self.conversor is None:
+            raise RuntimeError(f"No se encontró AutoCAD (accoreconsole) en {self.ajustes.accoreconsole}")
+        return AnalizarProyecto(
+            self.explorador,
+            self.fabrica,
+            AgenteInventario(self.conversor, self.fabrica),
+            self.configuracion,
+            self.ajustes.carpeta_cache,
+        )
+
+    def generar(self, notificador: INotificador) -> GenerarPlanos:
+        escritor = EscritorReporteCompuesto([EscritorReporteJson(), EscritorReporteHtml()])
+        return GenerarPlanos(self.agentes()[1:], self.fabrica, self.conversor, escritor, notificador)
+
+    def contexto(
+        self, ctx_analisis: ContextoEjecucion, datos: DatosProyecto, placas: dict[str, ParametrosPlaca]
+    ) -> ContextoEjecucion:
+        """Contexto de generación que reutiliza el inventario ya hecho en el análisis."""
+        sello = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+        salida = os.path.join(ctx_analisis.proyecto.carpeta, self.ajustes.subcarpeta_salida, sello)
+        return ContextoEjecucion(
+            proyecto=ctx_analisis.proyecto,
+            datos=datos,
+            configuracion=self.configuracion,
+            carpeta_trabajo=ctx_analisis.carpeta_trabajo,
+            carpeta_salida=salida,
+            salida=self.fabrica.nuevo("salida"),
+            placas=placas,
+            fuentes=list(ctx_analisis.fuentes),
+            documentos_fuente=dict(ctx_analisis.documentos_fuente),
+        )

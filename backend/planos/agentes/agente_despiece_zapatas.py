@@ -1,0 +1,74 @@
+from __future__ import annotations
+
+from planos.agentes.agente_base import AgenteBase
+from planos.core.modelos.bloque import Bloque
+from planos.core.modelos.caja import Caja
+from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
+from planos.core.modelos.resultado_agente import ResultadoAgente
+from planos.core.modelos.transformacion import Transformacion
+from planos.core.servicios.asignador_por_etiquetas import AsignadorPorEtiquetas
+from planos.core.servicios.ordenador_nombres import OrdenadorNombres
+from planos.core.tipos.severidad import Severidad
+from planos.core.tipos.tipo_bloque import TipoBloque
+
+
+class AgenteDespieceZapatas(AgenteBase):
+    """Separa el despiece de cada zapata (como un todo, sin desarmarlo) y lo entrega ordenado
+    por número; el compaginador los acomoda para que ocupen el menor espacio."""
+
+    nombre = "despiece_zapatas"
+    descripcion = "Separa y ordena el despiece de cada zapata"
+
+    def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
+        planta = next(iter(ctx.bloques_de(TipoBloque.PLANTA_CIMENTACION)), None)
+        if planta is None:
+            res.agregar(Severidad.AVISO, "No hay marco de cimentación con despieces")
+            return False
+        cype = ctx.configuracion.cype
+        fuente = ctx.documentos_fuente[planta.marco_origen.split("#")[0]]
+        marco = next(m for f in ctx.fuentes for m in f.marcos if m.clave == planta.marco_origen)
+        entidades = fuente.entidades(ids=marco.ids)
+        nucleo = [e.caja for e in entidades if e.capa in (cype.capa_contorno_zapata, cype.capa_columna) and e.caja]
+        region_planta = Caja.union(nucleo).ampliada(0.4)
+        despiece = [
+            e for e in entidades
+            if e.caja is not None
+            and not cype.es_mobiliario(e.capa)
+            and (e.capa.startswith(cype.prefijos_despiece_cimentacion) or not region_planta.contiene_punto(e.caja.centro))
+        ]
+        textos = [e for e in despiece if e.capa == cype.capa_referencia_cimentacion and e.tipo.es_texto and e.puntos]
+        if not textos:
+            res.agregar(Severidad.AVISO, "El marco de cimentación no trae despieces de zapatas")
+            return False
+        etiquetas = [(e.texto_plano, e.puntos[0]) for e in textos]
+        grupos, sin_asignar, problemas = AsignadorPorEtiquetas().asignar(etiquetas, despiece, [e.id for e in textos])
+        for p in problemas:
+            res.agregar(Severidad.ERROR, p)
+        if sin_asignar:
+            res.agregar(Severidad.ERROR, f"{len(sin_asignar)} entidades del despiece no se pudieron asignar a ninguna zapata",
+                        "No se omite nada en silencio: revisar el marco de cimentación")
+        orden = OrdenadorNombres()
+        for g in sorted(grupos, key=lambda g: orden.clave(g.etiqueta)):
+            if not g.ids:
+                res.agregar(Severidad.ERROR, f"La etiqueta {g.etiqueta} no tiene dibujo de despiece")
+                continue
+            caja = fuente.caja_de(g.ids)
+            x0 = ctx.nueva_zona_trabajo(caja.ancho)
+            t = Transformacion.traslacion(x0 - caja.xmin, -caja.ymin)
+            nuevos = ctx.salida.importar(fuente, g.ids, t)
+            ctx.bloques.append(Bloque(
+                id=f"despiece_{g.etiqueta}", tipo=TipoBloque.DESPIECE_ZAPATA, ids=nuevos, caja=ctx.salida.caja_de(nuevos),
+                etiqueta=g.etiqueta, orden=orden.clave(g.etiqueta), piso=0, marco_origen=marco.clave,
+                transformacion=t, grupo="zapatas",
+            ))
+        nombres_despiece = {g.etiqueta for g in grupos}
+        nombres_planta = {n for z in ctx.zapatas for n in z.etiqueta.split("=")}
+        if ctx.zapatas and nombres_despiece != nombres_planta:
+            res.agregar(
+                Severidad.AVISO,
+                "Las zapatas de la planta y las de los despieces no coinciden",
+                f"solo en planta: {sorted(nombres_planta - nombres_despiece)}; solo en despiece: {sorted(nombres_despiece - nombres_planta)}",
+            )
+        res.metricas["despieces"] = len(grupos)
+        res.agregar(Severidad.INFO, f"{len(grupos)} despieces de zapata en orden: " + ", ".join(sorted(nombres_despiece, key=orden.clave)))
+        return True

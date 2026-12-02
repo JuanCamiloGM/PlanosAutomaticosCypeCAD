@@ -1,4 +1,4 @@
-# Estándar de capas para los planos de entrega (propuesta v0.1 - 2026-12-01)
+# Estándar de capas para los planos de entrega (v0.2 - 2026-12-01)
 # Fuente: capas realmente usadas en las entregas de EST-0377, EST-0381 y EST-0386.
 #
 # REGLAS
@@ -21,7 +21,7 @@ capas:
     tipo_linea: Continuous
     grosor: 0.05
     origen: existente
-    agentes: [cotas_cimentacion, ejes, plantas_placa]
+    agentes: [cotas_cimentacion, ejes, placa_aligerada]
     uso: Todas las cotas. Estilos "50 - 10" (general), "50 - 10 - VIGUETAS" (viguetas, texto 0.075) y "COTA EJES".
 
   ACHURADO FUERTE:
@@ -77,7 +77,7 @@ capas:
     tipo_linea: Continuous
     grosor: null
     origen: nueva
-    agentes: [plantas_placa]
+    agentes: [placa_aligerada]
     uso: Líneas de las viguetas de la placa aligerada (hoy no tienen capa propia). Color por confirmar.
 
   VIGUETAS-TEXTO:
@@ -85,7 +85,7 @@ capas:
     tipo_linea: Continuous
     grosor: null
     origen: nueva
-    agentes: [plantas_placa]
+    agentes: [placa_aligerada]
     uso: Rótulo de vigueta, p. ej. "VTA4 (0.10CX0.45)" (hoy va en TEXTO).
 
   TITULO:
@@ -93,7 +93,7 @@ capas:
     tipo_linea: Continuous
     grosor: null
     origen: existente
-    agentes: [plantas_placa, despiece_zapatas, despiece_vcim]
+    agentes: [titulos]
     uso: Títulos de planta y despiece ("PLANTA ESTRUCTURAL / N+3.90 / 1:50") con el mismo tamaño y estilo actuales.
 
   CUADRO-ESPECIFICACIONES:

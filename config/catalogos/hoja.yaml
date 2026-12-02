@@ -1,0 +1,36 @@
+# Hoja de presentación en el espacio modelo (A1 a 1:50, igual a las entregas).
+hoja:
+  ancho_papel: 43.0
+  alto_papel: 30.5
+  margen_marco: 1.25
+  alto_rotulo: 2.2
+  margen_interno: 0.6
+  separacion_bloques: 0.8
+  origen_x: 0.0
+  origen_y: 0.0
+  reserva_columnas_alto: 8.0   # mínimo; si sobra espacio en la hoja de la planta, se usa todo
+
+ejes:
+  tolerancia_agrupacion: 0.06
+  radio_burbuja: 0.25
+  altura_texto: 0.25
+  estilo_texto: "50-24"
+  prolongacion: 1.2
+  separacion_cota: 0.45
+  numeros_de_abajo_hacia_arriba: true
+  min_columnas: 1
+
+zapatas:
+  patron_achurado: AR-CONC
+  escala_achurado: 0.003
+  tolerancia_colinealidad: 0.002
+  tolerancia_agrupacion: 0.05
+  tolerancia_cuadrada: 0.005
+  desfase_cota: 0.3
+
+titulos:
+  estilo: "50-16"
+  altura_planta: 0.25
+  altura_cimentacion: 0.15
+  factor_espaciado: 0.9
+  separacion_debajo: 1.0

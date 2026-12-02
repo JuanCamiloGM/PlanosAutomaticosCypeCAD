@@ -1,0 +1,30 @@
+# Estilos de texto y de cota (medidos en las entregas EST-0377/0381; unidades de dibujo = metros).
+
+estilos_texto:
+  "50-10":   {fuente: arial.ttf, altura: 0.0}
+  "50-11":   {fuente: arial.ttf, altura: 0.0}
+  "50-12.5": {fuente: arial.ttf, altura: 0.0}
+  "50-16":   {fuente: arial.ttf, altura: 0.0}
+  "50-24":   {fuente: arial.ttf, altura: 0.0}
+  "50ejes":  {fuente: arial.ttf, altura: 0.0}
+
+estilos_cota:
+  "50 - 10":
+    estilo_texto: "50-10"
+    variables: {dimtxt: 0.1, dimasz: 0.07, dimexe: 0.025, dimexo: 0.07, dimdec: 2, dimgap: 0.0,
+                dimclrt: 7, dimtih: 0, dimtoh: 0, dimtofl: 1, dimzin: 1, dimdsep: 46}
+  "50 - 10 - VIGUETAS":
+    estilo_texto: "50-10"
+    variables: {dimtxt: 0.075, dimasz: 0.025, dimexe: 0.025, dimexo: 0.07, dimdec: 2, dimgap: 0.0,
+                dimclrt: 7, dimtih: 0, dimtoh: 0, dimtofl: 1, dimzin: 1, dimse1: 1, dimse2: 1, dimdsep: 46,
+                dimblk: "_ORIGIN"}
+  "COTA EJES":
+    estilo_texto: "50ejes"
+    variables: {dimtxt: 0.13, dimasz: 0.065, dimexe: 0.03, dimexo: 0.03, dimdec: 2, dimgap: 0.01,
+                dimclrt: 7, dimtih: 0, dimtoh: 0, dimtofl: 1, dimzin: 1, dimdsep: 46, dimblk: "_ORIGIN2"}
+
+usos:
+  cota_general: "50 - 10"
+  cota_viguetas: "50 - 10 - VIGUETAS"
+  cota_ejes: "COTA EJES"
+  capa_cotas: ACOTA

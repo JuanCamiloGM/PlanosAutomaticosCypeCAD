@@ -1,0 +1,15 @@
+# Rótulo medido en EST-0377 (coordenadas relativas a la esquina inferior izquierda del marco
+# interior; metros de dibujo). Las casillas se dibujan de derecha a izquierda; si la hoja no
+# lleva doble firma, se omite la casilla del geotecnista y el resto se corre a la derecha.
+alto: 2.193
+borde_casilla: 0.15
+altura_titulo: 0.15
+altura_valor: 0.15
+altura_lista: 0.125
+estilo: "50-12.5"
+casillas:
+  - {clave: fecha_version, ancho: 4.987}
+  - {clave: contenido, ancho: 4.988}
+  - {clave: geotecnista, ancho: 5.062, solo_doble_firma: true}
+  - {clave: disenador, ancho: 5.063}
+  - {clave: proyecto, ancho: 4.987}

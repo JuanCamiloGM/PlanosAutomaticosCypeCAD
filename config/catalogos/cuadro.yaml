@@ -1,0 +1,43 @@
+# Cuadro de especificaciones. 'campo' es la clave que entrega el lector de la memoria.
+# Si el campo no está en la memoria, la celda queda "PENDIENTE" y sale en el reporte.
+titulo_parametros: "PARAMETROS DE DISEÑO"
+parametros:
+  - {etiqueta: "Aa", campo: Aa}
+  - {etiqueta: "Av", campo: Av}
+  - {etiqueta: "Perfil de suelo", campo: perfil_suelo}
+  - {etiqueta: "Fa", campo: Fa}
+  - {etiqueta: "Fv", campo: Fv}
+  - {etiqueta: "Grupo de uso", campo: grupo_uso}
+  - {etiqueta: "Coeficiente de importancia I", campo: coef_importancia}
+  - {etiqueta: "Zona de amenaza sismica", campo: zona_amenaza}
+  - {etiqueta: "Sistema estructural", campo: sistema_estructural}
+  - {etiqueta: "Carga viva de entre piso (KN/m²)", campo: carga_viva_entrepiso}
+  - {etiqueta: "Carga muerta de entre piso (KN/m²)", campo: carga_muerta_entrepiso}
+  - {etiqueta: "Carga viva de cubierta (KN/m²)", campo: carga_viva_cubierta}
+  - {etiqueta: "Carga muerta de cubierta (KN/m²)", campo: carga_muerta_cubierta}
+  - {etiqueta: "Nivel de terreno", campo: nivel_terreno}
+  - {etiqueta: "Grado de desempeño de los elementos no estructurales", campo: grado_desempeno}
+  - {etiqueta: "Capacidad admisible del suelo (ton/m²)", campo: capacidad_admisible}
+  - {etiqueta: "Profundidad de cimentacion (m)", campo: profundidad_cimentacion}
+titulo_materiales: "MATERIALES"
+concreto:
+  - {etiqueta: "Columnas", campo: fc_columnas}
+  - {etiqueta: "Vigas", campo: fc_vigas}
+  - {etiqueta: "Zapatas", campo: fc_cimentacion}
+  - {etiqueta: "Placas", campo: fc_placas}
+acero:
+  - {etiqueta: "Acero de refuerzo corrugado ASTM A706 Grado 60", campo: fy_longitudinal, si_falta: "PENDIENTE"}
+  - {etiqueta: "Acero estructural tipo PTE conformado en frío ASTM A500 Grado C", campo: acero_pte, si_falta: "No aplica"}
+  - {etiqueta: "Acero estructural ASTM A572 Grado 50", campo: acero_a572, si_falta: "No aplica"}
+  - {etiqueta: "Acero para perfiles de cubierta tipo PHRC grado 50", campo: acero_phrc, si_falta: "No aplica"}
+  - {etiqueta: "Acero al carbono galvanizado grado 40", campo: acero_galvanizado, si_falta: "No aplica"}
+titulo_normas: "NORMAS NTC Y NOTAS COMPLEMENTARIAS"
+normas:
+  - "El concreto premezclado debe mezclarse y entregarse de acuerdo con los requisitos de la NTC 3318 (ASTM C94M) o NTC 4027 (ASTM C685M)."
+  - "El manejo, la dosificación y el mezclado de los materiales deben cumplir con las disposiciones aplicables de la NTC 3318 (ASTM C94M)."
+  - "Las barras de refuerzo corrugado deben ser de acero de baja aleación que cumplan con la NTC 2289 (ASTM A706 Grado 60), con límite de fluencia Fy = 420 MPa."
+  - "Los procedimientos de fabricación, soldadura e instalación del acero estructural deberán cumplir con las disposiciones aplicables de la NSR-10."
+ancho: 6.3
+alto_fila: 0.2
+altura_texto: 0.1
+estilo: "50-10"
