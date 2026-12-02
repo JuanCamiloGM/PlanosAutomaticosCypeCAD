@@ -31,6 +31,9 @@ class AgenteEjes(AgenteBase):
         if not plantas:
             res.agregar(Severidad.AVISO, "No hay plantas para poner ejes")
             return False
+        if ctx.numeracion_ejes is None:
+            res.agregar(Severidad.AVISO, "No se indicó la numeración de los ejes (letras/números y sentido): no se dibujan")
+            return False
         cfg = ctx.configuracion
         self._preparar_capas(ctx, "ejes", "C-COTAS", "EJES-TEXTO", cfg.capa_cotas)
         ctx.salida.asegurar_estilo_texto(cfg.estilos_texto[cfg.ejes.estilo_texto])
@@ -54,13 +57,14 @@ class AgenteEjes(AgenteBase):
             for n, c in columnas[b.id].items():
                 globales.setdefault(n, c.desplazada(*t))
         detector = DetectorEjes(cfg.ejes)
-        ejes_globales = detector.detectar(list(globales.values()))
+        ejes_globales = detector.detectar(list(globales.values()), ctx.numeracion_ejes)
+        res.agregar(Severidad.INFO, "Numeración: " + ctx.numeracion_ejes.descripcion())
         for b in plantas:
             if b.id in desplaz:
                 dx, dy = desplaz[b.id]
                 propios = self._ejes_con_columnas(ejes_globales, columnas[b.id], dx, dy, cfg.ejes.tolerancia_agrupacion)
             else:
-                propios = detector.detectar(list(columnas[b.id].values()))
+                propios = detector.detectar(list(columnas[b.id].values()), ctx.numeracion_ejes)
             if not propios:
                 res.agregar(Severidad.AVISO, f"{b.etiqueta}: no tiene columnas para definir ejes")
                 continue
@@ -101,6 +105,7 @@ class AgenteEjes(AgenteBase):
         caja = b.caja
         r = ce.radio_burbuja
         verticales = sorted((e for e in ejes if e.orientacion is Orientacion.VERTICAL), key=lambda e: e.coordenada)
+        # Cotas: entre ejes consecutivos en el espacio (sin importar el sentido de la numeración).
         horizontales = sorted((e for e in ejes if e.orientacion is Orientacion.HORIZONTAL), key=lambda e: e.coordenada)
         y0, y1 = caja.ymin - ce.prolongacion, caja.ymax + ce.prolongacion
         x0, x1 = caja.xmin - ce.prolongacion, caja.xmax + ce.prolongacion

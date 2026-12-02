@@ -17,7 +17,7 @@ ejes:
   estilo_texto: "50-24"
   prolongacion: 1.2
   separacion_cota: 0.45
-  numeros_de_abajo_hacia_arriba: true
+  distancia_prima: 1.0      # ejes a menos de esta distancia se nombran con prima (1, 1')
   min_columnas: 1
 
 zapatas:

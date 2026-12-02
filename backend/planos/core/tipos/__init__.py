@@ -5,6 +5,7 @@ from planos.core.tipos.estado_agente import EstadoAgente
 from planos.core.tipos.forma_zapata import FormaZapata
 from planos.core.tipos.orientacion import Orientacion
 from planos.core.tipos.origen_entidad import OrigenEntidad
+from planos.core.tipos.sentido_numeracion import SentidoNumeracion
 from planos.core.tipos.severidad import Severidad
 from planos.core.tipos.tipo_bloque import TipoBloque
 from planos.core.tipos.tipo_entidad import TipoEntidad
@@ -16,6 +17,7 @@ __all__ = [
     "FormaZapata",
     "Orientacion",
     "OrigenEntidad",
+    "SentidoNumeracion",
     "Severidad",
     "TipoBloque",
     "TipoEntidad",

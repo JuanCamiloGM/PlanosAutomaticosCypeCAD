@@ -9,6 +9,7 @@ from planos.core.modelos.datos_proyecto import DatosProyecto
 from planos.core.modelos.eje import Eje
 from planos.core.modelos.fuente_cype import FuenteCype
 from planos.core.modelos.hoja import Hoja
+from planos.core.modelos.numeracion_ejes import NumeracionEjes
 from planos.core.modelos.parametros_diseno import ParametrosDiseno
 from planos.core.modelos.parametros_placa import ParametrosPlaca
 from planos.core.modelos.proyecto_localizado import ProyectoLocalizado
@@ -28,6 +29,7 @@ class ContextoEjecucion:
     carpeta_salida: str
     salida: IDocumentoDibujo
     placas: dict[str, ParametrosPlaca] = field(default_factory=dict)
+    numeracion_ejes: NumeracionEjes | None = None
     fuentes: list[FuenteCype] = field(default_factory=list)
     documentos_fuente: dict[str, IDocumentoDibujo] = field(default_factory=dict)
     bloques: list[Bloque] = field(default_factory=list)

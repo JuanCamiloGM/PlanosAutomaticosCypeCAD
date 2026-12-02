@@ -1,19 +1,11 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 
 from planos.core.modelos.caja import Caja
 from planos.core.modelos.entidad_dibujo import EntidadDibujo
 from planos.core.modelos.punto import Punto
 from planos.core.servicios.agrupador_proximidad import AgrupadorProximidad
-
-
-@dataclass
-class GrupoEtiquetado:
-    etiqueta: str
-    ancla: Punto
-    ids: list[str] = field(default_factory=list)
-    caja: Caja | None = None
+from planos.core.modelos.grupo_etiquetado import GrupoEtiquetado
 
 
 class AsignadorPorEtiquetas:

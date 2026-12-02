@@ -11,5 +11,5 @@ class ConfigEjes:
     estilo_texto: str = "50-24"
     prolongacion: float = 1.2
     separacion_cota: float = 0.45
-    numeros_de_abajo_hacia_arriba: bool = True
+    distancia_prima: float = 1.0
     min_columnas: int = 1

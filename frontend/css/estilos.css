@@ -1,0 +1,54 @@
+:root {
+  --fondo: #f4f5f7; --superficie: #ffffff; --texto: #1c2230; --suave: #5b6576; --borde: #d8dce3;
+  --acento: #1f5fbf; --acento-texto: #ffffff; --ok: #1d7a46; --aviso: #9a6700; --error: #b42318;
+  --radio: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #12151a; --superficie: #1a1f27; --texto: #e7eaf0; --suave: #9aa3b2; --borde: #2c333e;
+    --acento: #5b9bff; --acento-texto: #0b1220; --ok: #4cc38a; --aviso: #e3b341; --error: #ff7b72;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; background: var(--superficie); border-bottom: 1px solid var(--borde); }
+.barra h1 { font-size: 18px; margin: 0; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; display: grid; gap: 16px; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px 20px; }
+h2 { font-size: 16px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+.num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acento); color: var(--acento-texto); font-size: 13px; }
+.ayuda { color: var(--suave); margin: 0 0 12px; font-size: 13px; }
+.fila { display: flex; gap: 8px; flex-wrap: wrap; } .fila input { flex: 1 1 320px; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.ancho { grid-column: 1 / -1; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--suave); }
+input, textarea, select { font: inherit; color: var(--texto); background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; }
+input:invalid.tocado, select:invalid.tocado { border-color: var(--error); }
+fieldset { border: 1px solid var(--borde); border-radius: 8px; padding: 8px 12px; margin: 0; }
+legend { font-size: 13px; color: var(--suave); padding: 0 4px; }
+.opcion { display: flex; align-items: center; gap: 8px; color: var(--texto); font-size: 14px; padding: 3px 0; }
+button { font: inherit; border-radius: 8px; padding: 8px 18px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; }
+button.primario { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); font-weight: 600; }
+button:disabled { opacity: .55; cursor: wait; }
+.acciones { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+.error { color: var(--error); font-size: 13px; }
+.oculto { display: none !important; }
+.chip { font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--borde); color: var(--suave); }
+.chip.ok { color: var(--ok); border-color: var(--ok); } .chip.mal { color: var(--error); border-color: var(--error); }
+.placa { display: grid; grid-template-columns: 110px repeat(4, minmax(110px, 1fr)); gap: 8px; align-items: end; padding: 10px 0; border-top: 1px solid var(--borde); }
+.placa .nivel { font-weight: 600; display: flex; align-items: center; gap: 8px; color: var(--texto); }
+@media (max-width: 640px) { .placa { grid-template-columns: 1fr 1fr; } .placa .nivel { grid-column: 1 / -1; } }
+.lista-simple { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--suave); }
+.barra-progreso { height: 6px; background: var(--fondo); border-radius: 99px; overflow: hidden; margin: 6px 0 14px; }
+#relleno { height: 100%; width: 0; background: var(--acento); transition: width .3s; }
+.agentes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.agentes li { display: grid; grid-template-columns: 22px 170px 1fr; gap: 8px; font-size: 13px; align-items: baseline; }
+.agentes .nombre { font-weight: 600; } .agentes .msg { color: var(--suave); }
+.punto { width: 10px; height: 10px; border-radius: 50%; background: var(--borde); display: inline-block; }
+.ejecutando .punto { background: var(--acento); } .ok .punto { background: var(--ok); }
+.con_avisos .punto, .omitido .punto { background: var(--aviso); } .error .punto { background: var(--error); }
+.resumen { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 8px; }
+.resumen div { border: 1px solid var(--borde); border-radius: 8px; padding: 8px 12px; min-width: 130px; }
+.resumen span { display: block; font-size: 12px; color: var(--suave); } .resumen b { font-size: 18px; }
+.resumen .bien b { color: var(--ok); } .resumen .mal b { color: var(--error); }
+a { color: var(--acento); }

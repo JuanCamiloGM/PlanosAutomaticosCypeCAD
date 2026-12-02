@@ -297,6 +297,20 @@ class DocumentoEzdxf(IDocumentoDibujo):
         h.paths.add_polyline_path([(p.x, p.y) for p in contorno], is_closed=True)
         return self._registrar(h, autor)
 
+    def agregar_achurado_circular(
+        self, centro: Punto, radio: float, patron: str, escala: float, capa: str, autor: str
+    ) -> str:
+        self._exigir_escritura()
+        self._validar_capa(capa)
+        h = self._msp.add_hatch(dxfattribs={"layer": capa})
+        if patron.upper() == "SOLID":
+            h.set_solid_fill()
+        else:
+            h.set_pattern_fill(patron, scale=escala)
+        camino = h.paths.add_edge_path()
+        camino.add_arc((centro.x, centro.y), radio, 0, 360)
+        return self._registrar(h, autor)
+
     def agregar_cota_lineal(
         self, p1: Punto, p2: Punto, ubicacion: Punto, angulo: float, estilo: str, capa: str, autor: str
     ) -> str:

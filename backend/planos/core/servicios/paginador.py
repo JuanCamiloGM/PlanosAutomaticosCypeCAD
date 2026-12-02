@@ -1,26 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 
-from planos.core.servicios.empaquetador_estantes import Elemento, EmpaquetadorEstantes
-
-
-@dataclass(frozen=True)
-class PiezaPagina:
-    clave: str
-    ancho: float
-    alto: float
-    seccion: str
-    grupo: str
-
-
-@dataclass(frozen=True)
-class Colocacion:
-    clave: str
-    hoja: int
-    x: float
-    y_sup: float
-    excede: bool
+from planos.core.modelos.elemento_empaque import Elemento
+from planos.core.servicios.empaquetador_estantes import EmpaquetadorEstantes
+from planos.core.modelos.pieza_pagina import PiezaPagina
+from planos.core.modelos.colocacion_pagina import Colocacion
 
 
 class Paginador:

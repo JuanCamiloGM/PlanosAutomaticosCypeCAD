@@ -1,22 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
-class Elemento:
-    clave: str
-    ancho: float
-    alto: float
-    grupo: str = ""
-
-
-@dataclass(frozen=True)
-class Ubicacion:
-    clave: str
-    x: float
-    y_sup: float
-    fila: int
+from planos.core.modelos.elemento_empaque import Elemento
+from planos.core.modelos.ubicacion_empaque import Ubicacion
 
 
 class EmpaquetadorEstantes:

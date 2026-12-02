@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from datetime import datetime
 
+from planos.agentes.agente_achurado_columnas import AgenteAchuradoColumnas
 from planos.agentes.agente_compaginador import AgenteCompaginador
 from planos.agentes.agente_cotas_cimentacion import AgenteCotasCimentacion
 from planos.agentes.agente_cuadro_especificaciones import AgenteCuadroEspecificaciones
@@ -68,6 +69,7 @@ class Contenedor:
             AgenteCotasCimentacion(),
             AgentePlantas(),
             AgentePlacaAligerada(GeometriaPanelesShapely()),
+            AgenteAchuradoColumnas(),
             AgenteEjes(),
             AgenteTitulos(),
             AgenteDespieceZapatas(),

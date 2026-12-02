@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 
 from planos.core.modelos.caja import Caja
 from planos.core.modelos.config_zapatas import ConfigZapatas
@@ -8,12 +7,7 @@ from planos.core.modelos.punto import Punto
 from planos.core.modelos.segmento import Segmento
 from planos.core.modelos.zapata import Zapata
 from planos.core.tipos.forma_zapata import FormaZapata
-
-
-@dataclass(frozen=True)
-class ResultadoReconstruccion:
-    zapatas: list[Zapata]
-    errores: list[str]
+from planos.core.modelos.resultado_reconstruccion import ResultadoReconstruccion
 
 
 class ReconstructorZapatas:

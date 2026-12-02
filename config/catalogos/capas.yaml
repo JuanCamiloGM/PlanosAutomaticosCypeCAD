@@ -29,8 +29,8 @@ capas:
     tipo_linea: Continuous
     grosor: 0.15
     origen: existente
-    agentes: [zapatas]
-    uso: Achurado de zapatas, patrón AR-CONC a escala 0.003, una zapata por achurado.
+    agentes: [zapatas, achurado_columnas]
+    uso: Zapatas con AR-CONC escala 0.003 (una por una) y columnas en planta con SOLID.
 
   ACHURADO SUAVE:
     color: 253

@@ -1,5 +1,8 @@
 # Copiar como config/local.yaml (no se sube a git) y ajustar a cada PC.
 accoreconsole: 'C:\Program Files\Autodesk\AutoCAD 2021\accoreconsole.exe'
-# carpeta_cache: 'C:\Users\<usuario>\AppData\Local\PlanosCype\cache'
+# Carpeta donde están los proyectos EST-XXXX (para la lista desplegable de la interfaz).
+raiz_proyectos: 'C:\Users\<usuario>\Documents\TRABAJO\001_GEO&EST\002_DISEÑOS ESTRUCTURALES'
+# Caché de conversiones DWG->DXF (por defecto en %LOCALAPPDATA%\PlanosCype\cache).
+# carpeta_cache: 'D:\cache\PlanosCype'
 subcarpeta_salida: PLANOS-IA
 puerto: 8766

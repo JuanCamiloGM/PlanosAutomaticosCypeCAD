@@ -6,7 +6,7 @@ from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
 from planos.core.modelos.transformacion import Transformacion
 from planos.core.servicios.ordenador_nombres import OrdenadorNombres
 from planos.core.servicios.reubicador_etiqueta_portico import ReubicadorEtiquetaPortico
-from planos.core.servicios.separador_porticos import Portico
+from planos.core.modelos.portico import Portico
 from planos.core.tipos.tipo_bloque import TipoBloque
 from planos.core.tipos.tipo_entidad import TipoEntidad
 

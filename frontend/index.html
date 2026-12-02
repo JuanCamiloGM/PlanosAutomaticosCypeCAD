@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planos automáticos CYPE</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>Planos automáticos CYPE</h1>
+    <span id="estado-autocad" class="chip">…</span>
+  </header>
+
+  <main>
+    <section class="tarjeta" id="paso-carpeta">
+      <h2><span class="num">1</span> Proyecto</h2>
+      <p class="ayuda">Carpeta EST-XXXX. Nada se modifica: se trabaja sobre copias y el resultado queda en una subcarpeta nueva.</p>
+      <div class="fila">
+        <input id="carpeta" list="lista-proyectos" placeholder="C:\...\EST-0377_..." autocomplete="off">
+        <datalist id="lista-proyectos"></datalist>
+        <button id="btn-analizar" class="primario">Analizar</button>
+      </div>
+      <div id="resumen-analisis" class="oculto"></div>
+    </section>
+
+    <form id="formulario" class="oculto" novalidate>
+      <section class="tarjeta">
+        <h2><span class="num">2</span> Rótulo</h2>
+        <div class="rejilla">
+          <label>Código <input name="codigo" required pattern="EST-\d{3,5}"></label>
+          <label>Año <input name="anio" required pattern="\d{4}"></label>
+          <label>Versión <input name="version" value="01" required></label>
+          <label>Nivel de cimentación <input name="nivel_cimentacion" placeholder="N-1.50"></label>
+          <label class="ancho">Proyecto (una línea por renglón)
+            <textarea name="lineas_proyecto" rows="4" required placeholder="NOMBRE DEL PROYECTO&#10;DIRECCIÓN&#10;MUNICIPIO&#10;DEPARTAMENTO"></textarea>
+          </label>
+          <label>Diseñador <input name="disenador" required></label>
+          <label>Matrícula diseñador <input name="matricula_disenador"></label>
+          <label>Geotecnista <input name="geotecnista"></label>
+          <label>Matrícula geotecnista <input name="matricula_geotecnista"></label>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h2><span class="num">3</span> Numeración de ejes</h2>
+        <p class="ayuda">Se pregunta siempre. Ejes a menos de 1 m se nombran con prima (1, 1').</p>
+        <div class="rejilla">
+          <fieldset><legend>¿Qué ejes llevan letras?</legend>
+            <label class="opcion"><input type="radio" name="letras_en" value="vertical" required> Verticales (avanzan en X)</label>
+            <label class="opcion"><input type="radio" name="letras_en" value="horizontal"> Horizontales (avanzan en Y)</label>
+          </fieldset>
+          <fieldset><legend>Sentido en X</legend>
+            <label class="opcion"><input type="radio" name="sentido_x" value="creciente" required> Izquierda → derecha</label>
+            <label class="opcion"><input type="radio" name="sentido_x" value="decreciente"> Derecha → izquierda</label>
+          </fieldset>
+          <fieldset><legend>Sentido en Y</legend>
+            <label class="opcion"><input type="radio" name="sentido_y" value="creciente" required> Abajo → arriba</label>
+            <label class="opcion"><input type="radio" name="sentido_y" value="decreciente"> Arriba → abajo</label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h2><span class="num">4</span> Placa aligerada por nivel</h2>
+        <p class="ayuda">Valores propuestos desde la tabla de losa de CYPE. La orientación de las viguetas la define usted.</p>
+        <div id="placas"></div>
+      </section>
+
+      <div class="acciones">
+        <span id="error-formulario" class="error"></span>
+        <button type="submit" class="primario">Generar planos</button>
+      </div>
+    </form>
+
+    <section class="tarjeta oculto" id="progreso">
+      <h2><span class="num">5</span> Agentes</h2>
+      <div class="barra-progreso"><div id="relleno"></div></div>
+      <ol id="lista-agentes" class="agentes"></ol>
+      <div id="resultado"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

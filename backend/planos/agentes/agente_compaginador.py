@@ -8,7 +8,8 @@ from planos.core.modelos.hoja import Hoja
 from planos.core.modelos.resultado_agente import ResultadoAgente
 from planos.core.modelos.transformacion import Transformacion
 from planos.core.servicios.empaquetador_estantes import EmpaquetadorEstantes
-from planos.core.servicios.paginador import Paginador, PiezaPagina
+from planos.core.modelos.pieza_pagina import PiezaPagina
+from planos.core.servicios.paginador import Paginador
 from planos.core.tipos.severidad import Severidad
 from planos.core.tipos.tipo_bloque import TipoBloque
 

@@ -105,6 +105,11 @@ class IDocumentoDibujo(ABC):
     ) -> str: ...
 
     @abstractmethod
+    def agregar_achurado_circular(
+        self, centro: Punto, radio: float, patron: str, escala: float, capa: str, autor: str
+    ) -> str: ...
+
+    @abstractmethod
     def agregar_cota_lineal(
         self,
         p1: Punto,

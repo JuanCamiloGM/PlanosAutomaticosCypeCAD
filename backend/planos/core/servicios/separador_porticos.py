@@ -1,17 +1,10 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
 
 from planos.core.modelos.entidad_dibujo import EntidadDibujo
 from planos.core.servicios.asignador_por_etiquetas import AsignadorPorEtiquetas
-
-
-@dataclass(frozen=True)
-class Portico:
-    etiqueta: str
-    ids: tuple[str, ...]
-    vigas: tuple[str, ...]
+from planos.core.modelos.portico import Portico
 
 
 class SeparadorPorticos:
