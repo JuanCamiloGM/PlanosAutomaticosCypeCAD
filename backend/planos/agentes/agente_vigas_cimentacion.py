@@ -46,13 +46,15 @@ class AgenteVigasCimentacion(AgenteBase):
         for p in p1 + p2:
             res.agregar(Severidad.AVISO, p)
         traslacion, problemas, comunes = emp.traslacion_comun(cols_planta, cols_vcim, self.TOLERANCIA)
-        if traslacion is None or problemas:
+        if traslacion is None:
             res.agregar(
                 Severidad.ERROR,
                 "Las columnas de la planta de vigas no coinciden con las de la cimentación: no se copian las vigas",
                 "; ".join(problemas),
             )
             return True
+        for p in problemas:
+            res.agregar(Severidad.AVISO, p)
         ids_vigas = [e.id for e in en_vcim if e.capa in cype.capas_vigas_planta]
         nombres = sorted({e.texto_plano.split(":")[0] for e in en_vcim if e.capa == cype.capa_nombre_viga and e.tipo.es_texto})
         fuera = [n for n in nombres if n.startswith("V-") and not n.startswith("V-0")]

@@ -39,7 +39,10 @@ class AgentePlantaCimentacion(AgenteBase):
         region = Caja.union(nucleo).ampliada(0.4)
         planta, vigas, mobiliario = [], 0, 0
         for e in entidades:
-            if e.caja is None or not region.contiene_punto(e.caja.centro):
+            if e.caja is None:
+                continue
+            # Las anotaciones de zapata (ZAP_*) son de la planta aunque queden un poco por fuera.
+            if not region.contiene_punto(e.caja.centro) and not e.capa.startswith("ZAP_"):
                 continue
             if e.capa.startswith(cype.prefijos_despiece_cimentacion):
                 continue  # pertenece a los despieces de zapatas (otro agente)

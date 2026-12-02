@@ -12,6 +12,7 @@ from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
 from planos.core.modelos.fuente_cype import FuenteCype
 from planos.core.modelos.marco import Marco
 from planos.core.modelos.resultado_agente import ResultadoAgente
+from planos.core.servicios.agrupador_proximidad import AgrupadorProximidad
 from planos.core.servicios.clasificador_marcos import ClasificadorMarcos
 from planos.core.tipos.severidad import Severidad
 from planos.core.tipos.tipo_entidad import TipoEntidad
@@ -24,6 +25,10 @@ class AgenteInventario(AgenteBase):
 
     nombre = "inventario"
     descripcion = "Convierte copias de los DWG de CYPE y clasifica su contenido"
+
+    PREFIJOS_CYPE = ("CIM_", "ZAP_", "ALZ_", "VIG_", "PILCP", "ESC_", "COLUMNA_DE_HORMIGON", "ARM_")
+    TOLERANCIA_SIN_MARCO = 1.5
+    MINIMO_ENTIDADES = 15
 
     def __init__(self, conversor: IConversorDwg, fabrica: IFabricaDocumentos) -> None:
         self._conversor = conversor
@@ -66,7 +71,9 @@ class AgenteInventario(AgenteBase):
         ]
         limites.sort(key=lambda c: (-c.ymax, c.xmin))
         if not limites:
-            return []
+            limites = self._marcos_virtuales(doc)
+            if not limites:
+                return []
         asignadas: list[list] = [[] for _ in limites]
         for e in doc.entidades():
             if e.caja is None:
@@ -81,8 +88,30 @@ class AgenteInventario(AgenteBase):
             capas = Counter(e.capa for e in ents)
             textos = [e.texto or "" for e in ents if e.tipo.es_texto]
             tipo, nombres = self._clasificador.clasificar(capas, textos)
+            tipo = self._clasificador.por_nombre_archivo(nombre, tipo)
             marcos.append(Marco(nombre, i, caja, tipo, self._titulo(ents), tuple(e.id for e in ents), nombres))
         return marcos
+
+    def _marcos_virtuales(self, doc: IDocumentoDibujo) -> list[Caja]:
+        """DWG exportado sin recuadro de hoja: si trae capas de CYPE, cada dibujo separado del
+        resto (más de 1.5 m) se trata como un marco. Grupos muy pequeños se unen al más cercano."""
+        ents = [e for e in doc.entidades() if e.caja is not None]
+        if not any(e.capa.startswith(self.PREFIJOS_CYPE) for e in ents):
+            return []
+        grupos = AgrupadorProximidad().agrupar([e.caja for e in ents], self.TOLERANCIA_SIN_MARCO)
+        grandes = [g for g in grupos if len(g) >= self.MINIMO_ENTIDADES]
+        if not grandes:
+            return []
+        cajas = [Caja.union([ents[i].caja for i in g]) for g in grandes]
+        for g in grupos:
+            if len(g) >= self.MINIMO_ENTIDADES:
+                continue
+            c = Caja.union([ents[i].caja for i in g])
+            k = min(range(len(cajas)), key=lambda j: cajas[j].centro.distancia(c.centro))
+            cajas[k] = Caja.union([cajas[k], c])
+        cajas = [c.ampliada(0.01) for c in cajas]
+        cajas.sort(key=lambda c: (-c.ymax, c.xmin))
+        return cajas
 
     @staticmethod
     def _titulo(ents) -> str:

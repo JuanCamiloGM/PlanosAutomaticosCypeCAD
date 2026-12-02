@@ -22,11 +22,40 @@ class SelectorFuentes:
             )
         return [m for m in elegida.marcos if m.tipo is tipo], avisos
 
+    def obsoletas(self, fuentes: list[FuenteCype]) -> tuple[set[str], list[str]]:
+        """DWG de una versión anterior del modelo: tienen un nivel que también está en un DWG más
+        reciente pero con otras vigas (otra numeración). No se deben mezclar con el reciente."""
+        por_nivel: dict[str, list[tuple[FuenteCype, set[str]]]] = {}
+        for f in fuentes:
+            for m in f.marcos:
+                if m.tipo is TipoMarco.PLANTA_PISO and m.titulo:
+                    por_nivel.setdefault(m.titulo, []).append((f, set(m.nombres_vigas)))
+        obsoletas: set[str] = set()
+        avisos: list[str] = []
+        for nivel, lista in por_nivel.items():
+            nombres_fuente = {f.nombre for f, _ in lista}
+            if len(nombres_fuente) < 2:
+                continue
+            reciente = max((f for f, _ in lista), key=lambda f: f.fecha_modificacion)
+            vigas_recientes = set().union(*(v for f, v in lista if f is reciente))
+            for f, vigas in lista:
+                if f.fecha_modificacion < reciente.fecha_modificacion and len(vigas & vigas_recientes) < 0.5 * max(1, len(vigas)):
+                    if f.nombre not in obsoletas:
+                        avisos.append(
+                            f"'{f.nombre}' parece una versión anterior del modelo (el nivel {nivel} tiene otras vigas "
+                            f"que en '{reciente.nombre}'): no se usan sus plantas ni sus despieces de vigas"
+                        )
+                    obsoletas.add(f.nombre)
+        return obsoletas, avisos
+
     def elegir_por_nombre(
         self, fuentes: list[FuenteCype], tipo: TipoMarco
     ) -> tuple[list[Marco], list[str]]:
         """Para plantas y despieces de vigas: cada marco se identifica por sus nombres de vigas;
-        si dos marcos comparten vigas, gana el del DWG más reciente."""
+        si dos marcos comparten vigas, gana el del DWG más reciente. Los DWG de una versión
+        anterior del modelo se descartan completos."""
+        obsoletas, avisos_obs = self.obsoletas(fuentes)
+        fuentes = [f for f in fuentes if f.nombre not in obsoletas]
         fechas = {f.nombre: f.fecha_modificacion for f in fuentes}
         marcos = sorted(
             (m for f in fuentes for m in f.marcos if m.tipo is tipo),
@@ -34,7 +63,7 @@ class SelectorFuentes:
         )
         elegidos: list[Marco] = []
         vistos: set[str] = set()
-        avisos: list[str] = []
+        avisos: list[str] = list(avisos_obs)
         for m in marcos:
             nombres = set(m.nombres_vigas)
             repetidos = nombres & vistos

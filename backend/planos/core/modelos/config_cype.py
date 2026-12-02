@@ -19,6 +19,8 @@ class ConfigCype:
     capa_portico: str = "ALZ_REF_REFERENCIA_PORTICO"
     capa_circulo_columna_alzado: str = "ALZ_REF_REF_REFERENCIA"
     prefijos_despiece_cimentacion: tuple[str, ...] = ("CIM_",)
+    capas_cuadro_cargas: tuple[str, ...] = ("CARGCIM", "SEC_SECCION")
+    prefijos_planta_cimentacion: tuple[str, ...] = ("ZAP_", "VIG_", "COLUMNA_")
     extra: dict[str, str] = field(default_factory=dict)
 
     def es_mobiliario(self, capa: str) -> bool:

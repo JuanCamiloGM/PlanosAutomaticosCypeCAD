@@ -45,6 +45,9 @@ class AgenteDespieceVcim(AgenteBase):
                     res.agregar(Severidad.AVISO, a)
                 total += 1
         res.metricas["porticos"] = total
+        sin_cero = sorted({v for b in ctx.bloques_de(TipoBloque.DESPIECE_VCIM) for v in b.etiqueta.split("(")[-1].rstrip(")").split(", ") if v and not v.startswith("V-0")})
+        if sin_cero:
+            res.agregar(Severidad.AVISO, "Vigas de cimentación sin el prefijo V-0 (se reconocieron por el nombre del archivo)", ", ".join(sin_cero))
         nombres = sorted({v for b in ctx.bloques_de(TipoBloque.DESPIECE_VCIM) for v in b.etiqueta.split("(")[-1].rstrip(")").split(", ") if v})
         res.agregar(Severidad.INFO, f"{total} pórticos de cimentación con croquis reflejado", ", ".join(nombres))
         return True

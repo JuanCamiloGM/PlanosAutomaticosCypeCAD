@@ -56,6 +56,8 @@ class AnalizarProyecto:
         lector = LectorTablaLosa()
         for m in marcos:
             nivel = m.titulo or m.clave
+            if nivel in analisis.niveles:
+                continue
             analisis.niveles.append(nivel)
             doc = ctx.documentos_fuente[m.fuente]
             textos = [e.texto_plano for e in doc.entidades(ids=m.ids) if e.tipo.es_texto and e.capa.startswith("TAB_")]

@@ -34,7 +34,12 @@ class AgentePlantas(AgenteBase):
             caja = fuente.caja_de(ids)
             nivel = marco.titulo or f"Nivel {marco.clave}"
             if nivel in niveles_vistos:
-                res.agregar(Severidad.ERROR, f"El nivel {nivel} aparece en dos plantas distintas ({marco.clave})")
+                rango = f"{marco.nombres_vigas[0]}…{marco.nombres_vigas[-1]}" if marco.nombres_vigas else "sin vigas"
+                res.agregar(
+                    Severidad.AVISO,
+                    f"El nivel {nivel} aparece en dos plantas del mismo DWG ({marco.clave}: {rango}); se incluyen ambas",
+                    "Si una es la planta de vigas de cimentación, sus vigas deberían llamarse V-0xx",
+                )
             niveles_vistos.add(nivel)
             pisos = [p for p in (orden.piso_de_viga(n) for n in marco.nombres_vigas) if p is not None]
             piso = min(pisos) if pisos else 99
@@ -43,7 +48,7 @@ class AgentePlantas(AgenteBase):
             nuevos = ctx.salida.importar(fuente, ids, t)
             ctx.bloques.append(
                 Bloque(
-                    id=f"planta_{nivel}",
+                    id=f"planta_{marco.clave}",
                     tipo=TipoBloque.PLANTA_PISO,
                     ids=nuevos,
                     caja=ctx.salida.caja_de(nuevos),

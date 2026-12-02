@@ -1,10 +1,15 @@
+from collections.abc import Callable
+
 from planos.core.modelos.caja import Caja
 
 
 class AgrupadorProximidad:
     """Agrupa cajas que se tocan o están a menos de 'tolerancia' (componentes conexas)."""
 
-    def agrupar(self, cajas: list[Caja], tolerancia: float) -> list[list[int]]:
+    def agrupar(
+        self, cajas: list[Caja], tolerancia: float, compatibles: Callable[[int, int], bool] | None = None
+    ) -> list[list[int]]:
+        """'compatibles(i, j)' permite prohibir que dos elementos se unan aunque estén cerca."""
         n = len(cajas)
         padre = list(range(n))
 
@@ -20,6 +25,8 @@ class AgrupadorProximidad:
             c = cajas[i]
             activos = [j for j in activos if cajas[j].xmax + tolerancia >= c.xmin]
             for j in activos:
+                if compatibles is not None and not compatibles(i, j):
+                    continue
                 if c.se_solapa(cajas[j], tolerancia) or self._tocan(c, cajas[j], tolerancia):
                     ri, rj = raiz(i), raiz(j)
                     if ri != rj:

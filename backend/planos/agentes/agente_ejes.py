@@ -49,7 +49,7 @@ class AgenteEjes(AgenteBase):
         desplaz: dict[str, tuple[float, float]] = {referencia.id: (0.0, 0.0)}
         for b in plantas[1:]:
             t, problemas, comunes = emp.traslacion_comun(ref_cols, columnas[b.id], 0.002)
-            if t is None or problemas:
+            if t is None:
                 res.agregar(Severidad.AVISO, f"{b.etiqueta}: no se pudo alinear con la referencia; sus ejes se calculan aparte",
                             "; ".join(problemas))
                 continue

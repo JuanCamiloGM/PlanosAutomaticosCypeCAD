@@ -144,7 +144,7 @@ class AgenteRevisorMaestro(AgenteBase):
             nombres_planta = {
                 e.texto_plano.split(":")[0]
                 for e in ctx.salida.entidades(ids=planta.ids, capas=[ctx.configuracion.cype.capa_nombre_viga])
-                if e.tipo.es_texto and e.texto_plano.startswith("V-0")
+                if e.tipo.es_texto and e.texto_plano.startswith("V-")
             }
             en_despiece = {
                 v.strip() for b in ctx.bloques_de(TipoBloque.DESPIECE_VCIM)

@@ -30,9 +30,14 @@ class AgenteDespieceZapatas(AgenteBase):
         entidades = fuente.entidades(ids=marco.ids)
         nucleo = [e.caja for e in entidades if e.capa in (cype.capa_contorno_zapata, cype.capa_columna) and e.caja]
         region_planta = Caja.union(nucleo).ampliada(0.4)
+        cargas = [e for e in entidades if e.capa in cype.capas_cuadro_cargas]
+        if cargas:
+            res.agregar(Severidad.INFO, f"El marco trae el cuadro de cargas a cimentación ({len(cargas)} entidades): no se incluye (no pactado)")
         despiece = [
             e for e in entidades
             if e.caja is not None
+            and e.capa not in cype.capas_cuadro_cargas
+            and not e.capa.startswith(cype.prefijos_planta_cimentacion)
             and not cype.es_mobiliario(e.capa)
             and (e.capa.startswith(cype.prefijos_despiece_cimentacion) or not region_planta.contiene_punto(e.caja.centro))
         ]
@@ -40,13 +45,23 @@ class AgenteDespieceZapatas(AgenteBase):
         if not textos:
             res.agregar(Severidad.AVISO, "El marco de cimentación no trae despieces de zapatas")
             return False
-        etiquetas = [(e.texto_plano, e.puntos[0]) for e in textos]
-        grupos, sin_asignar, problemas = AsignadorPorEtiquetas().asignar(etiquetas, despiece, [e.id for e in textos])
+        etiquetas, ids_etiquetas, extra = self._unir_renglones(textos)
+        segundos_renglones = {i for lista in extra.values() for i in lista}
+        despiece = [e for e in despiece if e.id not in segundos_renglones]
+        grupos, sin_asignar, problemas = AsignadorPorEtiquetas().asignar(etiquetas, despiece, ids_etiquetas)
+        for g in grupos:
+            g.ids += extra.get(g.etiqueta, [])
         for p in problemas:
             res.agregar(Severidad.ERROR, p)
         if sin_asignar:
+            por_id = {e.id: e for e in despiece}
+            detalle = "; ".join(
+                f"{por_id[i].capa} {por_id[i].tipo.value} '{(por_id[i].texto_plano or '')[:20]}' en "
+                f"({por_id[i].caja.centro.x:.2f}, {por_id[i].caja.centro.y:.2f})"
+                for i in sin_asignar[:12] if i in por_id and por_id[i].caja
+            )
             res.agregar(Severidad.ERROR, f"{len(sin_asignar)} entidades del despiece no se pudieron asignar a ninguna zapata",
-                        "No se omite nada en silencio: revisar el marco de cimentación")
+                        "No se omite nada en silencio. " + detalle)
         orden = OrdenadorNombres()
         for g in sorted(grupos, key=lambda g: orden.clave(g.etiqueta)):
             if not g.ids:
@@ -61,7 +76,7 @@ class AgenteDespieceZapatas(AgenteBase):
                 etiqueta=g.etiqueta, orden=orden.clave(g.etiqueta), piso=0, marco_origen=marco.clave,
                 transformacion=t, grupo="zapatas",
             ))
-        nombres_despiece = {g.etiqueta for g in grupos}
+        nombres_despiece = {n.strip() for g in grupos for n in g.etiqueta.replace(" y ", ",").split(",")}
         nombres_planta = {n for z in ctx.zapatas for n in z.etiqueta.split("=")}
         if ctx.zapatas and nombres_despiece != nombres_planta:
             res.agregar(
@@ -70,5 +85,37 @@ class AgenteDespieceZapatas(AgenteBase):
                 f"solo en planta: {sorted(nombres_planta - nombres_despiece)}; solo en despiece: {sorted(nombres_despiece - nombres_planta)}",
             )
         res.metricas["despieces"] = len(grupos)
-        res.agregar(Severidad.INFO, f"{len(grupos)} despieces de zapata en orden: " + ", ".join(sorted(nombres_despiece, key=orden.clave)))
+        res.agregar(Severidad.INFO, f"{len(grupos)} despieces de zapata en orden: " + ", ".join(sorted((g.etiqueta for g in grupos), key=orden.clave)))
         return True
+
+    @staticmethod
+    def _unir_renglones(textos):
+        """CYPE parte etiquetas largas en dos renglones ("C13 y" / "C16"): se unen en una sola.
+        Devuelve (etiquetas, ids de etiqueta, ids extra por etiqueta)."""
+        ordenados = sorted(textos, key=lambda e: (-e.puntos[0].y, e.puntos[0].x))
+        usados: set[str] = set()
+        etiquetas, ids, extra = [], [], {}
+        for t in ordenados:
+            if t.id in usados:
+                continue
+            texto = t.texto_plano.strip()
+            propios: list[str] = []
+            actual = t
+            while texto.endswith((" y", ",")):
+                siguiente = next(
+                    (u for u in ordenados if u.id not in usados and u.id != actual.id
+                     and 0 < actual.puntos[0].y - u.puntos[0].y <= 0.35
+                     and abs(u.puntos[0].x - actual.puntos[0].x) <= 0.6),
+                    None,
+                )
+                if siguiente is None:
+                    break
+                texto = f"{texto} {siguiente.texto_plano.strip()}"
+                propios.append(siguiente.id)
+                usados.add(siguiente.id)
+                actual = siguiente
+            usados.add(t.id)
+            etiquetas.append((texto, t.puntos[0]))
+            ids.append(t.id)
+            extra[texto] = propios
+        return etiquetas, ids, extra

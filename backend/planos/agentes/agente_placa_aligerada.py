@@ -61,7 +61,10 @@ class AgentePlacaAligerada(AgenteBase):
         cype = ctx.configuracion.cype
         ents = ctx.salida.entidades(ids=planta.ids)
         caras = ExtractorSegmentos().extraer([e for e in ents if e.capa == "VIG_CARAS"])
-        columnas = [e.caja for e in ents if e.capa == cype.capa_columna and e.tipo is TipoEntidad.POLILINEA and e.caja]
+        columnas = [
+            e.caja for e in ents
+            if e.capa == cype.capa_columna and e.tipo in (TipoEntidad.POLILINEA, TipoEntidad.CIRCULO) and e.caja
+        ]
         escaleras = [e.caja for e in ents if e.capa.startswith("ESC_") and e.caja]
         excluir = [Caja.union(escaleras)] if escaleras else []
         panos = self._geo.panos(caras, columnas, excluir, max(0.6, p.separacion_ejes))

@@ -19,7 +19,13 @@ class SeparadorPorticos:
     def separar(self, entidades: list[EntidadDibujo]) -> tuple[list[Portico], list[str], list[str]]:
         textos = [e for e in entidades if e.capa == self._capa and e.tipo.es_texto and e.puntos]
         etiquetas = [(e.texto_plano, e.puntos[0]) for e in textos]
-        grupos, sin_asignar, problemas = self._asignador.asignar(etiquetas, entidades, [e.id for e in textos])
+        grupos, sin_asignar, problemas = self._asignador.asignar(
+            etiquetas,
+            entidades,
+            [e.id for e in textos],
+            es_lateral=lambda e: e.capa.startswith("SEC"),
+            es_principal=lambda e: e.capa.startswith("ALZ"),
+        )
         por_id = {e.id: e for e in entidades}
         porticos = []
         for g in grupos:
