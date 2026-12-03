@@ -11,5 +11,9 @@ if not exist config\local.yaml copy config\local.ejemplo.yaml config\local.yaml 
 echo.
 echo Revise config\local.yaml (ruta de accoreconsole.exe y carpeta de proyectos).
 python -m pytest -q || echo ATENCION: alguna prueba fallo.
-echo Listo. Use iniciar.bat
+python herramientas\instalar_skill.py || echo ATENCION: no se pudo instalar la skill /planos de Claude Code.
+echo.
+echo Listo. Dos formas de uso:
+echo   - Con Claude Code: inicie sesion con su cuenta y escriba /planos EST-XXXX
+echo   - Sin Claude: iniciar.bat (interfaz en Chrome)
 pause

@@ -5,17 +5,18 @@ from fastapi.responses import FileResponse
 
 from planos.api.esquemas.solicitud_generacion import SolicitudGeneracion
 from planos.api.servicio_trabajos import ServicioTrabajos
-from planos.infraestructura.reporte.serializador_reporte import SerializadorReporte
+from planos.aplicacion.solicitud_invalida import SolicitudInvalida
 
 
 def crear_rutas_trabajos(servicio: ServicioTrabajos) -> APIRouter:
     rutas = APIRouter(prefix="/api", tags=["trabajos"])
-    serializador = SerializadorReporte()
 
     @rutas.post("/generar")
     def generar(solicitud: SolicitudGeneracion) -> dict:
         try:
             return {"id": servicio.generar(solicitud)}
+        except SolicitudInvalida as ex:
+            raise HTTPException(422, ex.errores) from ex
         except RuntimeError as ex:
             raise HTTPException(409, str(ex)) from ex
 
@@ -33,7 +34,7 @@ def crear_rutas_trabajos(servicio: ServicioTrabajos) -> APIRouter:
             "terminado": t.terminado,
             "error": t.error,
             "eventos": eventos,
-            "reporte": serializador.a_dict(t.reporte) if t.reporte else None,
+            "reporte": servicio.reporte(t),
         }
 
     @rutas.get("/trabajos/{id_trabajo}/reporte")

@@ -17,3 +17,4 @@ class DictamenAnalista:
     con_ia: bool = False
     modelo: str = ""
     nota: str = ""
+    evidencias: list[tuple[str, str]] = field(default_factory=list)  # (descripción, ruta de la imagen)

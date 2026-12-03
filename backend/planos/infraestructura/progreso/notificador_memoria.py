@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import threading
 
-from planos.core.contratos.i_notificador import INotificador
+from planos.core.contratos.i_registro_progreso import IRegistroProgreso
 from planos.core.modelos.evento_progreso import EventoProgreso
 
 
-class NotificadorMemoria(INotificador):
+class NotificadorMemoria(IRegistroProgreso):
     """Guarda los eventos en memoria (la API los entrega a la interfaz por consulta)."""
 
     def __init__(self) -> None:

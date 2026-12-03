@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from planos import __version__
+from planos.aplicacion.servicio_planos import ServicioPlanos
 from planos.api.rutas.rutas_proyectos import crear_rutas_proyectos
 from planos.api.rutas.rutas_trabajos import crear_rutas_trabajos
 from planos.api.servicio_trabajos import ServicioTrabajos
@@ -15,18 +16,13 @@ from planos.composicion.contenedor import Contenedor
 def crear_aplicacion(contenedor: Contenedor) -> FastAPI:
     """Crea la app web: API en /api y la interfaz (carpeta frontend) en /."""
     app = FastAPI(title="Planos automáticos CYPE", version=__version__)
-    servicio = ServicioTrabajos(contenedor)
+    servicio = ServicioTrabajos(ServicioPlanos(contenedor))
     app.include_router(crear_rutas_proyectos(servicio))
     app.include_router(crear_rutas_trabajos(servicio))
 
     @app.get("/api/estado")
     def estado() -> dict:
-        return {
-            "version": __version__,
-            "autocad": contenedor.conversor is not None,
-            "ia": contenedor.ia_disponible,
-            "accoreconsole": contenedor.ajustes.accoreconsole,
-        }
+        return servicio.estado()
 
     frontend = os.path.join(contenedor.raiz, "frontend")
     app.mount("/", StaticFiles(directory=frontend, html=True), name="frontend")

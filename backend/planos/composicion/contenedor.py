@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from typing import TextIO
 from datetime import datetime
 
 from planos.agentes.agente_achurado_columnas import AgenteAchuradoColumnas
@@ -23,6 +24,7 @@ from planos.agentes.agente_vigas_cimentacion import AgenteVigasCimentacion
 from planos.agentes.agente_zapatas import AgenteZapatas
 from planos.casos_uso.analizar_proyecto import AnalizarProyecto
 from planos.casos_uso.generar_planos import GenerarPlanos
+from planos.casos_uso.renderizar_hojas import RenderizarHojas
 from planos.composicion.ajustes_locales import AjustesLocales
 from planos.composicion.cargador_env import CargadorEnv
 from planos.composicion.detector_credenciales_claude import DetectorCredencialesClaude
@@ -30,14 +32,17 @@ from planos.core.contratos.i_analista_proyecto import IAnalistaProyecto
 from planos.core.modelos.decision import Decision
 from planos.core.modelos.resultado_agente import ResultadoAgente
 from planos.core.servicios.aplicador_decisiones import AplicadorDecisiones
+from planos.core.servicios.detector_hojas import DetectorHojas
 from planos.core.tipos.estado_agente import EstadoAgente
 from planos.core.tipos.severidad import Severidad
 from planos.infraestructura.analista.analista_claude import AnalistaClaude
+from planos.infraestructura.analista.analista_expediente_en_disco import AnalistaExpedienteEnDisco
 from planos.infraestructura.analista.analista_reglas import AnalistaReglas
 from planos.infraestructura.geometria.renderizador_marcos_matplotlib import RenderizadorMarcosMatplotlib
 from planos.core.contratos.i_agente import IAgente
 from planos.core.contratos.i_conversor_dwg import IConversorDwg
 from planos.core.contratos.i_notificador import INotificador
+from planos.core.contratos.i_registro_progreso import IRegistroProgreso
 from planos.core.modelos.configuracion import Configuracion
 from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
 from planos.core.modelos.datos_proyecto import DatosProyecto
@@ -48,6 +53,8 @@ from planos.infraestructura.configuracion.repositorio_configuracion_yaml import 
 from planos.infraestructura.dibujo.fabrica_documentos_ezdxf import FabricaDocumentosEzdxf
 from planos.infraestructura.geometria.geometria_paneles_shapely import GeometriaPanelesShapely
 from planos.infraestructura.memoria.lector_memoria_pdf import LectorMemoriaPdf
+from planos.infraestructura.progreso.notificador_consola import NotificadorConsola
+from planos.infraestructura.progreso.notificador_memoria import NotificadorMemoria
 from planos.infraestructura.reporte.escritor_reporte_compuesto import EscritorReporteCompuesto
 from planos.infraestructura.reporte.escritor_reporte_html import EscritorReporteHtml
 from planos.infraestructura.reporte.escritor_reporte_json import EscritorReporteJson
@@ -70,10 +77,8 @@ class Contenedor:
         )
 
     def agentes(self) -> list[IAgente]:
-        if self.conversor is None:
-            raise RuntimeError(f"No se encontró AutoCAD (accoreconsole) en {self.ajustes.accoreconsole}")
         return [
-            AgenteInventario(self.conversor, self.fabrica),
+            AgenteInventario(self._exigir_autocad(), self.fabrica),
             AgenteMemoria(LectorMemoriaPdf()),
             AgentePlantaCimentacion(),
             AgenteVigasCimentacion(),
@@ -105,18 +110,45 @@ class Contenedor:
     def ia_disponible(self) -> bool:
         return DetectorCredencialesClaude().describir() is not None
 
-    def analizar(self) -> AnalizarProyecto:
-        if self.conversor is None:
-            raise RuntimeError(f"No se encontró AutoCAD (accoreconsole) en {self.ajustes.accoreconsole}")
+    def analista_orquestado(self, carpeta_imagenes: str) -> IAnalistaProyecto:
+        """Cuando quien analiza es Claude Code: reglas + imágenes de las plantas en disco
+        (Claude las mira; no se gasta una segunda llamada a la API)."""
+        return AnalistaExpedienteEnDisco(
+            AnalistaReglas("Recomendaciones por reglas; el orquestador (Claude Code) las revisa con las imágenes"),
+            carpeta_imagenes,
+        )
+
+    def analizar(self, analista: IAnalistaProyecto | None = None) -> AnalizarProyecto:
         return AnalizarProyecto(
             self.explorador,
             self.fabrica,
-            AgenteInventario(self.conversor, self.fabrica),
+            AgenteInventario(self._exigir_autocad(), self.fabrica),
             self.configuracion,
             self.ajustes.carpeta_cache,
-            self.analista(),
+            analista or self.analista(),
             RenderizadorMarcosMatplotlib(),
         )
+
+    def renderizar(self) -> RenderizarHojas:
+        hoja = self.configuracion.hoja
+        return RenderizarHojas(
+            self.conversor,
+            self.fabrica,
+            RenderizadorMarcosMatplotlib(),
+            DetectorHojas(hoja.ancho_papel / hoja.alto_papel),
+            self.ajustes.carpeta_cache,
+        )
+
+    def registro_progreso(self) -> IRegistroProgreso:
+        return NotificadorMemoria()
+
+    def notificador_consola(self, destino: TextIO | None = None) -> INotificador:
+        return NotificadorConsola(destino)
+
+    def _exigir_autocad(self) -> IConversorDwg:
+        if self.conversor is None:
+            raise RuntimeError(f"No se encontró AutoCAD (accoreconsole) en {self.ajustes.accoreconsole}")
+        return self.conversor
 
     def generar(self, notificador: INotificador) -> GenerarPlanos:
         escritor = EscritorReporteCompuesto([EscritorReporteJson(), EscritorReporteHtml()])
@@ -130,9 +162,10 @@ class Contenedor:
         decisiones: list[Decision] | None = None,
         respuestas: dict[str, str] | None = None,
         resumen_analista: str = "",
+        carpeta_salida: str = "",
     ) -> ContextoEjecucion:
         """Contexto de generación que reutiliza el inventario ya hecho en el análisis y aplica
-        las decisiones que confirmó el usuario."""
+        las decisiones que confirmó el usuario. `carpeta_salida` vacía = <proyecto>/PLANOS-IA/<fecha>."""
         fuentes, registro, problemas = AplicadorDecisiones().aplicar(
             list(ctx_analisis.fuentes), decisiones or [], respuestas or {}
         )
@@ -146,7 +179,7 @@ class Contenedor:
         resultado.metricas["decisiones"] = len(decisiones or [])
         resultado.estado = resultado.estado_final()
         sello = datetime.now().strftime("%Y-%m-%d_%H%M%S")
-        salida = os.path.join(ctx_analisis.proyecto.carpeta, self.ajustes.subcarpeta_salida, sello)
+        salida = carpeta_salida or os.path.join(ctx_analisis.proyecto.carpeta, self.ajustes.subcarpeta_salida, sello)
         return ContextoEjecucion(
             proyecto=ctx_analisis.proyecto,
             datos=datos,

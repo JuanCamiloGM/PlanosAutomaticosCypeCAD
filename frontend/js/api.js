@@ -3,7 +3,7 @@ async function pedir(ruta, opciones = {}) {
   const r = await fetch(ruta, { headers: { "Content-Type": "application/json" }, ...opciones });
   const cuerpo = await r.json().catch(() => ({}));
   if (!r.ok) {
-    const detalle = Array.isArray(cuerpo.detail) ? cuerpo.detail.map((d) => d.msg).join("; ") : cuerpo.detail;
+    const detalle = Array.isArray(cuerpo.detail) ? cuerpo.detail.map((d) => (typeof d === "string" ? d : d.msg)).join("; ") : cuerpo.detail;
     throw new Error(detalle || `Error ${r.status}`);
   }
   return cuerpo;

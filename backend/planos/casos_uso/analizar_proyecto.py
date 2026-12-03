@@ -98,15 +98,15 @@ class AnalizarProyecto:
             return expediente
         claves = [c for d in decisiones for c in d.evidencia] + [m.clave for m in plantas]
         por_clave = {m.clave: m for f in ctx.fuentes for m in f.marcos}
-        vistos: set[str] = set()
-        for clave in claves:
-            if clave in vistos or clave not in por_clave or len(vistos) >= self.MAX_IMAGENES:
-                continue
-            vistos.add(clave)
-            m = por_clave[clave]
+        elegidos = list(dict.fromkeys(c for c in claves if c in por_clave))[: self.MAX_IMAGENES]
+        por_fuente: dict[str, list] = {}
+        for clave in elegidos:
+            por_fuente.setdefault(por_clave[clave].fuente, []).append(por_clave[clave])
+        for fuente, marcos in por_fuente.items():  # cada DWG se dibuja una sola vez
             try:
-                png = self._renderizador.png(ctx.documentos_fuente[m.fuente], m.caja, self.ANCHO_IMAGEN)
+                pngs = self._renderizador.pngs(ctx.documentos_fuente[fuente], [m.caja for m in marcos], self.ANCHO_IMAGEN)
             except Exception:  # noqa: BLE001 - una imagen que falla no detiene el análisis
                 continue
-            expediente.imagenes.append((f"marco {m.clave} ({m.tipo.value}, título '{m.titulo}')", png))
+            for m, png in zip(marcos, pngs):
+                expediente.imagenes.append((f"marco {m.clave} ({m.tipo.value}, título '{m.titulo}')", png))
         return expediente

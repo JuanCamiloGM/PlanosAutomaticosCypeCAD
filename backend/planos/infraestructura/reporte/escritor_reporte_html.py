@@ -6,7 +6,7 @@ from string import Template
 
 from planos.core.contratos.i_escritor_reporte import IEscritorReporte
 from planos.core.modelos.reporte_final import ReporteFinal
-from planos.infraestructura.reporte.serializador_reporte import SerializadorReporte
+from planos.core.servicios.serializador_reporte import SerializadorReporte
 
 
 class EscritorReporteHtml(IEscritorReporte):

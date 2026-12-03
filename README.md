@@ -13,11 +13,46 @@ CYPECAD. Agentes de una sola tarea; un revisor maestro verifica todo y contrasta
 Nunca se modifican los DWG originales ni las entregas: se trabaja sobre copias y el resultado
 queda en `<proyecto>\PLANOS-IA\<fecha>\` (DXF, DWG, `reporte.html`, `reporte.json`).
 
-## Uso
+## Instalación (una vez por PC)
 
-1. `instalar.bat` (una vez por PC). Ajustar `config\local.yaml`.
-2. `iniciar.bat` → se abre Chrome en `http://127.0.0.1:8766`.
-3. Elegir la carpeta EST-XXXX → **Analizar** → completar rótulo, numeración de ejes y placa
+1. Requisitos: Windows, AutoCAD (probado 2021), Python 3.12 y, para el orquestador, Claude Code
+   (app de escritorio de Claude o terminal) con la cuenta de ese PC.
+2. Clonar el repositorio y ejecutar `instalar.bat`: crea el entorno, instala dependencias, corre
+   las pruebas e instala la skill `/planos` de Claude Code en `%USERPROFILE%\.claude\skills\planos`.
+3. Ajustar `config\local.yaml` (ruta de accoreconsole, carpeta de proyectos, datos fijos del rótulo).
+
+## Uso con Claude como orquestador (recomendado)
+
+Abrir Claude Code (en cualquier carpeta), iniciar sesión con la cuenta de Claude y escribir:
+
+```
+/planos EST-0390
+```
+
+Claude corre el análisis, mira las plantas en duda, pregunta solo lo que es del usuario
+(numeración de ejes siempre, datos del rótulo, orientación de viguetas), genera, renderiza las
+hojas y las revisa contra las reglas y la entrega de referencia (EST-0386 E6/E7), ajusta las
+respuestas si hace falta y entrega un resumen. Usa el plan de la cuenta de Claude; no necesita
+clave de la API. Claude **no dibuja**: solo cambia las respuestas de la solicitud; el dibujo lo
+hacen los agentes y el maestro coordinador verifica la integridad.
+
+Línea de comandos que usa (responde JSON; también sirve a mano):
+
+```
+venv\Scripts\python.exe planos_cli.py estado
+venv\Scripts\python.exe planos_cli.py proyectos 0390
+venv\Scripts\python.exe planos_cli.py analizar "<carpeta>" --imagenes <dir> --borrador <dir>\solicitud.json
+venv\Scripts\python.exe planos_cli.py generar --solicitud <dir>\solicitud.json
+venv\Scripts\python.exe planos_cli.py renderizar "<plano.dwg>" --salida <dir> [--hojas 1,3]
+```
+
+El procedimiento del orquestador está en `orquestador/SKILL.plantilla.md` (si se cambia, volver
+a correr `instalar.bat` o `python herramientas\instalar_skill.py`).
+
+## Uso sin Claude (interfaz en Chrome)
+
+1. `iniciar.bat` → se abre Chrome en `http://127.0.0.1:8766`.
+2. Elegir la carpeta EST-XXXX → **Analizar** → completar rótulo, numeración de ejes y placa
    aligerada (propuesta desde la tabla de losa de CYPE) → **Generar planos**.
 
 ## Agentes (en orden)
@@ -87,15 +122,19 @@ CYPE ya entrega los alzados casi sin franjas vacías, así que la compactación 
 backend/planos/
   core/        tipos (enums), modelos, contratos (interfaces), servicios puros  ← no depende de nadie
   agentes/     una tarea cada uno; solo usan contratos del núcleo
-  casos_uso/   analizar y generar
-  infraestructura/  ezdxf, AutoCAD (accoreconsole), PDF, YAML, reportes
+  casos_uso/   analizar, generar (maestro coordinador), renderizar hojas
+  infraestructura/  ezdxf, AutoCAD (accoreconsole), PDF, YAML, reportes, analistas
   composicion/ raíz de composición (único lugar que elige implementaciones)
-  api/         FastAPI (esquemas, rutas, servicio de trabajos)
+  aplicacion/  fachada compartida por web y consola (solicitud, plantilla, resúmenes)
+  api/         entrega web: FastAPI (esquemas, rutas, trabajos en segundo plano)
+  cli/         entrega de consola: un comando por clase, salida JSON (la usa Claude Code)
 frontend/      index.html, css/, js/ (separados)
+orquestador/   procedimiento de la skill /planos (plantilla)
+herramientas/  instalador de la skill
 config/catalogos/  capas, estilos, hoja, rótulo, cuadro
 tests/         reglas de arquitectura (una clase por archivo, capas) y lógica
 ```
 
-## Requisitos
-
-Windows, AutoCAD instalado (probado 2021), Python 3.12.
+Las pruebas de arquitectura hacen cumplir las dependencias: el núcleo no conoce a nadie; los
+agentes y casos de uso solo usan contratos; la infraestructura no conoce agentes ni entregas;
+la aplicación no conoce la infraestructura; la web y la consola no se conocen entre sí.

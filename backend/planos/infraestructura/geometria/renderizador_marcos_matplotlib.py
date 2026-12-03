@@ -16,23 +16,42 @@ from planos.core.modelos.caja import Caja  # noqa: E402
 
 
 class RenderizadorMarcosMatplotlib(IRenderizadorMarcos):
-    """Imagen en blanco y negro de una zona del dibujo (solo lectura)."""
+    """Imagen en blanco y negro de zonas del dibujo (solo lectura)."""
+
+    DPI = 100
 
     def png(self, documento: IDocumentoDibujo, zona: Caja, ancho_px: int) -> bytes:
+        return self.pngs(documento, [zona], ancho_px)[0]
+
+    def pngs(self, documento: IDocumentoDibujo, zonas: list[Caja], ancho_px: int) -> list[bytes]:
+        """Dibuja una sola vez lo que toca alguna zona (no el dibujo completo) y recorta cada una."""
+        if not zonas:
+            return []
         doc = documento.drawing  # type: ignore[attr-defined]
-        proporcion = zona.alto / zona.ancho if zona.ancho > 0 else 1.0
-        dpi = 100
-        fig = plt.figure(figsize=(ancho_px / dpi, max(2.0, ancho_px * proporcion / dpi)), dpi=dpi)
+        visibles = {
+            e.id for e in documento.entidades() if e.caja is None or any(e.caja.se_solapa(z, 0.01) for z in zonas)
+        }
+        fig = plt.figure(figsize=self._tamano(zonas[0], ancho_px), dpi=self.DPI)
         try:
             ax = fig.add_axes([0, 0, 1, 1])
             config = Configuration(background_policy=BackgroundPolicy.WHITE, color_policy=ColorPolicy.BLACK)
-            Frontend(RenderContext(doc), MatplotlibBackend(ax), config=config).draw_layout(doc.modelspace(), finalize=False)
-            ax.set_xlim(zona.xmin, zona.xmax)
-            ax.set_ylim(zona.ymin, zona.ymax)
+            Frontend(RenderContext(doc), MatplotlibBackend(ax), config=config).draw_layout(
+                doc.modelspace(), finalize=False, filter_func=lambda e: e.dxf.handle in visibles
+            )
             ax.set_aspect("equal")
             ax.axis("off")
-            salida = io.BytesIO()
-            fig.savefig(salida, format="png", facecolor="white")
-            return salida.getvalue()
+            imagenes = []
+            for zona in zonas:
+                fig.set_size_inches(*self._tamano(zona, ancho_px))
+                ax.set_xlim(zona.xmin, zona.xmax)
+                ax.set_ylim(zona.ymin, zona.ymax)
+                salida = io.BytesIO()
+                fig.savefig(salida, format="png", facecolor="white")
+                imagenes.append(salida.getvalue())
+            return imagenes
         finally:
             plt.close(fig)
+
+    def _tamano(self, zona: Caja, ancho_px: int) -> tuple[float, float]:
+        proporcion = zona.alto / zona.ancho if zona.ancho > 0 else 1.0
+        return ancho_px / self.DPI, max(2.0, ancho_px * proporcion / self.DPI)

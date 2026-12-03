@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import yaml
 
@@ -15,6 +15,7 @@ class AjustesLocales:
     subcarpeta_salida: str = "PLANOS-IA"
     puerto: int = 8766
     raiz_proyectos: str = ""
+    rotulo: dict[str, str] = field(default_factory=dict)  # datos fijos del rótulo (diseñador, matrícula)
 
     @staticmethod
     def cargar(ruta: str) -> AjustesLocales:
@@ -31,4 +32,5 @@ class AjustesLocales:
             subcarpeta_salida=datos.get("subcarpeta_salida", "PLANOS-IA"),
             puerto=int(datos.get("puerto", 8766)),
             raiz_proyectos=datos.get("raiz_proyectos", ""),
+            rotulo={k: str(v) for k, v in (datos.get("rotulo") or {}).items() if v is not None},
         )

@@ -6,3 +6,7 @@ raiz_proyectos: 'C:\Users\<usuario>\Documents\TRABAJO\001_GEO&EST\002_DISEÑOS E
 # carpeta_cache: 'D:\cache\PlanosCype'
 subcarpeta_salida: PLANOS-IA
 puerto: 8766
+# Datos del rótulo que se repiten en todos los proyectos (el resto se pregunta en cada uno).
+rotulo:
+  disenador: ''
+  matricula_disenador: ''
