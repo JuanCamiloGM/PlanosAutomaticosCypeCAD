@@ -16,6 +16,7 @@ class ConfigCype:
     capa_nombre_viga: str = "VIG_DIM_VIGAS"
     capas_croquis_alzado: tuple[str, ...] = ("ALZ_CONT_VIG_HORMIGON", "ALZ_CONT_NUDOS")
     capa_contorno_viga_alzado: str = "ALZ_CONT_VIG_HORMIGON"
+    capa_contorno_viga_acero: str = "ALZ_CONT_VIG_ACERO"
     capa_portico: str = "ALZ_REF_REFERENCIA_PORTICO"
     capa_circulo_columna_alzado: str = "ALZ_REF_REF_REFERENCIA"
     prefijos_despiece_cimentacion: tuple[str, ...] = ("CIM_",)

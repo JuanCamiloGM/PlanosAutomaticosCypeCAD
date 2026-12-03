@@ -25,7 +25,12 @@ class AgenteDespieceVcim(AgenteBase):
         if not marcos:
             res.agregar(Severidad.AVISO, "FALTA el despiece de vigas de cimentación (V-0xx) en los DWG de CYPE")
             return False
-        separador = SeparadorPorticos(ctx.configuracion.cype.capa_portico)
+        separador = SeparadorPorticos(
+            ctx.configuracion.cype.capa_portico,
+            ctx.configuracion.cype.capa_contorno_viga_alzado,
+            ctx.configuracion.cype.capa_contorno_viga_acero,
+        )
+        metalicas: list[str] = []
         armador = ArmadorPorticos(ctx)
         cype = ctx.configuracion.cype
         total = 0
@@ -38,12 +43,24 @@ class AgenteDespieceVcim(AgenteBase):
             if sin_asignar:
                 res.agregar(Severidad.ERROR, f"{marco.clave}: {len(sin_asignar)} entidades sin pórtico asignado")
             for portico in porticos:
+                if portico.sin_dibujo:
+                    res.agregar(Severidad.AVISO, f"{marco.clave} {portico.etiqueta}: CYPE dejó solo la etiqueta, sin dibujo; se omite")
+                    continue
+                if portico.es_metalico:
+                    metalicas += list(portico.vigas) or [portico.etiqueta]
+                    continue  # regla del usuario: las vigas metálicas siempre se eliminan
+                if portico.es_mixto:
+                    res.agregar(Severidad.AVISO, f"{marco.clave} {portico.etiqueta}: mezcla vigas de concreto y metálicas; "
+                                "se deja completo para no desarmar el dibujo de CYPE", ", ".join(portico.vigas))
                 bloque, avisos_p = armador.armar(fuente, portico, TipoBloque.DESPIECE_VCIM, marco.clave, True)
                 bloque.grupo = "vcim"
                 ctx.bloques.append(bloque)
                 for a in avisos_p:
                     res.agregar(Severidad.AVISO, a)
                 total += 1
+        if metalicas:
+            res.agregar(Severidad.INFO, f"Se eliminaron {len(metalicas)} vigas metálicas (regla del usuario)", ", ".join(metalicas))
+        res.metricas["vigas_metalicas_eliminadas"] = len(metalicas)
         res.metricas["porticos"] = total
         sin_cero = sorted({v for b in ctx.bloques_de(TipoBloque.DESPIECE_VCIM) for v in b.etiqueta.split("(")[-1].rstrip(")").split(", ") if v and not v.startswith("V-0")})
         if sin_cero:

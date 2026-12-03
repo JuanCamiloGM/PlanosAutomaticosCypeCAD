@@ -6,6 +6,7 @@ hoja:
   alto_rotulo: 2.2
   margen_interno: 0.6
   separacion_bloques: 0.8
+  separacion_vigas: 0.3        # entre filas de despieces de vigas (como en las entregas)
   origen_x: 0.0
   origen_y: 0.0
   reserva_columnas_alto: 8.0   # mínimo; si sobra espacio en la hoja de la planta, se usa todo

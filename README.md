@@ -37,7 +37,7 @@ queda en `<proyecto>\PLANOS-IA\<fecha>\` (DXF, DWG, `reporte.html`, `reporte.jso
 | titulos | "PLANTA ESTRUCTURAL / nivel / 1:50" |
 | despiece_zapatas | Separa los despieces de zapata en orden |
 | despiece_vcim | Refleja solo el croquis (columna hacia arriba); avisa si falta |
-| diagramador_vigas | Pórticos por piso y número; nombre junto al primer eje |
+| diagramador_vigas | Pórticos por piso y número; nombre junto al primer eje; elimina siempre las vigas metálicas (solo en despieces, no en plantas) |
 | cuadro_especificaciones | Cuadro desde la memoria; lo que falte queda PENDIENTE |
 | compaginador | Acomoda en hojas (cimentación, plantas, vigas) |
 | rotulos | Marco, rótulo, numeración E1..En, doble firma en cimentación |

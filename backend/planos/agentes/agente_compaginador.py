@@ -43,16 +43,23 @@ class AgenteCompaginador(AgenteBase):
         if planta is not None:
             # El espacio de columnas ocupa lo que queda libre en la hoja de la planta (con un mínimo).
             minimo = float(ctx.configuracion.rotulo.get("reserva_columnas_alto", 8.0))
-            alto_reserva = max(minimo, alto_util - planta.caja.alto - h.separacion_bloques - 0.01)
+            alto_reserva = alto_util - planta.caja.alto - h.separacion_bloques - 0.01
+        if planta is not None and alto_reserva < minimo:
+            res.agregar(Severidad.AVISO, "No cabe el espacio para columnas en la hoja de la planta de cimentación: "
+                        "el despiece de columnas irá en una hoja propia")
+        elif planta is not None:
             ctx.bloques.append(Bloque("reserva_columnas", TipoBloque.RESERVA_COLUMNAS, [],
                                       Caja(0, 0, ancho_util, alto_reserva), "ESPACIO PARA DESPIECE DE COLUMNAS",
                                       (0,), 0, grupo="cimentacion"))
         orden_tipos = list(TipoBloque)
         bloques = sorted(ctx.bloques, key=lambda b: (orden_tipos.index(b.tipo), b.orden))
         piezas = [
-            PiezaPagina(b.id, b.caja.ancho, b.caja.alto, self.SECCIONES[b.tipo], b.grupo or b.tipo.value) for b in bloques
+            PiezaPagina(b.id, b.caja.ancho, b.caja.alto, self._seccion(b), b.grupo or b.tipo.value) for b in bloques
         ]
-        colocaciones = Paginador(EmpaquetadorEstantes()).paginar(piezas, ancho_util, alto_util, h.separacion_bloques)
+        separaciones = {p.seccion: h.separacion_vigas for p in piezas if p.seccion.startswith("vigas")}
+        colocaciones = Paginador(EmpaquetadorEstantes()).paginar(
+            piezas, ancho_util, alto_util, h.separacion_bloques, separaciones
+        )
         por_id = {b.id: b for b in bloques}
         n_hojas = max(c.hoja for c in colocaciones) + 1
         ctx.hojas = [self._hoja(ctx, i) for i in range(n_hojas)]
@@ -76,6 +83,11 @@ class AgenteCompaginador(AgenteBase):
         for hoja in ctx.hojas:
             res.agregar(Severidad.INFO, f"{hoja.nombre}: " + ", ".join(hoja.contenido[:-1]) + (" + doble firma" if hoja.requiere_doble_firma else ""))
         return True
+
+    def _seccion(self, b: Bloque) -> str:
+        """Cada piso de vigas empieza hoja nueva (como en las entregas: una hoja por piso)."""
+        seccion = self.SECCIONES[b.tipo]
+        return f"{seccion}_piso{b.piso}" if b.tipo is TipoBloque.DESPIECE_VIGA else seccion
 
     @staticmethod
     def _hoja(ctx: ContextoEjecucion, i: int) -> Hoja:

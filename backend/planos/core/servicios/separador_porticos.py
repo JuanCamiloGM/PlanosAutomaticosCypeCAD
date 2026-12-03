@@ -12,8 +12,10 @@ class SeparadorPorticos:
 
     _VIGA = re.compile(r"\bV-\d+\b")
 
-    def __init__(self, capa_portico: str) -> None:
+    def __init__(self, capa_portico: str, capa_concreto: str = "ALZ_CONT_VIG_HORMIGON", capa_acero: str = "ALZ_CONT_VIG_ACERO") -> None:
         self._capa = capa_portico
+        self._concreto = capa_concreto
+        self._acero = capa_acero
         self._asignador = AsignadorPorEtiquetas(tolerancia_dibujo=0.05)
 
     def separar(self, entidades: list[EntidadDibujo]) -> tuple[list[Portico], list[str], list[str]]:
@@ -31,5 +33,12 @@ class SeparadorPorticos:
         for g in grupos:
             textos = [por_id[i].texto_plano for i in g.ids if por_id[i].tipo.es_texto]
             vigas = sorted({m.group(0) for t in textos for m in self._VIGA.finditer(t)})
-            porticos.append(Portico(g.etiqueta, tuple(g.ids), tuple(vigas)))
+            capas = {por_id[i].capa for i in g.ids}
+            concreto, acero = self._concreto in capas, self._acero in capas
+            porticos.append(Portico(
+                g.etiqueta, tuple(g.ids), tuple(vigas),
+                es_metalico=acero and not concreto,
+                es_mixto=acero and concreto,
+                sin_dibujo=not (acero or concreto),
+            ))
         return porticos, sin_asignar, problemas

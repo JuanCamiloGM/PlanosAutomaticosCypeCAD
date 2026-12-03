@@ -14,6 +14,7 @@ from planos.core.modelos.marco import Marco
 from planos.core.modelos.resultado_agente import ResultadoAgente
 from planos.core.servicios.agrupador_proximidad import AgrupadorProximidad
 from planos.core.servicios.clasificador_marcos import ClasificadorMarcos
+from planos.core.servicios.medidor_escala import MedidorEscala
 from planos.core.tipos.severidad import Severidad
 from planos.core.tipos.tipo_entidad import TipoEntidad
 from planos.core.tipos.tipo_marco import TipoMarco
@@ -53,6 +54,14 @@ class AgenteInventario(AgenteBase):
                 continue
             ctx.documentos_fuente[nombre] = doc
             ctx.fuentes.append(FuenteCype(nombre, ruta, dxf, fecha, tuple(marcos)))
+            for m in marcos:
+                factor = MedidorEscala().factor(doc.entidades(ids=m.ids))
+                if factor is not None and abs(factor - 1.0) > 0.03:
+                    res.agregar(
+                        Severidad.ERROR,
+                        f"'{m.clave}' ({m.tipo.value}) está dibujado a otra escala: las cotas valen {factor:.2f} veces lo que miden",
+                        "Reexporte desde CYPE a escala 1:50; no se escala el dibujo de CYPE (integridad)",
+                    )
             resumen = Counter(m.tipo.value for m in marcos)
             res.agregar(Severidad.INFO, f"'{nombre}': {len(marcos)} marcos", ", ".join(f"{k}: {v}" for k, v in resumen.items()))
         res.metricas["fuentes"] = len(ctx.fuentes)

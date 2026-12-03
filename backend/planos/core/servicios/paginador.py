@@ -16,7 +16,12 @@ class Paginador:
         self._emp = empaquetador
 
     def paginar(
-        self, piezas: list[PiezaPagina], ancho_util: float, alto_util: float, separacion: float
+        self,
+        piezas: list[PiezaPagina],
+        ancho_util: float,
+        alto_util: float,
+        separacion: float,
+        separacion_por_seccion: dict[str, float] | None = None,
     ) -> list[Colocacion]:
         colocaciones: list[Colocacion] = []
         hoja = 0
@@ -28,7 +33,8 @@ class Paginador:
             de_seccion = [p for p in piezas if p.seccion == seccion]
             elementos = [Elemento(p.clave, p.ancho, p.alto, p.grupo) for p in de_seccion]
             por_clave = {p.clave: p for p in de_seccion}
-            ubic = self._emp.empaquetar(elementos, ancho_util, separacion)
+            sep = (separacion_por_seccion or {}).get(seccion, separacion)
+            ubic = self._emp.empaquetar(elementos, ancho_util, sep)
             filas: dict[int, list] = {}
             for u in ubic:
                 filas.setdefault(u.fila, []).append(u)
@@ -44,7 +50,7 @@ class Paginador:
                     pz = por_clave[u.clave]
                     excede = pz.ancho > ancho_util + 1e-9 or pz.alto > alto_util + 1e-9
                     colocaciones.append(Colocacion(u.clave, hoja, u.x, -y_actual, excede))
-                y_actual += alto_fila + separacion
+                y_actual += alto_fila + sep
                 primera = False
             hoja += 1
         return colocaciones

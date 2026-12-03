@@ -48,6 +48,7 @@ class AnalizarProyecto:
             salida=self._fabrica.nuevo("analisis"),
         )
         resultado = self._inventario.ejecutar(ctx)
+        ctx.resultados.append(resultado)  # el inventario también va al reporte de la generación
         analisis = AnalisisProyecto(proyecto, avisos=list(proyecto.avisos))
         analisis.avisos += [h.mensaje for h in resultado.hallazgos if h.severidad.peso >= 1]
         for f in ctx.fuentes:
@@ -56,9 +57,10 @@ class AnalizarProyecto:
         lector = LectorTablaLosa()
         for m in marcos:
             nivel = m.titulo or m.clave
-            if nivel in analisis.niveles:
+            if nivel not in analisis.niveles:
+                analisis.niveles.append(nivel)
+            if nivel in analisis.losas:
                 continue
-            analisis.niveles.append(nivel)
             doc = ctx.documentos_fuente[m.fuente]
             textos = [e.texto_plano for e in doc.entidades(ids=m.ids) if e.tipo.es_texto and e.capa.startswith("TAB_")]
             losa = lector.leer(nivel, textos)

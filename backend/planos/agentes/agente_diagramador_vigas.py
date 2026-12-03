@@ -29,7 +29,12 @@ class AgenteDiagramadorVigas(AgenteBase):
             res.agregar(Severidad.AVISO, "No hay despieces de vigas de pisos en los DWG de CYPE")
             return False
         cype = ctx.configuracion.cype
-        separador = SeparadorPorticos(cype.capa_portico)
+        separador = SeparadorPorticos(
+            ctx.configuracion.cype.capa_portico,
+            ctx.configuracion.cype.capa_contorno_viga_alzado,
+            ctx.configuracion.cype.capa_contorno_viga_acero,
+        )
+        metalicas: list[str] = []
         armador = ArmadorPorticos(ctx)
         vistas: set[str] = set()
         por_piso: Counter = Counter()
@@ -42,6 +47,15 @@ class AgenteDiagramadorVigas(AgenteBase):
             if sin_asignar:
                 res.agregar(Severidad.ERROR, f"{marco.clave}: {len(sin_asignar)} entidades sin pórtico asignado")
             for portico in porticos:
+                if portico.sin_dibujo:
+                    res.agregar(Severidad.AVISO, f"{marco.clave} {portico.etiqueta}: CYPE dejó solo la etiqueta, sin dibujo; se omite")
+                    continue
+                if portico.es_metalico:
+                    metalicas += list(portico.vigas) or [portico.etiqueta]
+                    continue  # regla del usuario: las vigas metálicas siempre se eliminan
+                if portico.es_mixto:
+                    res.agregar(Severidad.AVISO, f"{marco.clave} {portico.etiqueta}: mezcla vigas de concreto y metálicas; "
+                                "se deja completo para no desarmar el dibujo de CYPE", ", ".join(portico.vigas))
                 if portico.vigas and all(v.startswith("V-0") for v in portico.vigas):
                     continue  # vigas de cimentación: las arma el agente despiece_vcim
                 if portico.vigas and set(portico.vigas) <= vistas:
@@ -53,6 +67,9 @@ class AgenteDiagramadorVigas(AgenteBase):
                 por_piso[bloque.piso] += 1
                 for a in avisos_p:
                     res.agregar(Severidad.AVISO, a)
+        if metalicas:
+            res.agregar(Severidad.INFO, f"Se eliminaron {len(metalicas)} vigas metálicas (regla del usuario)", ", ".join(metalicas))
+        res.metricas["vigas_metalicas_eliminadas"] = len(metalicas)
         res.metricas["porticos"] = sum(por_piso.values())
         res.agregar(Severidad.INFO, "Pórticos por piso: " + ", ".join(f"piso {p}: {n}" for p, n in sorted(por_piso.items())))
         res.agregar(

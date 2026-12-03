@@ -112,4 +112,5 @@ class Contenedor:
             placas=placas,
             fuentes=list(ctx_analisis.fuentes),
             documentos_fuente=dict(ctx_analisis.documentos_fuente),
+            resultados=list(ctx_analisis.resultados),
         )
