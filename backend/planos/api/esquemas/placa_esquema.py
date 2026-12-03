@@ -4,6 +4,8 @@ from pydantic import BaseModel, Field
 
 
 class PlacaEsquema(BaseModel):
+    """Placa aligerada de un nivel (validación de la web)."""
+
     nivel: str
     ancho_vigueta: float = Field(gt=0, description="m")
     altura_placa: float = Field(gt=0, description="m")

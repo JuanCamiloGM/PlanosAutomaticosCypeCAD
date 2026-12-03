@@ -8,6 +8,8 @@ from planos.core.modelos.caja import Caja
 
 
 class ComandoRenderizar(IComando):
+    """Convierte hojas de un plano en imágenes (solo lectura)."""
+
     nombre = "renderizar"
     ayuda = "Convierte las hojas de un DWG/DXF (generado o de una entrega) en imágenes PNG, solo lectura"
 

@@ -11,6 +11,8 @@ from planos.cli.i_comando import IComando
 
 
 class ComandoGenerar(IComando):
+    """Genera los planos con una solicitud confirmada."""
+
     nombre = "generar"
     ayuda = "Genera los planos con una solicitud confirmada por el usuario (JSON); el avance sale por stderr"
 

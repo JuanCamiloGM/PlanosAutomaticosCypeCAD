@@ -147,4 +147,8 @@ class IDocumentoDibujo(ABC):
         """Entidades de CYPE que no se pudieron copiar (tipo no soportado). Deben ir al reporte."""
 
     @abstractmethod
+    def eliminar_capas_vacias(self) -> list[str]:
+        """Quita las capas que no tienen ninguna entidad (sin basura en el plano). Devuelve sus nombres."""
+
+    @abstractmethod
     def guardar(self, ruta: str) -> None: ...

@@ -8,6 +8,8 @@ from planos.cli.i_comando import IComando
 
 
 class ComandoProyectos(IComando):
+    """Lista las carpetas de proyecto."""
+
     nombre = "proyectos"
     ayuda = "Lista las carpetas EST-XXXX (opcionalmente filtradas por texto)"
 

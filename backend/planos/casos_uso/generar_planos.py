@@ -66,6 +66,9 @@ class GenerarPlanos:
             os.makedirs(ctx.carpeta_salida, exist_ok=True)
             base = f"{ctx.datos.codigo or 'PLANOS'}_PLANOS-IA"
             dxf = os.path.join(ctx.carpeta_salida, base + ".dxf")
+            vacias = ctx.salida.eliminar_capas_vacias()
+            if vacias:
+                res.agregar(Severidad.INFO, f"Capas vacías eliminadas: {', '.join(vacias)}")
             ctx.salida.guardar(dxf)
             res.metricas["archivo_dxf"] = dxf
             if self._conversor is None:

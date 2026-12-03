@@ -9,6 +9,8 @@ from planos.cli.i_comando import IComando
 
 
 class ComandoAnalizar(IComando):
+    """Analiza sin generar y deja el borrador de solicitud con lo que falta preguntar."""
+
     nombre = "analizar"
     ayuda = "Analiza un proyecto (sin generar): niveles, losas, decisiones, borrador de solicitud y pendientes"
 
@@ -23,6 +25,8 @@ class ComandoAnalizar(IComando):
     def ejecutar(self, args: argparse.Namespace) -> dict:
         if not os.path.isdir(args.carpeta):
             raise FileNotFoundError(f"No existe la carpeta: {args.carpeta}")
+        if args.borrador:
+            self._servicio.exigir_escribible(args.borrador, args.carpeta)
         sesion = self._servicio.analizar(args.carpeta, args.imagenes)
         datos = self._servicio.describir(sesion, con_borrador=True)
         if args.borrador:

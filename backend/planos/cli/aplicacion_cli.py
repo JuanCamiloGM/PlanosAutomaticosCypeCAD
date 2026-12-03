@@ -29,7 +29,7 @@ class AplicacionCli:
             codigo = 0
         except SolicitudInvalida as ex:
             resultado, codigo = {"ok": False, "error": "Solicitud incompleta o inválida", "errores": ex.errores}, 1
-        except (FileNotFoundError, ValueError, RuntimeError, KeyError, json.JSONDecodeError) as ex:
+        except (FileNotFoundError, PermissionError, ValueError, RuntimeError, KeyError, json.JSONDecodeError) as ex:
             resultado, codigo = {"ok": False, "error": f"{type(ex).__name__}: {ex}"}, 1
         print(json.dumps(resultado, ensure_ascii=False, indent=2, default=str))
         return codigo

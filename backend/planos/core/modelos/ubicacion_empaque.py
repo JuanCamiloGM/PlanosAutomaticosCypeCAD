@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Ubicacion:
+    """Posición asignada a un elemento dentro de una fila de empaque."""
+
     clave: str
     x: float
     y_sup: float

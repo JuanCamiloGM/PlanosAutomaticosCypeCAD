@@ -12,7 +12,8 @@ class ConversorAccoreconsole(IConversorDwg):
     """Convierte con la consola de AutoCAD sin interfaz (accoreconsole.exe).
 
     Siempre trabaja sobre una copia en una carpeta temporal propia: el DWG original nunca
-    se abre directamente ni se puede guardar encima.
+    se abre directamente ni se puede guardar encima. Los guiones de AutoCAD solo admiten rutas
+    en ASCII: si la carpeta temporal del usuario tiene tildes o Ñ, se usa una carpeta pública.
     """
 
     def __init__(self, ruta_accoreconsole: str, tiempo_maximo_s: int = 900) -> None:
@@ -22,7 +23,7 @@ class ConversorAccoreconsole(IConversorDwg):
         self._tiempo = tiempo_maximo_s
 
     def dwg_a_dxf(self, ruta_dwg: str, ruta_dxf: str) -> None:
-        with tempfile.TemporaryDirectory(prefix="planos_") as tmp:
+        with tempfile.TemporaryDirectory(prefix="planos_", dir=self._temporal()) as tmp:
             copia = os.path.join(tmp, "origen.dwg")
             shutil.copy2(ruta_dwg, copia)
             destino = os.path.join(tmp, "salida.dxf")
@@ -33,13 +34,24 @@ class ConversorAccoreconsole(IConversorDwg):
     def dxf_a_dwg(self, ruta_dxf: str, ruta_dwg: str) -> None:
         if os.path.exists(ruta_dwg):
             raise FileExistsError(f"No se sobrescribe un DWG existente: {ruta_dwg}")
-        with tempfile.TemporaryDirectory(prefix="planos_") as tmp:
+        with tempfile.TemporaryDirectory(prefix="planos_", dir=self._temporal()) as tmp:
             copia = os.path.join(tmp, "origen.dxf")
             shutil.copy2(ruta_dxf, copia)
             destino = os.path.join(tmp, "salida.dwg")
             self._ejecutar(copia, ["_.ZOOM\n_E", f'_.SAVEAS\n2018\n"{destino}"'], tmp)
             self._exigir(destino, ruta_dxf)
             shutil.move(destino, ruta_dwg)
+
+    @staticmethod
+    def _temporal() -> str:
+        base = tempfile.gettempdir()
+        if base.isascii():
+            return base
+        publica = os.path.join(os.environ.get("PUBLIC", r"C:\Users\Public"), "PlanosCype", "tmp")
+        if not publica.isascii():
+            raise RuntimeError(f"No hay una carpeta temporal con ruta ASCII para AutoCAD: {publica}")
+        os.makedirs(publica, exist_ok=True)
+        return publica
 
     def _ejecutar(self, archivo: str, comandos: list[str], carpeta: str) -> None:
         guion = os.path.join(carpeta, "guion.scr")

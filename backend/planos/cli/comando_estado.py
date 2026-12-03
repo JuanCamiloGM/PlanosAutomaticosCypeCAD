@@ -7,6 +7,8 @@ from planos.cli.i_comando import IComando
 
 
 class ComandoEstado(IComando):
+    """Muestra el estado de la instalación."""
+
     nombre = "estado"
     ayuda = "Revisa la instalación: AutoCAD, carpeta de proyectos, datos fijos del rótulo"
 

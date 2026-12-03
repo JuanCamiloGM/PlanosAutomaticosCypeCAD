@@ -410,6 +410,21 @@ class DocumentoEzdxf(IDocumentoDibujo):
     def no_importadas(self) -> list[str]:
         return list(self._no_importadas)
 
+    _CAPAS_FIJAS = ("0", "Defpoints")
+
+    def eliminar_capas_vacias(self) -> list[str]:
+        self._exigir_escritura()
+        for imp in self._importadores.values():  # los bloques importados también usan capas
+            imp.finalize()
+        self._importadores.clear()
+        usadas = {e.dxf.layer for e in self._msp} | {e.dxf.layer for b in self._doc.blocks for e in b}
+        vacias = sorted(
+            c.dxf.name for c in self._doc.layers if c.dxf.name not in usadas and c.dxf.name not in self._CAPAS_FIJAS
+        )
+        for nombre in vacias:
+            self._doc.layers.remove(nombre)
+        return vacias
+
     def guardar(self, ruta: str) -> None:
         for imp in self._importadores.values():
             imp.finalize()

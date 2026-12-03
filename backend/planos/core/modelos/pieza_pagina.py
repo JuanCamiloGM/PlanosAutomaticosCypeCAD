@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class PiezaPagina:
+    """Bloque a paginar en hojas, con su sección (cimentación, plantas, vigas)."""
+
     clave: str
     ancho: float
     alto: float

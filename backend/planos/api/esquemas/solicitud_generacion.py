@@ -6,6 +6,8 @@ from planos.api.esquemas.rotulo_esquema import RotuloEsquema
 
 
 class SolicitudGeneracion(BaseModel):
+    """Pedido de generación desde la web (se convierte con LectorSolicitud)."""
+
     carpeta: str
     rotulo: RotuloEsquema
     numeracion: NumeracionEsquema

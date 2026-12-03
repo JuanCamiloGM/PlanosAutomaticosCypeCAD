@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 
 import yaml
 
+from planos.composicion.localizador_autocad import LocalizadorAutocad
+
 
 @dataclass(frozen=True)
 class AjustesLocales:
@@ -27,7 +29,7 @@ class AjustesLocales:
             os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "PlanosCype", "cache"
         )
         return AjustesLocales(
-            accoreconsole=datos.get("accoreconsole", r"C:\Program Files\Autodesk\AutoCAD 2021\accoreconsole.exe"),
+            accoreconsole=LocalizadorAutocad().localizar(str(datos.get("accoreconsole") or "")),
             carpeta_cache=cache,
             subcarpeta_salida=datos.get("subcarpeta_salida", "PLANOS-IA"),
             puerto=int(datos.get("puerto", 8766)),

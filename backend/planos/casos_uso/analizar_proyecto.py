@@ -74,6 +74,11 @@ class AnalizarProyecto:
             losa = lector.leer(nivel, textos)
             if losa is not None:
                 analisis.losas[nivel] = losa
+        if not analisis.niveles:
+            analisis.avisos.append(
+                "No hay plantas estructurales de CYPE en este proyecto (¿falta exportar EST.DWG?): "
+                "solo se armará lo de cimentación. Los N+x.dwg sin marcos de CYPE son fondos de arquitectura."
+            )
         analisis.dictamen = self._analista.analizar(self._expediente(analisis, ctx, marcos))
         return analisis, ctx
 

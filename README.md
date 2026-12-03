@@ -116,6 +116,18 @@ del mismo piso. Las vigas metálicas se eliminan siempre de los despieces (no de
 El STRETCH (estirar en altura) existe y solo puede alargar líneas verticales de referencia;
 CYPE ya entrega los alzados casi sin franjas vacías, así que la compactación posible es pequeña.
 
+## Pruebas
+
+- `python -m pytest` — pruebas unitarias y de arquitectura (no necesitan AutoCAD).
+- `python herramientas\prueba_punta_a_punta.py --salida <carpeta> 0377 0386 ...` — prueba con
+  proyectos reales por la misma línea de comandos que usa Claude. Verifica que se pida la
+  numeración de ejes, que se rechace una solicitud sin ella, integridad, hojas E1..En, doble
+  firma, DWG/DXF escritos, sin capas basura, la vista de la hoja 1 y que **la carpeta del
+  proyecto quede intacta** (mismos archivos, tamaño y fecha). Escribe solo en `--salida`.
+
+El programa nunca escribe dentro de la carpeta de proyectos salvo en `<proyecto>\PLANOS-IA`
+(lo impide `GuardiaRutas`, no solo la instrucción a Claude).
+
 ## Arquitectura
 
 ```

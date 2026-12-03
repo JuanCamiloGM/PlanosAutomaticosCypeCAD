@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Elemento:
+    """Rectángulo a acomodar en filas (despiece), con su grupo y su eje de alineación."""
+
     clave: str
     ancho: float
     alto: float
