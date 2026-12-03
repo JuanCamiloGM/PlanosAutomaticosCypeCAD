@@ -45,6 +45,25 @@ queda en `<proyecto>\PLANOS-IA\<fecha>\` (DXF, DWG, `reporte.html`, `reporte.jso
 
 Si a un agente le falta un insumo, no se detiene la corrida: queda en el reporte.
 
+## Maestro coordinador
+
+Los agentes no corren solos: el **maestro coordinador** los ejecuta uno por uno.
+- Cada agente trabaja dentro de su propio "paso" del dibujo (todo queda en un diario).
+- Después de cada agente verifica la integridad contra los DWG de CYPE.
+- Si un agente altera datos de CYPE, escribe donde no debe o se cae a mitad de trabajo,
+  **deshace exactamente lo que hizo ese agente** (dibujo y estado) y sigue con los demás.
+- Los agentes que dependen de uno revertido no se ejecutan, y el reporte dice por qué.
+- Al final, el **revisor maestro** hace la revisión completa (integridad, rótulos, memoria,
+  completitud) y se verifica el DWG que guardó AutoCAD.
+
+## Despiece de vigas
+
+Un piso por hoja, en orden de pórtico; cada fila alineada por el eje de las vigas (viga y cotas
+a la misma altura), separación de 0.3 m entre filas. Si una fila no cabe, se adelanta un pórtico
+del mismo piso. Las vigas metálicas se eliminan siempre de los despieces (no de las plantas).
+El STRETCH (estirar en altura) existe y solo puede alargar líneas verticales de referencia;
+CYPE ya entrega los alzados casi sin franjas vacías, así que la compactación posible es pequeña.
+
 ## Arquitectura
 
 ```

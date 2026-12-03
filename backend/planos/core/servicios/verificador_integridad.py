@@ -20,8 +20,9 @@ class VerificadorIntegridad:
     Toda entidad creada por un agente debe estar en una capa que ese agente tiene permitida.
     """
 
-    def __init__(self, tolerancia: float = 1e-4) -> None:
+    def __init__(self, tolerancia: float = 1e-4, capas_elasticas: tuple[str, ...] = ()) -> None:
         self._tol = tolerancia
+        self._elasticas = capas_elasticas
 
     def verificar(
         self,
@@ -93,10 +94,26 @@ class VerificadorIntegridad:
         if original.altura is not None and salida.altura is not None and abs(original.altura - salida.altura) > self._tol:
             return "cambió la altura del texto"
         esperado = [traza.transformacion.aplicar(p) for p in original.puntos]
+        if traza.estirada:
+            return self._comparar_estirada(original, salida, esperado)
         if len(esperado) != len(salida.puntos):
             return f"cambió el número de vértices {len(esperado)} -> {len(salida.puntos)}"
         if not self._mismos_puntos(esperado, list(salida.puntos), traza.transformacion.es_espejo):
             return "la geometría no coincide con la original transformada"
+        return ""
+
+    def _comparar_estirada(self, original: EntidadDibujo, salida: EntidadDibujo, esperado: list[Punto]) -> str:
+        """STRETCH: solo líneas verticales de referencia; pueden cambiar de largo, pero deben
+        seguir verticales y en la misma posición horizontal."""
+        if original.capa not in self._elasticas:
+            return f"se estiró una entidad de la capa {original.capa}, que no es de referencia"
+        if original.tipo.value != "linea" or len(salida.puntos) != 2:
+            return "solo se pueden estirar líneas"
+        a, b = salida.puntos
+        if abs(a.x - b.x) > self._tol or abs(esperado[0].x - esperado[1].x) > self._tol:
+            return "la línea estirada no es vertical"
+        if abs(a.x - esperado[0].x) > self._tol:
+            return "la línea estirada cambió de posición horizontal"
         return ""
 
     def _mismos_puntos(self, a: list[Punto], b: list[Punto], espejo: bool) -> bool:

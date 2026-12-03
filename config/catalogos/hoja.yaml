@@ -4,7 +4,7 @@ hoja:
   alto_papel: 30.5
   margen_marco: 1.25
   alto_rotulo: 2.2
-  margen_interno: 0.6
+  margen_interno: 0.25
   separacion_bloques: 0.8
   separacion_vigas: 0.3        # entre filas de despieces de vigas (como en las entregas)
   origen_x: 0.0

@@ -36,7 +36,9 @@ class AgenteRevisorMaestro(AgenteBase):
         return True
 
     def _integridad(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> None:
-        informe = VerificadorIntegridad().verificar(ctx.salida, ctx.documentos_fuente, ctx.configuracion.capas)
+        informe = VerificadorIntegridad(capas_elasticas=ctx.configuracion.cype.capas_elasticas).verificar(
+            ctx.salida, ctx.documentos_fuente, ctx.configuracion.capas
+        )
         res.metricas["entidades_cype_verificadas"] = informe.entidades_cype_verificadas
         res.metricas["entidades_agentes_verificadas"] = informe.entidades_agentes_verificadas
         res.metricas["diferencias_integridad"] = len(informe.diferencias)

@@ -9,7 +9,7 @@ class ConfigHoja:
     alto_papel: float = 30.5
     margen_marco: float = 1.25
     alto_rotulo: float = 2.2
-    margen_interno: float = 0.6
+    margen_interno: float = 0.25
     separacion_bloques: float = 0.8
     separacion_vigas: float = 0.3
     separacion_hojas: float = 0.0

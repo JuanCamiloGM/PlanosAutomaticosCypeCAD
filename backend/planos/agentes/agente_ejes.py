@@ -25,6 +25,7 @@ class AgenteEjes(AgenteBase):
 
     nombre = "ejes"
     descripcion = "Coloca y acota los ejes de columnas en cada planta"
+    requiere = ()
 
     def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
         plantas = ctx.bloques_de(TipoBloque.PLANTA_CIMENTACION) + ctx.bloques_de(TipoBloque.PLANTA_PISO)

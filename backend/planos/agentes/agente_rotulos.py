@@ -16,6 +16,7 @@ class AgenteRotulos(AgenteBase):
 
     nombre = "rotulos"
     descripcion = "Dibuja marco y rótulo de cada hoja con la numeración final"
+    requiere = ('compaginador',)
 
     def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
         if not ctx.hojas:

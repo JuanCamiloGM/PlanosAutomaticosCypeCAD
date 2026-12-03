@@ -18,6 +18,7 @@ class AgenteDespieceZapatas(AgenteBase):
 
     nombre = "despiece_zapatas"
     descripcion = "Separa y ordena el despiece de cada zapata"
+    requiere = ('planta_cimentacion',)
 
     def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
         planta = next(iter(ctx.bloques_de(TipoBloque.PLANTA_CIMENTACION)), None)

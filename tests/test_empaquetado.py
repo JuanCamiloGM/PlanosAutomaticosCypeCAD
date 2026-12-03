@@ -15,3 +15,12 @@ def test_cada_seccion_empieza_hoja_nueva():
     piezas = [PiezaPagina("a", 5, 5, "cim", "g"), PiezaPagina("b", 5, 5, "plantas", "g")]
     c = {x.clave: x for x in Paginador(EmpaquetadorEstantes()).paginar(piezas, 30, 20, 0.5)}
     assert c["a"].hoja == 0 and c["b"].hoja == 1
+
+
+def test_fila_alineada_por_eje_de_viga():
+    # A: eje a 1.0 m del borde superior; B: eje a 2.5 m. Deben quedar con el eje a la misma altura.
+    e = [Elemento("A", 5, 3, "p1", ancla=1.0), Elemento("B", 5, 4, "p1", ancla=2.5)]
+    u = {x.clave: x for x in EmpaquetadorEstantes().empaquetar(e, 20, 0.3)}
+    assert u["A"].fila == u["B"].fila == 0
+    assert abs((u["A"].y_sup - 1.0) - (u["B"].y_sup - 2.5)) < 1e-9
+    assert u["A"].desfase == 1.5 and u["B"].desfase == 0.0

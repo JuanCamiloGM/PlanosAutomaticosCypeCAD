@@ -59,6 +59,23 @@ class IDocumentoDibujo(ABC):
         """Aplica una transformación rígida (mover, espejo). Rechaza cualquier otra."""
 
     @abstractmethod
+    def estirar_vertical(
+        self, ids_mover: Iterable[str], ids_elasticos: Iterable[str], y_corte: float, dy: float
+    ) -> None:
+        """STRETCH vertical: mueve en bloque 'ids_mover' (lo que está debajo del corte) una
+        distancia dy y alarga o acorta las líneas verticales 'ids_elasticos' que cruzan el corte.
+        Nada más cambia de forma; los textos y valores de cota no se tocan."""
+
+    @abstractmethod
+    def comenzar_paso(self, nombre: str) -> None:
+        """Todo lo que se haga desde ahora queda registrado a nombre de este paso."""
+
+    @abstractmethod
+    def revertir_paso(self, nombre: str) -> int:
+        """Deshace todo lo que hizo un paso (crear, importar, mover, estirar). Devuelve cuántas
+        operaciones se deshicieron. Nunca toca los DWG de CYPE."""
+
+    @abstractmethod
     def eliminar_propias(self, ids: Iterable[str], autor: str) -> None:
         """Borra entidades creadas por el mismo agente. Nunca borra entidades de CYPE."""
 

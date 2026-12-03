@@ -15,6 +15,7 @@ class AgenteTitulos(AgenteBase):
 
     nombre = "titulos"
     descripcion = "Pone nombre, nivel y escala a cada planta"
+    requiere = ()
 
     def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
         plantas = ctx.bloques_de(TipoBloque.PLANTA_CIMENTACION) + ctx.bloques_de(TipoBloque.PLANTA_PISO)

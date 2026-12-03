@@ -8,3 +8,4 @@ class Ubicacion:
     x: float
     y_sup: float
     fila: int
+    desfase: float = 0.0  # cuánto baja respecto al borde superior de la fila (alineación por eje)

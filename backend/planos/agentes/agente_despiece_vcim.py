@@ -17,6 +17,7 @@ class AgenteDespieceVcim(AgenteBase):
 
     nombre = "despiece_vcim"
     descripcion = "Prepara el despiece de vigas de cimentación (espejo del croquis)"
+    requiere = ('inventario',)
 
     def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
         marcos, avisos = SelectorFuentes().elegir(ctx.fuentes, TipoMarco.DESPIECE_VCIM)

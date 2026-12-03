@@ -54,7 +54,7 @@ class AgenteCompaginador(AgenteBase):
         orden_tipos = list(TipoBloque)
         bloques = sorted(ctx.bloques, key=lambda b: (orden_tipos.index(b.tipo), b.orden))
         piezas = [
-            PiezaPagina(b.id, b.caja.ancho, b.caja.alto, self._seccion(b), b.grupo or b.tipo.value) for b in bloques
+            PiezaPagina(b.id, b.caja.ancho, b.caja.alto, self._seccion(b), b.grupo or b.tipo.value, b.ancla) for b in bloques
         ]
         separaciones = {p.seccion: h.separacion_vigas for p in piezas if p.seccion.startswith("vigas")}
         colocaciones = Paginador(EmpaquetadorEstantes()).paginar(

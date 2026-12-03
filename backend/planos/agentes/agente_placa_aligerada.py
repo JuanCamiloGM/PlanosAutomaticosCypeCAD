@@ -25,6 +25,7 @@ class AgentePlacaAligerada(AgenteBase):
 
     nombre = "placa_aligerada"
     descripcion = "Dibuja y acota las viguetas de la placa aligerada"
+    requiere = ('plantas',)
 
     ALTURA_ROTULO = 0.06
     FRACCIONES_COTA = (0.25, 0.5, 0.75, 0.15, 0.85)

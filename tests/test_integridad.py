@@ -62,3 +62,34 @@ def test_capa_sin_permiso_se_reporta():
     s.agregar_linea(Punto(0, 0), Punto(1, 0), "ZAPATAS", "ejes")
     informe = VerificadorIntegridad().verificar(s, {"FUENTE": f}, CAPAS)
     assert any("sin permiso" in d for d in informe.diferencias)
+
+
+def test_estiramiento_vertical_y_reversion_de_un_paso():
+    doc = ezdxf.new()
+    msp = doc.modelspace()
+    msp.add_line((0, 0), (0, 5), dxfattribs={"layer": "ALZ_REF_COT_LIN_AUX_COTA"})
+    msp.add_text("4#6 L=600", height=0.1, dxfattribs={"layer": "ALZ_ARM_LONG_TXT_LONG"}).set_placement((1, 1))
+    f = DocumentoEzdxf(doc, "FUENTE", solo_lectura=True)
+    s = salida()
+    s.comenzar_paso("planta")
+    ids = s.importar(f, [e.id for e in f.entidades()], Transformacion.identidad())
+    linea = [e.id for e in s.entidades(capas=["ALZ_REF_COT_LIN_AUX_COTA"])]
+    texto = [e.id for e in s.entidades(capas=["ALZ_ARM_LONG_TXT_LONG"])]
+    s.comenzar_paso("compactar")
+    s.estirar_vertical(texto, linea, y_corte=2.0, dy=0.5)
+    verif = VerificadorIntegridad(capas_elasticas=("ALZ_REF_COT_LIN_AUX_COTA",))
+    assert verif.verificar(s, {"FUENTE": f}, CAPAS).ok  # texto movido rígido, línea estirada vertical
+    assert s.entidades(ids=texto)[0].puntos[0].y == 1.5
+    assert s.revertir_paso("compactar") == 1
+    assert s.entidades(ids=texto)[0].puntos[0].y == 1.0
+    assert s.entidades(ids=linea)[0].puntos[0].y == 0.0
+    assert s.revertir_paso("planta") == 1 and not s.entidades()
+    assert len(ids) == 2
+
+
+def test_estirar_capa_no_permitida_es_error_de_integridad():
+    f, s = fuente(), salida()
+    s.importar(f, [e.id for e in f.entidades()], Transformacion.identidad())
+    linea = [e.id for e in s.entidades(capas=["ALZ_CONT_NUDOS"])]
+    with pytest.raises(ValueError):
+        s.estirar_vertical([], linea, y_corte=0.0, dy=0.2)  # la línea es horizontal: no se puede estirar

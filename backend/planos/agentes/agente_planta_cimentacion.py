@@ -18,6 +18,7 @@ class AgentePlantaCimentacion(AgenteBase):
 
     nombre = "planta_cimentacion"
     descripcion = "Toma la planta de cimentación de CYPE sin sus vigas"
+    requiere = ('inventario',)
 
     def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
         marcos, avisos = SelectorFuentes().elegir(ctx.fuentes, TipoMarco.PLANTA_CIMENTACION)

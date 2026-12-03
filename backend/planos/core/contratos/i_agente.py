@@ -18,5 +18,10 @@ class IAgente(ABC):
     @abstractmethod
     def descripcion(self) -> str: ...
 
+    @property
+    def requiere(self) -> tuple[str, ...]:
+        """Agentes de los que depende. Si alguno fue revertido, este no se ejecuta."""
+        return ()
+
     @abstractmethod
     def ejecutar(self, contexto: ContextoEjecucion) -> ResultadoAgente: ...

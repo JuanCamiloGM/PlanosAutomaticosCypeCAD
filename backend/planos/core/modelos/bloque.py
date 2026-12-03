@@ -24,3 +24,4 @@ class Bloque:
     marco_origen: str = ""
     transformacion: Transformacion = field(default_factory=Transformacion)
     grupo: str = ""
+    ancla: float = 0.0  # distancia del borde superior al eje de la viga (despieces de vigas)

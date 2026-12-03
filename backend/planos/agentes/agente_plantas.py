@@ -17,6 +17,7 @@ class AgentePlantas(AgenteBase):
 
     nombre = "plantas"
     descripcion = "Toma las plantas estructurales de cada nivel"
+    requiere = ('inventario',)
 
     def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
         marcos, avisos = SelectorFuentes().elegir_por_nombre(ctx.fuentes, TipoMarco.PLANTA_PISO)

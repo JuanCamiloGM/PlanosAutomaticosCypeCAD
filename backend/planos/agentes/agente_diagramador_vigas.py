@@ -20,6 +20,7 @@ class AgenteDiagramadorVigas(AgenteBase):
 
     nombre = "diagramador_vigas"
     descripcion = "Ordena los despieces de vigas por piso y número"
+    requiere = ('inventario',)
 
     def _trabajar(self, ctx: ContextoEjecucion, res: ResultadoAgente) -> bool:
         marcos, avisos = SelectorFuentes().elegir_por_nombre(ctx.fuentes, TipoMarco.DESPIECE_VIGAS)

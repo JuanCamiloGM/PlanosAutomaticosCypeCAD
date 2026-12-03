@@ -17,6 +17,7 @@ class AgenteVigasCimentacion(AgenteBase):
 
     nombre = "vigas_cimentacion"
     descripcion = "Copia las vigas V-0xx a la planta de cimentación por columna común"
+    requiere = ('planta_cimentacion',)
 
     TOLERANCIA = 0.001
 

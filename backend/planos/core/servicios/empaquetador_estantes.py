@@ -7,7 +7,8 @@ from planos.core.modelos.ubicacion_empaque import Ubicacion
 class EmpaquetadorEstantes:
     """Acomoda elementos por filas (estantes) respetando el orden.
 
-    Cada fila se llena de izquierda a derecha. Si el siguiente elemento no cabe, se busca
+    Cada fila se llena de izquierda a derecha y sus elementos se alinean por su 'ancla' (el eje
+    de la viga); si el ancla es 0 quedan alineados por arriba. Si el siguiente elemento no cabe, se busca
     más adelante uno del mismo grupo (p. ej. del mismo piso) que sí quepa, para no dejar
     huecos; nunca se adelanta un elemento de otro grupo. Las filas se alinean por arriba.
     """
@@ -35,7 +36,6 @@ class EmpaquetadorEstantes:
                     x_e = 0.0 if not en_fila else x + separacion
                     ubicaciones.append(Ubicacion(e.clave, x_e, y_sup, fila))
                     x = x_e + e.ancho
-                    alto_fila = max(alto_fila, e.alto)
                     en_fila.append(e)
                     pendientes.pop(i)
                     continue
@@ -43,6 +43,14 @@ class EmpaquetadorEstantes:
                 if e.grupo != en_fila[0].grupo:
                     break
                 i += 1
+            # Alineación por eje: todos los elementos de la fila con el eje a la misma altura.
+            profundidad = max((e.ancla for e in en_fila), default=0.0)
+            por_clave = {e.clave: e for e in en_fila}
+            for i, u in enumerate(ubicaciones):
+                if u.fila == fila and u.clave in por_clave:
+                    desfase = profundidad - por_clave[u.clave].ancla
+                    ubicaciones[i] = Ubicacion(u.clave, u.x, u.y_sup - desfase, u.fila, desfase)
+                    alto_fila = max(alto_fila, desfase + por_clave[u.clave].alto)
             y_sup -= alto_fila + separacion
             fila += 1
         return ubicaciones

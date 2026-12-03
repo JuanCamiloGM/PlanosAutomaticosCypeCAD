@@ -42,6 +42,8 @@ class ArmadorPorticos:
         numeros = [n for n in (self._orden.numero_de_viga(v) for v in portico.vigas) if n is not None]
         pisos = [p for p in (self._orden.piso_de_viga(v) for v in portico.vigas) if p is not None]
         piso = min(pisos) if pisos else 99
+        caja_bloque = sal.caja_de(nuevos)
+        ancla = self._ancla(nuevos, caja_bloque.ymax) if caja_bloque else 0.0
         bloque = Bloque(
             id=f"{tipo.value}_{marco_clave}_{portico.etiqueta}",
             tipo=tipo,
@@ -53,8 +55,18 @@ class ArmadorPorticos:
             marco_origen=marco_clave,
             transformacion=t,
             grupo=f"piso{piso}",
+            ancla=ancla,
         )
         return bloque, avisos
+
+    def _ancla(self, ids: list[str], y_superior: float) -> float:
+        """Distancia desde el borde superior del pórtico hasta el eje de su viga."""
+        capas = (self._cype.capa_contorno_viga_alzado, self._cype.capa_contorno_viga_acero)
+        lineas = [e for e in self._ctx.salida.entidades(ids=ids, capas=capas) if e.caja and e.caja.alto < 1e-6]
+        if not lineas:
+            return 0.0
+        eje = (min(e.caja.ymin for e in lineas) + max(e.caja.ymax for e in lineas)) / 2
+        return y_superior - eje
 
     def _reflejar(self, ids: list[str], etiqueta: str) -> list[str]:
         sal = self._ctx.salida

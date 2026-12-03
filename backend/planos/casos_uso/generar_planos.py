@@ -4,6 +4,7 @@ import os
 import time
 from datetime import datetime
 
+from planos.casos_uso.coordinador_maestro import CoordinadorMaestro
 from planos.core.contratos.i_agente import IAgente
 from planos.core.contratos.i_conversor_dwg import IConversorDwg
 from planos.core.contratos.i_escritor_reporte import IEscritorReporte
@@ -41,12 +42,8 @@ class GenerarPlanos:
     def ejecutar(self, ctx: ContextoEjecucion) -> ReporteFinal:
         reporte = ReporteFinal(ctx.proyecto.codigo, ctx.proyecto.carpeta, datetime.now().isoformat(timespec="seconds"))
         total = len(self._agentes) + 1
-        for paso, agente in enumerate(self._agentes, start=1):
-            self._notificador.publicar(EventoProgreso(agente.nombre, EstadoAgente.EJECUTANDO, agente.descripcion, paso, total))
-            resultado = agente.ejecutar(ctx)
-            ctx.resultados.append(resultado)
-            ultimo = resultado.hallazgos[-1].mensaje if resultado.hallazgos else ""
-            self._notificador.publicar(EventoProgreso(agente.nombre, resultado.estado, ultimo, paso, total))
+        coordinacion = CoordinadorMaestro(self._notificador).ejecutar(self._agentes, ctx, total)
+        ctx.resultados.append(coordinacion)
         guardado = self._guardar(ctx)
         ctx.resultados.append(guardado)
         self._notificador.publicar(EventoProgreso(self.NOMBRE_GUARDADO, guardado.estado, "Archivos escritos", total, total))

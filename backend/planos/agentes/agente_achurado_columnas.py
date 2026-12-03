@@ -15,6 +15,7 @@ class AgenteAchuradoColumnas(AgenteBase):
 
     nombre = "achurado_columnas"
     descripcion = "Achura las columnas en planta (SOLID, ACHURADO FUERTE)"
+    requiere = ()
 
     CAPA = "ACHURADO FUERTE"
     TOL = 1e-4

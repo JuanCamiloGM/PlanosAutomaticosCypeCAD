@@ -31,7 +31,7 @@ class Paginador:
                 secciones.append(p.seccion)
         for seccion in secciones:
             de_seccion = [p for p in piezas if p.seccion == seccion]
-            elementos = [Elemento(p.clave, p.ancho, p.alto, p.grupo) for p in de_seccion]
+            elementos = [Elemento(p.clave, p.ancho, p.alto, p.grupo, p.ancla) for p in de_seccion]
             por_clave = {p.clave: p for p in de_seccion}
             sep = (separacion_por_seccion or {}).get(seccion, separacion)
             ubic = self._emp.empaquetar(elementos, ancho_util, sep)
@@ -42,14 +42,14 @@ class Paginador:
             primera = True
             for n_fila in sorted(filas):
                 fila = filas[n_fila]
-                alto_fila = max(por_clave[u.clave].alto for u in fila)
+                alto_fila = max(u.desfase + por_clave[u.clave].alto for u in fila)
                 if not primera and y_actual + alto_fila > alto_util + 1e-9:
                     hoja += 1
                     y_actual = 0.0
                 for u in fila:
                     pz = por_clave[u.clave]
                     excede = pz.ancho > ancho_util + 1e-9 or pz.alto > alto_util + 1e-9
-                    colocaciones.append(Colocacion(u.clave, hoja, u.x, -y_actual, excede))
+                    colocaciones.append(Colocacion(u.clave, hoja, u.x, -y_actual - u.desfase, excede))
                 y_actual += alto_fila + sep
                 primera = False
             hoja += 1

@@ -9,3 +9,4 @@ class PiezaPagina:
     alto: float
     seccion: str
     grupo: str
+    ancla: float = 0.0

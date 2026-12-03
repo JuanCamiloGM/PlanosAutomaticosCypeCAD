@@ -47,6 +47,13 @@ class Transformacion:
             f=otra.d * self.c + otra.e * self.f + otra.f,
         )
 
+    def inversa(self) -> Transformacion:
+        det = self.a * self.e - self.b * self.d
+        if abs(det) < 1e-12:
+            raise ValueError("Transformación no invertible")
+        a, b, d, e = self.e / det, -self.b / det, -self.d / det, self.a / det
+        return Transformacion(a=a, b=b, c=-(a * self.c + b * self.f), d=d, e=e, f=-(d * self.c + e * self.f))
+
     @property
     def es_rigida(self) -> bool:
         """Conserva distancias (matriz lineal ortonormal)."""
