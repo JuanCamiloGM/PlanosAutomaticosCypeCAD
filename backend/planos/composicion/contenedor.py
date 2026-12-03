@@ -25,6 +25,7 @@ from planos.casos_uso.analizar_proyecto import AnalizarProyecto
 from planos.casos_uso.generar_planos import GenerarPlanos
 from planos.composicion.ajustes_locales import AjustesLocales
 from planos.composicion.cargador_env import CargadorEnv
+from planos.composicion.detector_credenciales_claude import DetectorCredencialesClaude
 from planos.core.contratos.i_analista_proyecto import IAnalistaProyecto
 from planos.core.modelos.decision import Decision
 from planos.core.modelos.resultado_agente import ResultadoAgente
@@ -94,13 +95,15 @@ class Contenedor:
 
     def analista(self) -> IAnalistaProyecto:
         """Con credenciales de Claude, el analista con IA; sin ellas, el de reglas (y lo dice)."""
-        if os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+        if self.ia_disponible:
             return AnalistaClaude()
-        return AnalistaReglas("No hay clave de Claude en .env (ANTHROPIC_API_KEY): análisis solo por reglas")
+        return AnalistaReglas(
+            "Este PC no tiene acceso a la API de Claude (ni clave en .env ni 'ant auth login'): análisis solo por reglas"
+        )
 
     @property
     def ia_disponible(self) -> bool:
-        return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+        return DetectorCredencialesClaude().describir() is not None
 
     def analizar(self) -> AnalizarProyecto:
         if self.conversor is None:
