@@ -24,6 +24,16 @@ from planos.agentes.agente_zapatas import AgenteZapatas
 from planos.casos_uso.analizar_proyecto import AnalizarProyecto
 from planos.casos_uso.generar_planos import GenerarPlanos
 from planos.composicion.ajustes_locales import AjustesLocales
+from planos.composicion.cargador_env import CargadorEnv
+from planos.core.contratos.i_analista_proyecto import IAnalistaProyecto
+from planos.core.modelos.decision import Decision
+from planos.core.modelos.resultado_agente import ResultadoAgente
+from planos.core.servicios.aplicador_decisiones import AplicadorDecisiones
+from planos.core.tipos.estado_agente import EstadoAgente
+from planos.core.tipos.severidad import Severidad
+from planos.infraestructura.analista.analista_claude import AnalistaClaude
+from planos.infraestructura.analista.analista_reglas import AnalistaReglas
+from planos.infraestructura.geometria.renderizador_marcos_matplotlib import RenderizadorMarcosMatplotlib
 from planos.core.contratos.i_agente import IAgente
 from planos.core.contratos.i_conversor_dwg import IConversorDwg
 from planos.core.contratos.i_notificador import INotificador
@@ -47,6 +57,7 @@ class Contenedor:
 
     def __init__(self, raiz_repo: str) -> None:
         self.raiz = raiz_repo
+        CargadorEnv().cargar(os.path.join(raiz_repo, ".env"))
         self.ajustes = AjustesLocales.cargar(os.path.join(raiz_repo, "config", "local.yaml"))
         self.configuracion: Configuracion = RepositorioConfiguracionYaml(
             os.path.join(raiz_repo, "config", "catalogos")
@@ -81,6 +92,16 @@ class Contenedor:
             AgenteRevisorMaestro(),
         ]
 
+    def analista(self) -> IAnalistaProyecto:
+        """Con credenciales de Claude, el analista con IA; sin ellas, el de reglas (y lo dice)."""
+        if os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+            return AnalistaClaude()
+        return AnalistaReglas("No hay clave de Claude en .env (ANTHROPIC_API_KEY): análisis solo por reglas")
+
+    @property
+    def ia_disponible(self) -> bool:
+        return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+
     def analizar(self) -> AnalizarProyecto:
         if self.conversor is None:
             raise RuntimeError(f"No se encontró AutoCAD (accoreconsole) en {self.ajustes.accoreconsole}")
@@ -90,6 +111,8 @@ class Contenedor:
             AgenteInventario(self.conversor, self.fabrica),
             self.configuracion,
             self.ajustes.carpeta_cache,
+            self.analista(),
+            RenderizadorMarcosMatplotlib(),
         )
 
     def generar(self, notificador: INotificador) -> GenerarPlanos:
@@ -97,9 +120,28 @@ class Contenedor:
         return GenerarPlanos(self.agentes()[1:], self.fabrica, self.conversor, escritor, notificador)
 
     def contexto(
-        self, ctx_analisis: ContextoEjecucion, datos: DatosProyecto, placas: dict[str, ParametrosPlaca]
+        self,
+        ctx_analisis: ContextoEjecucion,
+        datos: DatosProyecto,
+        placas: dict[str, ParametrosPlaca],
+        decisiones: list[Decision] | None = None,
+        respuestas: dict[str, str] | None = None,
+        resumen_analista: str = "",
     ) -> ContextoEjecucion:
-        """Contexto de generación que reutiliza el inventario ya hecho en el análisis."""
+        """Contexto de generación que reutiliza el inventario ya hecho en el análisis y aplica
+        las decisiones que confirmó el usuario."""
+        fuentes, registro, problemas = AplicadorDecisiones().aplicar(
+            list(ctx_analisis.fuentes), decisiones or [], respuestas or {}
+        )
+        resultado = ResultadoAgente("analista", "Analiza el proyecto y propone las decisiones de criterio", EstadoAgente.OK)
+        if resumen_analista:
+            resultado.agregar(Severidad.INFO, resumen_analista)
+        for r in registro:
+            resultado.agregar(Severidad.INFO, r)
+        for p in problemas:
+            resultado.agregar(Severidad.AVISO, p)
+        resultado.metricas["decisiones"] = len(decisiones or [])
+        resultado.estado = resultado.estado_final()
         sello = datetime.now().strftime("%Y-%m-%d_%H%M%S")
         salida = os.path.join(ctx_analisis.proyecto.carpeta, self.ajustes.subcarpeta_salida, sello)
         return ContextoEjecucion(
@@ -110,7 +152,7 @@ class Contenedor:
             carpeta_salida=salida,
             salida=self.fabrica.nuevo("salida"),
             placas=placas,
-            fuentes=list(ctx_analisis.fuentes),
+            fuentes=fuentes,
             documentos_fuente=dict(ctx_analisis.documentos_fuente),
-            resultados=list(ctx_analisis.resultados),
+            resultados=list(ctx_analisis.resultados) + [resultado],
         )

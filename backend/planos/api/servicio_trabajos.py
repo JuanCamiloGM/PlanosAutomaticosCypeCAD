@@ -18,6 +18,7 @@ class ServicioTrabajos:
         self._c = contenedor
         self._traductor = TraductorEsquemas()
         self._analisis: dict[str, ContextoEjecucion] = {}
+        self._dictamenes: dict = {}
         self._trabajos: dict[str, Trabajo] = {}
         self._candado = threading.Lock()
 
@@ -33,6 +34,7 @@ class ServicioTrabajos:
     def analizar(self, carpeta: str) -> dict:
         analisis, ctx = self._c.analizar().ejecutar(os.path.normpath(carpeta))
         self._analisis[os.path.normpath(carpeta)] = ctx
+        self._dictamenes[os.path.normpath(carpeta)] = analisis.dictamen
         return self._traductor.analisis(analisis)
 
     def generar(self, solicitud: SolicitudGeneracion) -> str:
@@ -43,8 +45,14 @@ class ServicioTrabajos:
             raise RuntimeError("Ya hay una generación en curso; espere a que termine")
         trabajo = Trabajo(uuid.uuid4().hex[:12], carpeta)
         self._trabajos[trabajo.id] = trabajo
+        dictamen = self._dictamenes.get(carpeta)
         ctx = self._c.contexto(
-            self._analisis[carpeta], self._traductor.datos(solicitud.rotulo), self._traductor.placas(solicitud.placas)
+            self._analisis[carpeta],
+            self._traductor.datos(solicitud.rotulo),
+            self._traductor.placas(solicitud.placas),
+            dictamen.decisiones if dictamen else [],
+            solicitud.respuestas,
+            (dictamen.resumen + (f" ({dictamen.nota})" if dictamen.nota else "")) if dictamen else "",
         )
         ctx.numeracion_ejes = self._traductor.numeracion(solicitud.numeracion)
         # El inventario del análisis se vuelve a usar: la generación empieza en "memoria".

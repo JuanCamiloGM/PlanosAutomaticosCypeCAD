@@ -45,6 +45,23 @@ queda en `<proyecto>\PLANOS-IA\<fecha>\` (DXF, DWG, `reporte.html`, `reporte.jso
 
 Si a un agente le falta un insumo, no se detiene la corrida: queda en el reporte.
 
+## Analista (IA) y decisiones pendientes
+
+Antes de generar, el **analista** revisa el proyecto y propone respuestas a las decisiones de
+criterio que el algoritmo no toma solo (p. ej. un nivel que aparece en dos plantas, un marco
+exportado a otra escala) y sugiere la orientación de viguetas por nivel. La interfaz muestra
+"Análisis y decisiones pendientes": la opción recomendada viene marcada, con su justificación y
+quién la recomienda (IA o regla); **usted confirma o cambia**. El reporte deja escrito quién
+decidió cada cosa.
+
+- Con clave de Claude en `.env` (`ANTHROPIC_API_KEY`), el analista usa Claude (`claude-opus-5-5`):
+  lee el expediente y las imágenes de las plantas y responde en un formato estructurado. Solo
+  puede elegir entre las opciones dadas; una opción inventada se descarta.
+- Sin clave, o si la API falla, se usa el análisis por reglas (recomendación conservadora: no
+  descartar nada) y la interfaz lo indica. La corrida nunca se detiene por la IA.
+- La IA nunca dibuja ni modifica datos de CYPE: lo que decide el usuario pasa por los agentes,
+  el maestro coordinador y el verificador de integridad.
+
 ## Maestro coordinador
 
 Los agentes no corren solos: el **maestro coordinador** los ejecuta uno por uno.

@@ -4,12 +4,16 @@ import os
 from collections import Counter
 
 from planos.core.contratos.i_agente import IAgente
+from planos.core.contratos.i_analista_proyecto import IAnalistaProyecto
+from planos.core.contratos.i_renderizador_marcos import IRenderizadorMarcos
 from planos.core.contratos.i_explorador_proyecto import IExploradorProyecto
 from planos.core.contratos.i_fabrica_documentos import IFabricaDocumentos
 from planos.core.modelos.analisis_proyecto import AnalisisProyecto
-from planos.core.modelos.configuracion import Configuracion
 from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
+from planos.core.modelos.configuracion import Configuracion
 from planos.core.modelos.datos_proyecto import DatosProyecto
+from planos.core.modelos.expediente_proyecto import ExpedienteProyecto
+from planos.core.servicios.detector_decisiones import DetectorDecisiones
 from planos.core.servicios.lector_tabla_losa import LectorTablaLosa
 from planos.core.servicios.selector_fuentes import SelectorFuentes
 from planos.core.tipos.tipo_marco import TipoMarco
@@ -26,7 +30,11 @@ class AnalizarProyecto:
         inventario: IAgente,
         configuracion: Configuracion,
         carpeta_cache: str,
+        analista: IAnalistaProyecto,
+        renderizador: IRenderizadorMarcos | None = None,
     ) -> None:
+        self._analista = analista
+        self._renderizador = renderizador
         self._explorador = explorador
         self._fabrica = fabrica
         self._inventario = inventario
@@ -66,4 +74,39 @@ class AnalizarProyecto:
             losa = lector.leer(nivel, textos)
             if losa is not None:
                 analisis.losas[nivel] = losa
+        analisis.dictamen = self._analista.analizar(self._expediente(analisis, ctx, marcos))
         return analisis, ctx
+
+    MAX_IMAGENES = 8
+    ANCHO_IMAGEN = 1400
+
+    def _expediente(self, analisis: AnalisisProyecto, ctx: ContextoEjecucion, plantas) -> ExpedienteProyecto:
+        decisiones = DetectorDecisiones().detectar(ctx.fuentes, ctx.documentos_fuente)
+        niveles = [
+            {
+                "nivel": n,
+                "losa_cype": None if n not in analisis.losas else {
+                    "intereje_m": analisis.losas[n].intereje,
+                    "ancho_nervio_m": analisis.losas[n].ancho_nervio,
+                    "altura_total_m": analisis.losas[n].altura_total,
+                },
+            }
+            for n in analisis.niveles
+        ]
+        expediente = ExpedienteProyecto(analisis.proyecto.codigo, analisis.fuentes, niveles, analisis.avisos, decisiones)
+        if self._renderizador is None or not self._analista.necesita_imagenes:
+            return expediente
+        claves = [c for d in decisiones for c in d.evidencia] + [m.clave for m in plantas]
+        por_clave = {m.clave: m for f in ctx.fuentes for m in f.marcos}
+        vistos: set[str] = set()
+        for clave in claves:
+            if clave in vistos or clave not in por_clave or len(vistos) >= self.MAX_IMAGENES:
+                continue
+            vistos.add(clave)
+            m = por_clave[clave]
+            try:
+                png = self._renderizador.png(ctx.documentos_fuente[m.fuente], m.caja, self.ANCHO_IMAGEN)
+            except Exception:  # noqa: BLE001 - una imagen que falla no detiene el análisis
+                continue
+            expediente.imagenes.append((f"marco {m.clave} ({m.tipo.value}, título '{m.titulo}')", png))
+        return expediente

@@ -17,6 +17,35 @@ export function mostrarResumen(analisis) {
   caja.classList.remove("oculto");
 }
 
+function chipOrigen(origen, confianza) {
+  const texto = origen === "ia" ? `IA${confianza ? " · confianza " + confianza : ""}` : "regla";
+  return `<span class="chip ${origen === "ia" ? "ia" : "regla"}">${escapar(texto)}</span>`;
+}
+
+export function mostrarAnalista(analisis) {
+  const a = analisis.analista;
+  const cajaA = $("#analista");
+  const cajaD = $("#decisiones");
+  if (!a) { cajaA.innerHTML = ""; cajaD.innerHTML = ""; return; }
+  const obs = a.observaciones.map((o) => `<li>${escapar(o)}</li>`).join("");
+  cajaA.innerHTML = `<div class="dictamen">
+      <p>${escapar(a.resumen)} ${a.con_ia ? `<span class="chip ia">${escapar(a.modelo || "IA")}</span>` : '<span class="chip regla">sin IA</span>'}</p>
+      ${a.nota ? `<p class="nota">${escapar(a.nota)}</p>` : ""}
+      ${obs ? `<p class="ayuda">Observaciones para revisar:</p><ul class="lista-simple">${obs}</ul>` : ""}
+    </div>`;
+  if (!a.decisiones.length) {
+    cajaD.innerHTML = "<p class='ayuda'>No hay decisiones de criterio pendientes en este proyecto.</p>";
+    return;
+  }
+  cajaD.innerHTML = a.decisiones.map((d, i) => `
+    <div class="decision" data-clave="${escapar(d.clave)}">
+      <p class="pregunta">${escapar(d.pregunta)}</p>
+      <p class="contexto">${escapar(d.contexto)}</p>
+      ${d.opciones.map((o) => `<label class="opcion"><input type="radio" name="decision-${i}" value="${escapar(o.id)}" ${o.id === d.recomendada ? "checked" : ""}> ${escapar(o.etiqueta)}${o.id === d.recomendada ? " (recomendada)" : ""}</label>`).join("")}
+      <p class="porque">${chipOrigen(d.origen, d.confianza)} ${escapar(d.justificacion)}</p>
+    </div>`).join("");
+}
+
 export function prepararFormulario(analisis) {
   const f = $("#formulario");
   f.codigo.value = analisis.codigo || "";
@@ -36,10 +65,18 @@ export function prepararFormulario(analisis) {
         <label>Orientación<select class="orient"><option value="">— elegir —</option>
           <option value="vertical">Viguetas verticales (en Y)</option>
           <option value="horizontal">Viguetas horizontales (en X)</option></select></label>
+        ${sugerencia(analisis, n.nivel)}
       </div>`;
     }).join("");
   }
   f.classList.remove("oculto");
+}
+
+function sugerencia(analisis, nivel) {
+  const o = (analisis.analista?.orientaciones || []).find((x) => x.nivel === nivel);
+  if (!o) return "";
+  const texto = o.orientacion === "indeterminada" ? "el analista no pudo determinarla" : `el analista sugiere ${o.orientacion}`;
+  return `<p class="sugerencia" style="grid-column: 1 / -1">Orientación: ${escapar(texto)}. ${escapar(o.justificacion)}</p>`;
 }
 
 export function leerSolicitud(carpeta) {
@@ -70,5 +107,15 @@ export function leerSolicitud(carpeta) {
     },
     numeracion: { letras_en: radio("letras_en"), sentido_x: radio("sentido_x"), sentido_y: radio("sentido_y") },
     placas,
+    respuestas: leerRespuestas(),
   };
+}
+
+function leerRespuestas() {
+  const respuestas = {};
+  document.querySelectorAll(".decision").forEach((d) => {
+    const marcada = d.querySelector("input[type=radio]:checked");
+    if (marcada) respuestas[d.dataset.clave] = marcada.value;
+  });
+  return respuestas;
 }

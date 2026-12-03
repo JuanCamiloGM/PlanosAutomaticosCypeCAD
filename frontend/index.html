@@ -25,8 +25,15 @@
     </section>
 
     <form id="formulario" class="oculto" novalidate>
+      <section class="tarjeta" id="seccion-analista">
+        <h2><span class="num">2</span> Análisis y decisiones pendientes</h2>
+        <p class="ayuda">El analista revisa el proyecto y recomienda; usted confirma. Nada de CYPE se modifica.</p>
+        <div id="analista"></div>
+        <div id="decisiones"></div>
+      </section>
+
       <section class="tarjeta">
-        <h2><span class="num">2</span> Rótulo</h2>
+        <h2><span class="num">3</span> Rótulo</h2>
         <div class="rejilla">
           <label>Código <input name="codigo" required pattern="EST-\d{3,5}"></label>
           <label>Año <input name="anio" required pattern="\d{4}"></label>
@@ -43,7 +50,7 @@
       </section>
 
       <section class="tarjeta">
-        <h2><span class="num">3</span> Numeración de ejes</h2>
+        <h2><span class="num">4</span> Numeración de ejes</h2>
         <p class="ayuda">Se pregunta siempre. Ejes a menos de 1 m se nombran con prima (1, 1').</p>
         <div class="rejilla">
           <fieldset><legend>¿Qué ejes llevan letras?</legend>
@@ -62,7 +69,7 @@
       </section>
 
       <section class="tarjeta">
-        <h2><span class="num">4</span> Placa aligerada por nivel</h2>
+        <h2><span class="num">5</span> Placa aligerada por nivel</h2>
         <p class="ayuda">Valores propuestos desde la tabla de losa de CYPE. La orientación de las viguetas la define usted.</p>
         <div id="placas"></div>
       </section>
@@ -74,7 +81,7 @@
     </form>
 
     <section class="tarjeta oculto" id="progreso">
-      <h2><span class="num">5</span> Agentes</h2>
+      <h2><span class="num">6</span> Agentes</h2>
       <div class="barra-progreso"><div id="relleno"></div></div>
       <ol id="lista-agentes" class="agentes"></ol>
       <div id="resultado"></div>

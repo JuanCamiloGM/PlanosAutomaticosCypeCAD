@@ -52,3 +52,11 @@ button:disabled { opacity: .55; cursor: wait; }
 .resumen span { display: block; font-size: 12px; color: var(--suave); } .resumen b { font-size: 18px; }
 .resumen .bien b { color: var(--ok); } .resumen .mal b { color: var(--error); }
 a { color: var(--acento); }
+
+.dictamen { border-left: 3px solid var(--acento); padding: 4px 12px; margin-bottom: 12px; }
+.dictamen .nota { color: var(--aviso); font-size: 13px; }
+.chip.ia { color: var(--acento); border-color: var(--acento); }
+.chip.regla { color: var(--suave); }
+.decision { border: 1px solid var(--borde); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.decision .pregunta { font-weight: 600; margin: 0 0 4px; }
+.decision .contexto, .decision .porque, .sugerencia { color: var(--suave); font-size: 13px; margin: 4px 0; }

@@ -10,3 +10,4 @@ class SolicitudGeneracion(BaseModel):
     rotulo: RotuloEsquema
     numeracion: NumeracionEsquema
     placas: list[PlacaEsquema] = []
+    respuestas: dict[str, str] = {}  # clave de decisión -> id de la opción elegida

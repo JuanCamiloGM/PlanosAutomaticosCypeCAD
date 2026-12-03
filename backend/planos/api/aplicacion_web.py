@@ -24,6 +24,7 @@ def crear_aplicacion(contenedor: Contenedor) -> FastAPI:
         return {
             "version": __version__,
             "autocad": contenedor.conversor is not None,
+            "ia": contenedor.ia_disponible,
             "accoreconsole": contenedor.ajustes.accoreconsole,
         }
 
