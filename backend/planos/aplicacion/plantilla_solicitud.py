@@ -30,6 +30,7 @@ class PlantillaSolicitud:
                 "altura_placa": losa.altura_total,
                 "separacion_ejes": losa.intereje,
                 "orientacion": orientacion if orientacion in ("vertical", "horizontal") else None,
+                "vacios": [],
             })
         return {
             "carpeta": a.proyecto.carpeta,
@@ -66,6 +67,12 @@ class PlantillaSolicitud:
         for p in borrador["placas"]:
             if p["orientacion"] is None:
                 faltan.append(f"Orientación de viguetas en {p['nivel']} (vertical u horizontal)")
+        for clave, d in a.panos.items():
+            if d["nivel"] in con_losa:
+                faltan.append(
+                    f"Paños vacíos (escalera, huecos) en {d['nivel']}: ver la imagen 'paños numerados {d['nivel']} "
+                    f"(marco {clave})' y anotar sus números en placas[].vacios ({d['cantidad']} paños)"
+                )
         for n in a.niveles:
             if n not in con_losa:
                 faltan.append(f"Placa aligerada de {n}: CYPE no trae la tabla de losa (confirmar si lleva y sus medidas)")

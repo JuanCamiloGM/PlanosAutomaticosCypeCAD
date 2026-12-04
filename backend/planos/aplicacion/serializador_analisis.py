@@ -28,6 +28,7 @@ class SerializadorAnalisis:
                 }
                 for n in a.niveles
             ],
+            "panos": [{"marco": k, **v} for k, v in a.panos.items()],
             "avisos": a.avisos,
             "analista": self.dictamen(a.dictamen),
         }

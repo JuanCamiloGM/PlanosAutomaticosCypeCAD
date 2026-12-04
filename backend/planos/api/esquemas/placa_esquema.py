@@ -11,3 +11,4 @@ class PlacaEsquema(BaseModel):
     altura_placa: float = Field(gt=0, description="m")
     separacion_ejes: float = Field(gt=0, description="m")
     orientacion: Literal["horizontal", "vertical"]
+    vacios: list[int] = Field(default_factory=list, description="Paños sin placa (escalera, huecos), por número")

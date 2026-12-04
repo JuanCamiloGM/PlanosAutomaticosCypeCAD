@@ -5,6 +5,7 @@ from typing import TextIO
 from datetime import datetime
 
 from planos.agentes.agente_achurado_columnas import AgenteAchuradoColumnas
+from planos.agentes.agente_alineador_vigas import AgenteAlineadorVigas
 from planos.agentes.agente_compaginador import AgenteCompaginador
 from planos.agentes.agente_cotas_cimentacion import AgenteCotasCimentacion
 from planos.agentes.agente_cuadro_especificaciones import AgenteCuadroEspecificaciones
@@ -94,6 +95,7 @@ class Contenedor:
             AgenteDiagramadorVigas(),
             AgenteCuadroEspecificaciones(),
             AgenteCompaginador(),
+            AgenteAlineadorVigas(),
             AgenteRotulos(),
             AgenteRevisorMaestro(),
         ]
@@ -127,6 +129,7 @@ class Contenedor:
             self.ajustes.carpeta_cache,
             analista or self.analista(),
             RenderizadorMarcosMatplotlib(),
+            GeometriaPanelesShapely(),
         )
 
     def renderizar(self) -> RenderizarHojas:

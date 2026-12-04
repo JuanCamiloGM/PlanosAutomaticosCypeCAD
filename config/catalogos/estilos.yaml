@@ -1,4 +1,5 @@
-# Estilos de texto y de cota (medidos en las entregas EST-0377/0381; unidades de dibujo = metros).
+# Estilos de texto y de cota (unidades de dibujo = metros). Cuando un estilo existe en la plantilla
+# del usuario (plantilla.yaml, extraída de EST-0000-PLANTILLA.dwg), los valores de la plantilla mandan.
 
 estilos_texto:
   "50-10":   {fuente: arial.ttf, altura: 0.0}
@@ -7,6 +8,7 @@ estilos_texto:
   "50-16":   {fuente: arial.ttf, altura: 0.0}
   "50-24":   {fuente: arial.ttf, altura: 0.0}
   "50ejes":  {fuente: arial.ttf, altura: 0.0}
+  "50 - 10 VIGUETAS": {fuente: arial.ttf, altura: 0.0}   # rótulo de cada vigueta (0.06 en la plantilla)
 
 estilos_cota:
   "50 - 10":

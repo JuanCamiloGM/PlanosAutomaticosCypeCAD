@@ -22,3 +22,7 @@ class IGeometriaPaneles(ABC):
     @abstractmethod
     def extension(self, pano: list[Punto], orientacion: Orientacion) -> tuple[float, float]:
         """Rango (min, max) del paño en la dirección perpendicular a las viguetas."""
+
+    @abstractmethod
+    def punto_interior(self, pano: list[Punto]) -> Punto:
+        """Un punto dentro del paño, lejos de los bordes (para escribir su número)."""

@@ -94,6 +94,7 @@ class LectorSolicitud:
                     float(p["altura_placa"]),
                     float(p["separacion_ejes"]),
                     Orientacion(p["orientacion"]),
+                    tuple(int(n) for n in (p.get("vacios") or [])),
                 )
             except (KeyError, TypeError, ValueError):
                 errores.append(

@@ -116,6 +116,19 @@ del mismo piso. Las vigas metálicas se eliminan siempre de los despieces (no de
 El STRETCH (estirar en altura) existe y solo puede alargar líneas verticales de referencia;
 CYPE ya entrega los alzados casi sin franjas vacías, así que la compactación posible es pequeña.
 
+## Plantilla de dibujo
+
+El aspecto del plano (capas, colores, tipos y grosores de línea, estilos de texto y de cota) sale
+de la plantilla del usuario `EST-0000-PLANTILLA.dwg`. Como el DWG pesa mucho y no va en git, se
+extrae una vez a `config/catalogos/plantilla.yaml` (que sí va en git):
+
+```
+python herramientas\extraer_plantilla.py [ruta de la plantilla]
+```
+
+Volver a correrlo cuando cambie la plantilla. Las capas propias del programa que no existen en
+la plantilla toman el color de su equivalente (p. ej. VIGUETAS como VIG_CARAS).
+
 ## Pruebas
 
 - `python -m pytest` — pruebas unitarias y de arquitectura (no necesitan AutoCAD).

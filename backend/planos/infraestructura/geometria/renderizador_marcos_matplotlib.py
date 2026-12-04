@@ -13,6 +13,7 @@ from ezdxf.addons.drawing.matplotlib import MatplotlibBackend  # noqa: E402
 from planos.core.contratos.i_documento_dibujo import IDocumentoDibujo  # noqa: E402
 from planos.core.contratos.i_renderizador_marcos import IRenderizadorMarcos  # noqa: E402
 from planos.core.modelos.caja import Caja  # noqa: E402
+from planos.core.modelos.punto import Punto  # noqa: E402
 
 
 class RenderizadorMarcosMatplotlib(IRenderizadorMarcos):
@@ -23,7 +24,14 @@ class RenderizadorMarcosMatplotlib(IRenderizadorMarcos):
     def png(self, documento: IDocumentoDibujo, zona: Caja, ancho_px: int) -> bytes:
         return self.pngs(documento, [zona], ancho_px)[0]
 
-    def pngs(self, documento: IDocumentoDibujo, zonas: list[Caja], ancho_px: int) -> list[bytes]:
+    def png_con_marcas(
+        self, documento: IDocumentoDibujo, zona: Caja, ancho_px: int, marcas: list[tuple[Punto, str]]
+    ) -> bytes:
+        return self.pngs(documento, [zona], ancho_px, marcas)[0]
+
+    def pngs(
+        self, documento: IDocumentoDibujo, zonas: list[Caja], ancho_px: int, marcas: list[tuple[Punto, str]] | None = None
+    ) -> list[bytes]:
         """Dibuja una sola vez lo que toca alguna zona (no el dibujo completo) y recorta cada una."""
         if not zonas:
             return []
@@ -40,6 +48,9 @@ class RenderizadorMarcosMatplotlib(IRenderizadorMarcos):
             )
             ax.set_aspect("equal")
             ax.axis("off")
+            for punto, texto in marcas or []:
+                ax.text(punto.x, punto.y, texto, color="red", fontsize=14, fontweight="bold", ha="center", va="center",
+                        bbox={"boxstyle": "circle", "facecolor": "white", "edgecolor": "red"})
             imagenes = []
             for zona in zonas:
                 fig.set_size_inches(*self._tamano(zona, ancho_px))

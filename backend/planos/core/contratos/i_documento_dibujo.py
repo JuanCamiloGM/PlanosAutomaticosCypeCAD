@@ -114,7 +114,9 @@ class IDocumentoDibujo(ABC):
         autor: str,
         alineacion: AlineacionTexto = AlineacionTexto.IZQUIERDA_ARRIBA,
         ancho: float = 0.0,
-    ) -> str: ...
+        fondo: bool = False,
+    ) -> str:
+        """`fondo`: enmascara lo que queda detrás (fondo del dibujo), como los títulos de la plantilla."""
 
     @abstractmethod
     def agregar_achurado(
@@ -136,8 +138,10 @@ class IDocumentoDibujo(ABC):
         estilo: str,
         capa: str,
         autor: str,
+        texto_en: Punto | None = None,
     ) -> str:
-        """Cota lineal medida entre p1 y p2 en la dirección 'angulo' (0 = horizontal, 90 = vertical)."""
+        """Cota lineal medida entre p1 y p2 en la dirección 'angulo' (0 = horizontal, 90 = vertical).
+        `texto_en`: si la medida no cabe entre sus líneas, el texto va en ese punto con línea guía."""
 
     @abstractmethod
     def trazabilidad(self) -> list[RegistroTraza]: ...
@@ -145,6 +149,11 @@ class IDocumentoDibujo(ABC):
     @abstractmethod
     def no_importadas(self) -> list[str]:
         """Entidades de CYPE que no se pudieron copiar (tipo no soportado). Deben ir al reporte."""
+
+    @abstractmethod
+    def aplicar_propiedades_capas(self, capas: Iterable[DefCapa]) -> list[str]:
+        """Da a las capas que ya existen el color, tipo y grosor de línea indicados (la plantilla
+        del usuario). No toca entidades. Devuelve las capas cambiadas."""
 
     @abstractmethod
     def eliminar_capas_vacias(self) -> list[str]:

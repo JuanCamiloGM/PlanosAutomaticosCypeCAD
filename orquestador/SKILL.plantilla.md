@@ -66,6 +66,11 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
      vigueta, altura, separación entre ejes). Confirme la **orientación de viguetas**; si
      usted la sugiere (mirando la planta: las viguetas van en la luz corta, apoyadas en las
      vigas), dígalo como sugerencia.
+   - **Paños vacíos (escalera, huecos) por nivel.** CYPE no marca los vacíos en la planta. El
+     análisis deja la imagen "paños numerados <nivel>" de cada planta: muéstresela al usuario
+     (o descríbala) y pregunte qué números son vacíos. Si una entrega anterior del proyecto
+     tiene la escalera, puede proponer los números, pero el usuario confirma. Van en
+     `placas[].vacios` (lista de números).
 5. **Escribir la solicitud** (`solicitud.json` en la carpeta de trabajo) desde el borrador,
    con lo que confirmó el usuario. Formato:
    ```json
@@ -75,7 +80,7 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
     "numeracion": {"letras_en": "vertical|horizontal", "sentido_x": "creciente|decreciente",
                    "sentido_y": "creciente|decreciente"},
     "placas": [{"nivel": "N+2.70", "ancho_vigueta": 0.12, "altura_placa": 0.45,
-                "separacion_ejes": 0.82, "orientacion": "vertical|horizontal"}],
+                "separacion_ejes": 0.82, "orientacion": "vertical|horizontal", "vacios": [17]}],
     "respuestas": {"<clave decisión>": "<id opción>"}}
    ```
    `creciente` = izquierda→derecha en X y abajo→arriba en Y.
@@ -98,10 +103,16 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
   luego vigas. Cada planta con título "PLANTA ESTRUCTURAL / nivel / 1:50" del mismo estilo.
 - Ejes: en las líneas de columnas, nombres arriba/abajo/izquierda/derecha, numeración como la
   pidió el usuario, prima (1') si dos ejes están a menos de 1 m, cotas entre ejes.
-- Placa aligerada: viguetas con su cota pequeña al lado, nunca sobre vigas o columnas.
+- Placa aligerada: cada vigueta (par de líneas a 0.10) va de cara a cara de viga, centrada en el
+  paño, con su nombre dentro; una fila de cotas por paño cerca de un borde, con los 0.10 afuera
+  y línea guía; nada sobre vigas, columnas ni textos de CYPE; los vacíos (escalera) libres.
+- Aspecto: capas, colores, tipos de línea y estilos salen de la plantilla del usuario
+  (`config/catalogos/plantilla.yaml`, extraída de EST-0000-PLANTILLA.dwg). Achurados PorCapa.
 - Columnas en planta con achurado SOLID. La escalera de CYPE se deja.
 - Despiece de vigas: un piso por hoja, orden de pórtico, filas alineadas por el eje de la
-  viga, ~0.3 m entre filas, nombre del pórtico junto al primer eje. Las vigas metálicas no van
+  viga y además igualadas en altura (STRETCH de las líneas de referencia: burbujas de ejes y
+  cotas a la misma altura en toda la fila), ~0.3 m entre filas, nombre del pórtico junto al
+  primer eje. Si un pórtico no se pudo estirar, el reporte lo dice. Las vigas metálicas no van
   en los despieces (sí en las plantas). Referencia que el usuario quiere siempre: la entrega de
   EST-0386, hojas E6 y E7 (PDF en `EST-0386_*\ENTREGA-V1-07-11-26\` de la carpeta de
   proyectos, si existe en este PC).

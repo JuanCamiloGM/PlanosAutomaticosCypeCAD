@@ -28,6 +28,9 @@ class Configuracion:
     capa_cotas: str = "ACOTA"
     rotulo: dict = field(default_factory=dict)
     cuadro: dict = field(default_factory=dict)
+    # Capas de la plantilla de dibujo del usuario (EST-0000-PLANTILLA): sus propiedades mandan
+    # también sobre las capas que trae CYPE (colores, tipo y grosor de línea).
+    capas_plantilla: dict[str, DefCapa] = field(default_factory=dict)
 
     def capa(self, nombre: str) -> DefCapa:
         if nombre not in self.capas:

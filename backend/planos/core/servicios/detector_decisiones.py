@@ -23,10 +23,16 @@ class DetectorDecisiones:
         TipoMarco.PLANTA_PISO, TipoMarco.DESPIECE_VIGAS,
     )
 
-    def detectar(self, fuentes: list[FuenteCype], documentos: dict[str, IDocumentoDibujo]) -> list[Decision]:
-        return self._niveles_duplicados(fuentes) + self._escalas(fuentes, documentos)
+    CAPA_TABLA_LOSA = "TAB_CAR_LOSA"
 
-    def _niveles_duplicados(self, fuentes: list[FuenteCype]) -> list[Decision]:
+    def detectar(self, fuentes: list[FuenteCype], documentos: dict[str, IDocumentoDibujo]) -> list[Decision]:
+        return self._niveles_duplicados(fuentes, documentos) + self._escalas(fuentes, documentos)
+
+    def _con_losa(self, m: Marco, documentos: dict[str, IDocumentoDibujo]) -> bool:
+        doc = documentos.get(m.fuente)
+        return doc is not None and any(e.capa == self.CAPA_TABLA_LOSA for e in doc.entidades(ids=m.ids))
+
+    def _niveles_duplicados(self, fuentes: list[FuenteCype], documentos: dict[str, IDocumentoDibujo]) -> list[Decision]:
         marcos, _ = SelectorFuentes().elegir_por_nombre(fuentes, TipoMarco.PLANTA_PISO)
         por_nivel: dict[str, list[Marco]] = {}
         for m in marcos:
@@ -40,15 +46,28 @@ class DetectorDecisiones:
             for m in lista:
                 otras = tuple(c for c in claves if c != m.clave)
                 opciones.append(OpcionDecision(f"solo:{m.clave}", f"Solo {m.clave} ({self._rango(m)})", otras))
-            contexto = "; ".join(f"{m.clave}: {len(m.nombres_vigas)} vigas ({self._rango(m)})" for m in lista)
+            con_losa = [m for m in lista if self._con_losa(m, documentos)]
+            contexto = "; ".join(
+                f"{m.clave}: {len(m.nombres_vigas)} vigas ({self._rango(m)}), "
+                f"{'con' if m in con_losa else 'sin'} tabla de losa" for m in lista
+            )
+            if len(con_losa) == 1:
+                recomendada = f"solo:{con_losa[0].clave}"
+                justificacion = (
+                    f"Solo {con_losa[0].clave} trae la tabla de losa de CYPE: es la planta de entrepiso. Las demás "
+                    "son otros planos con el mismo título (p. ej. vigas de fundación)."
+                )
+            else:
+                recomendada = "todas"
+                justificacion = "Por regla no se descarta ninguna planta sin su confirmación."
             decisiones.append(Decision(
                 clave=f"nivel:{nivel}",
                 tipo=TipoDecision.NIVEL_DUPLICADO,
                 pregunta=f"El nivel {nivel} aparece en {len(lista)} plantas distintas. ¿Cuáles van al plano?",
                 contexto=contexto,
                 opciones=tuple(opciones),
-                recomendada="todas",
-                justificacion="Por regla no se descarta ninguna planta sin su confirmación.",
+                recomendada=recomendada,
+                justificacion=justificacion,
                 evidencia=tuple(claves),
             ))
         return decisiones

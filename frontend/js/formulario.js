@@ -65,6 +65,8 @@ export function prepararFormulario(analisis) {
         <label>Orientación<select class="orient"><option value="">— elegir —</option>
           <option value="vertical">Viguetas verticales (en Y)</option>
           <option value="horizontal">Viguetas horizontales (en X)</option></select></label>
+        <label>Paños vacíos (escalera, huecos)<input type="text" class="vacios" placeholder="p. ej. 19, 25"
+          pattern="[0-9 ,]*" title="Números de paño separados por coma"></label>
         ${sugerencia(analisis, n.nivel)}
       </div>`;
     }).join("");
@@ -89,7 +91,9 @@ export function leerSolicitud(carpeta) {
   f.querySelectorAll(".placa").forEach((fila) => {
     if (!$(".usar", fila).checked) return;
     const num = (c) => parseFloat($(c, fila).value);
-    const p = { nivel: fila.dataset.nivel, ancho_vigueta: num(".ancho"), separacion_ejes: num(".sep"), altura_placa: num(".alto"), orientacion: $(".orient", fila).value };
+    const vacios = $(".vacios", fila).value.split(/[ ,]+/).filter(Boolean).map(Number);
+    const p = { nivel: fila.dataset.nivel, ancho_vigueta: num(".ancho"), separacion_ejes: num(".sep"), altura_placa: num(".alto"), orientacion: $(".orient", fila).value, vacios };
+    if (vacios.some((x) => !Number.isInteger(x) || x < 1)) errores.push(`Placa ${p.nivel}: paños vacíos inválidos`);
     if (!p.orientacion || [p.ancho_vigueta, p.separacion_ejes, p.altura_placa].some(Number.isNaN)) {
       errores.push(`Placa ${p.nivel}: complete medidas y orientación`);
     }

@@ -12,6 +12,7 @@ class ParametrosPlaca:
     altura_placa: float
     separacion_ejes: float
     orientacion: Orientacion
+    vacios: tuple[int, ...] = ()  # paños sin placa (escalera, huecos), por su número en el análisis
 
     def validar(self) -> list[str]:
         errores = []
@@ -21,6 +22,8 @@ class ParametrosPlaca:
             errores.append(f"Altura de placa fuera de rango (0.10–1.00 m): {self.altura_placa}")
         if self.separacion_ejes <= self.ancho_vigueta:
             errores.append("La separación entre ejes debe ser mayor que el ancho de la vigueta")
+        if any(n < 1 for n in self.vacios):
+            errores.append(f"Números de paño vacío inválidos: {list(self.vacios)}")
         if self.separacion_ejes > 2.0:
             errores.append(f"Separación entre ejes poco realista (> 2.0 m): {self.separacion_ejes}")
         return errores

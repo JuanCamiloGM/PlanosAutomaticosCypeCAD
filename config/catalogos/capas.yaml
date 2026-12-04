@@ -64,21 +64,21 @@ capas:
     agentes: [ejes]
     uso: Círculo del nombre del eje, arriba/abajo e izquierda/derecha.
 
-  EJES-TEXTO:
-    color: 3
+  EJES-TEXTO:  # color como TEXTO de la plantilla (letras de ejes)
+    color: 7
     tipo_linea: Continuous
     grosor: null
     origen: nueva
     agentes: [ejes]
     uso: Letra o número del eje dentro del círculo (hoy va mezclado en TEXTO).
 
-  VIGUETAS:
-    color: 140
+  VIGUETAS:  # color como VIG_CARAS (así se ven las viguetas en las entregas)
+    color: 4
     tipo_linea: Continuous
     grosor: null
     origen: nueva
     agentes: [placa_aligerada]
-    uso: Líneas de las viguetas de la placa aligerada (hoy no tienen capa propia). Color por confirmar.
+    uso: Líneas de las viguetas de la placa aligerada (hoy no tienen capa propia). 
 
   VIGUETAS-TEXTO:
     color: 7
@@ -88,8 +88,8 @@ capas:
     agentes: [placa_aligerada]
     uso: Rótulo de vigueta, p. ej. "VTA4 (0.10CX0.45)" (hoy va en TEXTO).
 
-  TITULO:
-    color: 40
+  TITULO:  # color como TEXTO de la plantilla (títulos de planta)
+    color: 7
     tipo_linea: Continuous
     grosor: null
     origen: existente
@@ -128,8 +128,8 @@ capas:
     agentes: [rotulos]
     uso: Rótulo y casillas (fecha, versión, código, contenido, geotecnista, diseñador, proyecto, número de hoja).
 
-  ROTULO-BORDE:
-    color: 3
+  ROTULO-BORDE:  # color como ROTULO de la plantilla
+    color: 6
     tipo_linea: Continuous
     grosor: null
     origen: existente

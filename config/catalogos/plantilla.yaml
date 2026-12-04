@@ -1,0 +1,4540 @@
+origen: EST-0000-PLANTILLA.dwg
+nota: 'Generado por herramientas/extraer_plantilla.py. No editar a mano: volver a extraer.'
+capas:
+  '0':
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 15
+  '1':
+    color: 1
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 8
+  ACH MURO:
+    color: 253
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 5
+  ACHURADO FUERTE:
+    color: 251
+    tipo_linea: Continuous
+    grosor: 0.15
+    imprimir: true
+    entidades: 387
+  ACHURADO SUAVE:
+    color: 253
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 250
+  ACHURADOS:
+    color: 30
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 66
+  ACOTA:
+    color: 1
+    tipo_linea: Continuous
+    grosor: 0.05
+    imprimir: true
+    entidades: 438
+  ACOTACION:
+    color: 1
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 8
+  ACOTADO:
+    color: 1
+    tipo_linea: Continuous
+    grosor: 0.3
+    imprimir: true
+    entidades: 37
+  ALZADO_COLUMNA_DE_HORMIGON:
+    color: 1
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 24
+  ALZADO_COTAS:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 240
+  ALZADO_COTAS_DE_LAS_LOSAS:
+    color: 151
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 60
+  ALZADO_COTAS_DE_LAS_PLANTAS:
+    color: 151
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 108
+  ALZADO_LOSAS:
+    color: 8
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 10
+  ALZADO_TEXTO_DE_COTAS:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 60
+  ALZ_ARM_LONG_ARM_TEXTOS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 637
+  ALZ_ARM_LONG_TXT_IND_CAPA_ARM_LONG:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 26
+  ALZ_ARM_LONG_TXT_LONG:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 637
+  ALZ_ARM_TRANS_TXT_EST:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 739
+  ALZ_CONT_NUDOS:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 5197
+  ALZ_CONT_VIG_HORMIGON:
+    color: 2
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 774
+  ALZ_COT_COT_ANCLAJES:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 605
+  ALZ_COT_COT_ARM:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 252
+  ALZ_COT_COT_EST:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 4656
+  ALZ_COT_COT_LIN_APOYOS:
+    color: 2
+    tipo_linea: CYPE_RAYAPUNTO
+    grosor: 0.0
+    imprimir: true
+    entidades: 647
+  ALZ_COT_LONGITUD_PROYECTADA:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 482
+  ALZ_COT_TEXTOS_ESTRIBOS:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 1164
+  ALZ_REF_COT_LIN_AUX_COTA:
+    color: 2
+    tipo_linea: CYPE_RAYAPUNTO
+    grosor: 0.09
+    imprimir: true
+    entidades: 717
+  ALZ_REF_LINEAS_MARCAS_PLANTA:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 884
+  ALZ_REF_MARCAS_PLANTA:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 221
+  ALZ_REF_REFERENCIA_PORTICO:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 110
+  ALZ_REF_REF_NOMBRE:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 584
+  ALZ_REF_REF_REFERENCIA:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 497
+  ALZ_REF_TEXTO_REF_NOMBRE:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 584
+  ALZ_REF_TEXTO_REF_REFERENCIA:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 497
+  ARM_LONGITUDINAL_#4:
+    color: 51
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 1974
+  ARM_LONGITUDINAL_#5:
+    color: 212
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 598
+  ARM_LONGITUDINAL_#6:
+    color: 30
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 357
+  ARM_TRANSVERSAL_#3:
+    color: 103
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 11403
+  ARM_TRANSVERSAL_DIMENSIONES_DE_LOS_ESTRIBOS:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 10
+  ARM_TRANSVERSAL_REFERENCIA:
+    color: 106
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 4
+  BLOQUES ESCALERAS RAMPAS:
+    color: 1
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 11
+  C-COTAS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 273
+  CARGCIM:
+    color: 7
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 884
+  CIM_COTAS:
+    color: 2
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 81
+  CIM_DIB_ARMADOS:
+    color: 5
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 2486
+  CIM_GEOMETRIA:
+    color: 2
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 81
+  CIM_REFEREN:
+    color: 2
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 9
+  CIM_TXT_ARMADOS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 182
+  COLUMNA_DE_HORMIGON:
+    color: 2
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 129
+  COLUMNA_DIM:
+    color: 4
+    tipo_linea: Continuous
+    grosor: 0.15
+    imprimir: true
+    entidades: 126
+  COLUMNA_REF:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 126
+  DESCRIPCION_DE_LA_VISTA:
+    color: 133
+    tipo_linea: Continuous
+    grosor: 0.15
+    imprimir: true
+    entidades: 1
+  Defpoints:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: false
+    entidades: 0
+  Detalles:
+    color: 253
+    tipo_linea: Continuous
+    grosor: 0.13
+    imprimir: true
+    entidades: 28
+  E3D_PLACAS_ESTRUCTURA_1:
+    color: 181
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 28
+  EJE:
+    color: 8
+    tipo_linea: ACAD_ISO10W100
+    grosor: null
+    imprimir: true
+    entidades: 2
+  ELEMENTOS:
+    color: 2
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 312
+  ESC_LINEA_REFERENCIA_ARMADURA:
+    color: 36
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 4
+  E_ACHURADOS:
+    color: 8
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 2
+  E_LINEAS AUXILIARES:
+    color: 8
+    tipo_linea: Continuous
+    grosor: 0.15
+    imprimir: true
+    entidades: 2
+  E_REFUERZO:
+    color: 172
+    tipo_linea: Continuous
+    grosor: 0.5
+    imprimir: true
+    entidades: 2
+  HIERRO:
+    color: 5
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 31
+  LADRILLO:
+    color: 30
+    tipo_linea: Continuous
+    grosor: 0.15
+    imprimir: true
+    entidades: 1942
+  LINEA-3:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.25
+    imprimir: true
+    entidades: 4
+  LINEAS_DE_PROLONGACION_DE_COTAS:
+    color: 8
+    tipo_linea: CYPE_PUNTO
+    grosor: 0.09
+    imprimir: true
+    entidades: 12
+  LINEAS_OCULTAS:
+    color: 8
+    tipo_linea: CYPE_PUNTO
+    grosor: 0.09
+    imprimir: true
+    entidades: 5
+  LOTE:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.05
+    imprimir: true
+    entidades: 3
+  Layer1:
+    color: 1
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 17
+  Layer7:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 82
+  MALLAS DE REF:
+    color: 170
+    tipo_linea: Continuous
+    grosor: 0.3
+    imprimir: true
+    entidades: 115
+  MUE:
+    color: 3
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 2
+  MUROS:
+    color: 5
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 6
+  PDF_Text:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 4
+  PERFILES:
+    color: 6
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 450
+  PERFILES-PHRC:
+    color: 102
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 1
+  PILCPSECC_ARM_LONG_LINEAS_DE_LAS_ETIQUETAS_DE_LAS_POSICIONES_DE_ARMADO_LONGITUDINAL:
+    color: 106
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 13
+  PILCPSECC_ARM_LONG_REFERENCIA:
+    color: 106
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 9
+  PILCP_ARM_LONG_LINEAS_DE_LAS_ETIQUETAS_DE_LAS_POSICIONES_DE_ARMADO_LONGITUDINAL:
+    color: 106
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 162
+  PILCP_ARM_LONG_REFERENCIA:
+    color: 106
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 79
+  ROTULO:
+    color: 6
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 24
+  SECC_COTAS:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 4
+  SECC_HORMIGON:
+    color: 1
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 2
+  SECC_LINEAS_DE_PROLONGACION_DE_LAS_COTAS:
+    color: 122
+    tipo_linea: CYPE_PUNTO
+    grosor: 0.0
+    imprimir: true
+    entidades: 6
+  SEC_CONT_VIG_HORMIGON_SECCION:
+    color: 2
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 110
+  SEC_COTAS_SEC_DIM_VIGA:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 220
+  SEC_COTAS_TEXTOS_DESPIECE_ESTRIBADO:
+    color: 122
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 240
+  SEC_REF_TXT_POSICIONES_ARM_ESTRIBOS:
+    color: 1
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 244
+  SEC_REF_TXT_REFERENCIAS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 110
+  SEC_SECCION:
+    color: 1
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 21
+  SIMBOLOS_UTILIZADOS_EN_LAS_SOLDADURAS:
+    color: 140
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 24
+  SOLDADURAS:
+    color: 150
+    tipo_linea: Continuous
+    grosor: 0.0
+    imprimir: true
+    entidades: 34
+  SOMBREADOS:
+    color: 8
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 1002
+  Secciones:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 1
+  T1:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 69
+  TEJA DE BARRO:
+    color: 32
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 1
+  TEMPLETE:
+    color: 212
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 147
+  TEXTO:
+    color: 7
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 482
+  TEXTOS:
+    color: 255
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 27
+  VIGAS:
+    color: 4
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 71
+  VIG_CARAS:
+    color: 4
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 798
+  VIG_DIM_VIGAS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 292
+  VIG_REF_PORTICOS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 110
+  ZAPATAS:
+    color: 3
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 7
+  ZAP_CONTORNO:
+    color: 4
+    tipo_linea: Continuous
+    grosor: 0.09
+    imprimir: true
+    entidades: 85
+  closet:
+    color: 2
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 728
+  cotas:
+    color: 54
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 47
+  cuneta:
+    color: 4
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 26
+  ejes:
+    color: 10
+    tipo_linea: HIDDEN
+    grosor: null
+    imprimir: true
+    entidades: 112
+  estructura:
+    color: 6
+    tipo_linea: Continuous
+    grosor: 0.6
+    imprimir: true
+    entidades: 4
+  textos-2:
+    color: 2
+    tipo_linea: Continuous
+    grosor: 0.2
+    imprimir: true
+    entidades: 95
+  vigas estructurales:
+    color: 4
+    tipo_linea: Continuous
+    grosor: null
+    imprimir: true
+    entidades: 11
+estilos_texto:
+  $1$ARIAL:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  100-20:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.2
+  125-25:
+    fuente: romans.shx
+    factor_ancho: 1.0
+    altura: 0.25
+  '50':
+    fuente: times.ttf
+    factor_ancho: 1.0
+    altura: 0.1
+  50 - 10 VIGUETAS:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.06
+  50-10:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.1
+  50-11:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.11
+  50-12.5:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.125
+  50-13:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.13
+  50-16:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.16
+  50-24:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.24
+  50ejes:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.13
+  50peq:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.09
+  75 PEQ:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.12
+  75-13.5:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.135
+  75-16:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.16
+  75-16.5:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.165
+  A:
+    fuente: ''
+    factor_ancho: 1.1
+    altura: 0.0
+  ACOTADO100:
+    fuente: CHISEL.SHX
+    factor_ancho: 1.0
+    altura: 0.12
+  ARI:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  ARIAL:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.0
+  ARIAL 16:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.16
+  ARIAL 80-250 wf .1:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.43
+  ARIAL 80-75 wf .75:
+    fuente: arial.ttf
+    factor_ancho: 0.75
+    altura: 0.17
+  ARIALN:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.09
+  Acota:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.1
+  Alcan det:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.12
+  Arial_1:
+    fuente: ARIALN.TTF
+    factor_ancho: 1.0
+    altura: 0.0
+  Arial_2:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.125
+  Arial_3:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.15
+  Arial_4:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.1588
+  Arial_5:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.1
+  Arial_6:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.175
+  Arial_7:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.2
+  Arial_8:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.09
+  Arial_B:
+    fuente: arialbd.ttf
+    factor_ancho: 1.0
+    altura: 0.1857
+  Arial_B_2:
+    fuente: arialbd.ttf
+    factor_ancho: 1.0
+    altura: 0.1857
+  Arial_I:
+    fuente: ariali.ttf
+    factor_ancho: 1.0
+    altura: 0.2
+  B:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  BLOQUES:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  COTAS:
+    fuente: romans.shx
+    factor_ancho: 0.75
+    altura: 0.0
+  CYPETXT:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.2
+  CYPETXT_0.002:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0013
+  CYPETXT_0.03_romans:
+    fuente: romans__.ttf
+    factor_ancho: 1.0
+    altura: 0.02
+  CYPETXT_0.04_romans:
+    fuente: romans__.ttf
+    factor_ancho: 1.0
+    altura: 0.0267
+  CYPETXT_0.15_romans:
+    fuente: romans__.ttf
+    factor_ancho: 1.0
+    altura: 0.1
+  CYPETXT_0.2_romans:
+    fuente: romans__.ttf
+    factor_ancho: 1.0
+    altura: 0.1333
+  CYPETXT_0.3_romans:
+    fuente: romans__.ttf
+    factor_ancho: 1.0
+    altura: 0.2
+  CYPETXT_romans:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.4
+  Champagne & Limousines:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.05
+  Champagne & Limousines_1:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.09
+  Champagne & Limousines_2:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.04
+  Champagne & Limousines_B:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 60.0
+  Champagne & Limousines_B_1:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.12
+  Champagne & Limousines_B_2:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.103
+  Champagne & Limousines_B_3:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.05
+  Champagne & Limousines_B_4:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.0005
+  Champagne & Limousines_I:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.1
+  D:
+    fuente: simplex
+    factor_ancho: 1.0
+    altura: 1.8
+  DESPIECES:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.1
+  Dimensiones:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  ESCALA 20:
+    fuente: romans.shx
+    factor_ancho: 0.8
+    altura: 0.04
+  ESPACIOS:
+    fuente: ROMANS.SHX
+    factor_ancho: 1.0
+    altura: 0.08
+  ESTRIBOS:
+    fuente: ARIALN.TTF
+    factor_ancho: 1.0
+    altura: 0.1
+  Ejes y Cortes:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo 8:
+    fuente: times.ttf
+    factor_ancho: 1.0
+    altura: 0.1
+  Estilo_Generado_1:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_10:
+    fuente: stylu.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_11:
+    fuente: calibril.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_2:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_3:
+    fuente: dutch.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_4:
+    fuente: arial.ttf
+    factor_ancho: 1.1
+    altura: 0.0
+  Estilo_Generado_5:
+    fuente: ARIALN.TTF
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_6:
+    fuente: ARIALNI.TTF
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_7:
+    fuente: comic.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_8:
+    fuente: ARIALNB.TTF
+    factor_ancho: 1.0
+    altura: 0.0
+  Estilo_Generado_9:
+    fuente: comicbd.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  GOTHICE:
+    fuente: gothice
+    factor_ancho: 1.0
+    altura: 15.0
+  General 3:
+    fuente: ARIALN.TTF
+    factor_ancho: 1.0
+    altura: 0.0
+  General 4:
+    fuente: ARIALN.TTF
+    factor_ancho: 1.0
+    altura: 0.1
+  General 5:
+    fuente: romans.shx
+    factor_ancho: 0.9
+    altura: 0.0
+  ITALI:
+    fuente: LCALLIG.TTF
+    factor_ancho: 1.0
+    altura: 0.0
+  Interno:
+    fuente: romantic.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  L40:
+    fuente: simplex
+    factor_ancho: 1.0
+    altura: 0.5
+  LEROY:
+    fuente: COMPLEX8.SHX
+    factor_ancho: 1.0
+    altura: 0.0
+  MIGUEL:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 280.0
+  Oscar Style 2:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  PDF Arial:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  PDF Arial Bold:
+    fuente: arialbd.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  PDF Arial Italic:
+    fuente: ariali.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  PDF EuroRoman:
+    fuente: eurr____.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  PROYECTO:
+    fuente: ''
+    factor_ancho: 1.0
+    altura: 0.0
+  ROMAN:
+    fuente: stylu.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  ROMANC:
+    fuente: romanc
+    factor_ancho: 1.0
+    altura: 0.4
+  ROMANS:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  ROMANT:
+    fuente: ROMANS.SHX
+    factor_ancho: 0.8
+    altura: 0.0
+  ROMANTIC:
+    fuente: ROM_____.pfb
+    factor_ancho: 1.0
+    altura: 0.0
+  Ref_BaseUrb1$0$MUNI:
+    fuente: ROMANC.shx
+    factor_ancho: 1.0
+    altura: 87.5
+  S:
+    fuente: simplex.shx
+    factor_ancho: 1.0
+    altura: 0.0
+  S6:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  SECCIONES:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.14
+  SIMPLEX:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  STYLUS:
+    fuente: tahoma.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  Standard:
+    fuente: calibri.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  Style2:
+    fuente: simplemv.shx
+    factor_ancho: 1.0
+    altura: 0.1
+  TEXMIGUE:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.09
+  TEXTO:
+    fuente: swisscl.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  TEXTO 0.5:
+    fuente: times.ttf
+    factor_ancho: 1.0
+    altura: 0.5
+  TITULO:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  TXT:
+    fuente: txt
+    factor_ancho: 1.0
+    altura: 0.0
+  Technic 80-250 wf .1:
+    fuente: arialbd.ttf
+    factor_ancho: 1.0
+    altura: 0.44
+  Texto Rotulo:
+    fuente: bgothm.ttf
+    factor_ancho: 1.0
+    altura: 0.05
+  ccccreee:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.15
+  jjl:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.085
+  style1:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.0
+  texto 1:
+    fuente: arial.ttf
+    factor_ancho: 1.0
+    altura: 0.18
+estilos_cota:
+  '#3 @25':
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  $0$DIM100:
+    estilo_texto: $1$ARIAL
+    flecha: $0$_Dot
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.1
+      dimexe: 0.0
+      dimexo: 0.0
+      dimgap: 0.12
+      dimdec: 3
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 8
+      dimclre: 2
+      dimclrt: 2
+      dimlfac: -0.3
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 0.0
+  1-20:
+    estilo_texto: B
+    flecha: ''
+    variables:
+      dimtxt: 0.04
+      dimasz: 0.018
+      dimgap: 0.016
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 255
+      dimclre: 255
+      dimclrt: 256
+      dimscale: 0.0
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 0.0
+  1-200:
+    estilo_texto: B
+    flecha: ''
+    variables:
+      dimtxt: 0.4
+      dimgap: 0.16
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 8
+      dimclre: 8
+      dimclrt: 256
+      dimscale: 0.0
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 0.0
+  1-50:
+    estilo_texto: B
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.045
+      dimgap: 0.04
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 8
+      dimclre: 8
+      dimclrt: 256
+      dimscale: 0.0
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 0.0
+  1-50 JULIO:
+    estilo_texto: Dimensiones
+    flecha: COT
+    variables:
+      dimtxt: 0.002
+      dimasz: 0.001
+      dimexe: 0.001
+      dimexo: 0.005
+      dimgap: 0.001
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 2
+      dimlwd: -1
+      dimlwe: -1
+      dimscale: 50.0
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimcen: 0.0
+      dimfxlon: 1
+  1-50 STD LOCALIZ:
+    estilo_texto: Dimensiones
+    flecha: DOT
+    variables:
+      dimtxt: 0.002
+      dimasz: 0.001
+      dimexe: 0.11
+      dimexo: 0.0
+      dimgap: 0.001
+      dimdec: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclrt: 2
+      dimlwd: -1
+      dimscale: 50.0
+      dimlfac: 10.0
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 12
+      dimcen: 0.001
+  1-75:
+    estilo_texto: B
+    flecha: ''
+    variables:
+      dimtxt: 0.15
+      dimasz: 0.0675
+      dimgap: 0.06
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 8
+      dimclre: 8
+      dimclrt: 256
+      dimscale: 0.0
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 0.0
+  '1.100':
+    estilo_texto: Standard
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.25
+      dimasz: 0.1
+      dimexe: 0.0
+      dimexo: 0.7
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+  100-20:
+    estilo_texto: 100-20
+    flecha: ''
+    variables:
+      dimtxt: 0.2
+      dimasz: 0.14
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  10X12.5:
+    estilo_texto: Acota
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.2
+      dimexe: 0.0
+      dimexo: 0.035
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 7
+      dimscale: 0.0
+      dimlfac: 0.4
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 2
+      dimcen: 0.0
+  10X50:
+    estilo_texto: Acota
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.2
+      dimexe: 0.0
+      dimexo: 0.035
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 7
+      dimscale: 0.0
+      dimlfac: 0.1
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 2
+      dimcen: 0.0
+  10X50 - 10:
+    estilo_texto: 50-10
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  10X50 -10MM:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 100.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  10X50mm:
+    estilo_texto: Acota
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.2
+      dimexe: 0.0
+      dimexo: 0.035
+      dimgap: 0.0
+      dimdec: 0
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 7
+      dimscale: 0.0
+      dimlfac: 100.0
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 2
+      dimcen: 0.0
+  11N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  1N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  1N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  1N5+1N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  1N6:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  1N6 + 2N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.065
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  '1_75':
+    estilo_texto: ARIAL 80-75 wf .75
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.15
+      dimasz: 0.0525
+      dimexe: 0.0
+      dimexo: 0.1
+      dimgap: 0.1
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 2
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 2.5
+      dimfxl: 0.2
+      dimfxlon: 1
+  20N6+10N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  22N6:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N5+1N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N5+2N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N6:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N6 + 2N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.065
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N6+3N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.075
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N6+4N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2N6+5N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  2x 50 - 11:
+    estilo_texto: 50-11
+    flecha: ''
+    variables:
+      dimtxt: 0.11
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.5
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.02
+      dimfxl: 10.0
+  2x 50-10:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.12
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.5
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  3N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.075
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  3N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  3N6:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  3X50  ESTRIBOS:
+    estilo_texto: 50-10
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  3X50 - 11:
+    estilo_texto: 50-10
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  3x 50 - 11:
+    estilo_texto: 50-11
+    flecha: _DOT
+    variables:
+      dimtxt: 0.11
+      dimasz: 0.045
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.02
+      dimfxl: 10.0
+  3x50 estribos:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  4N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  4N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  4N5+3N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.065
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  4N5+4N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  4N6:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  4X 50 - 11:
+    estilo_texto: 50-11
+    flecha: ''
+    variables:
+      dimtxt: 0.11
+      dimasz: 0.1
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.25
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  4X50 - 11:
+    estilo_texto: 50-10
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.25
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50 - 10:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50 - 10 - H:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50 - 10 - VIGUETAS:
+    estilo_texto: 50-10
+    flecha: _ORIGIN
+    variables:
+      dimtxt: 0.075
+      dimasz: 0.025
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50 - 10 X 4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.1
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.25
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50 - 10 X3:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.065
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50 - 10 decimales:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 8
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50 - 11:
+    estilo_texto: 50-11
+    flecha: ''
+    variables:
+      dimtxt: 0.11
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50 - 13:
+    estilo_texto: 50-13
+    flecha: ''
+    variables:
+      dimtxt: 0.13
+      dimasz: 0.085
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.02
+      dimfxl: 10.0
+  50 -10:
+    estilo_texto: 50-10
+    flecha: _DotBlank
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.04
+      dimexe: 0.05
+      dimexo: 0.05
+      dimgap: 0.06
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 256
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.01
+      dimfxl: 10.0
+  50 -10 - VIGUETAS:
+    estilo_texto: 50 - 10 VIGUETAS
+    flecha: _DotBlank
+    variables:
+      dimtxt: 0.06
+      dimasz: 0.04
+      dimexe: 0.05
+      dimexo: 0.05
+      dimgap: 0.06
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 256
+      dimclrt: 7
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.01
+      dimfxl: 10.0
+  50-10:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.12
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  50-10X4-V2:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.1
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.25
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  5N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  5N6:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  5X 50 - 10 ESTRI:
+    estilo_texto: 50-10
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.2
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  5X 50 - 11:
+    estilo_texto: 50-11
+    flecha: _DOT
+    variables:
+      dimtxt: 0.11
+      dimasz: 0.045
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.2
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.02
+      dimfxl: 10.0
+  6N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  6N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  '75':
+    estilo_texto: Standard
+    flecha: _DOT
+    variables:
+      dimtxt: 0.08
+      dimasz: 0.03
+      dimexe: 0.0
+      dimexo: 0.0
+      dimgap: 0.01
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 2
+      dimtofl: 1
+      dimzin: 4
+      dimatfit: 2
+      dimcen: 0.0
+      dimfxl: 0.0
+      dimfxlon: 1
+  75x3:
+    estilo_texto: 75-16.5
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.165
+      dimasz: 0.08
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.02
+      dimfxl: 10.0
+  7N5:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  8N3:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.065
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  8N5+10N4:
+    estilo_texto: 50-10
+    flecha: _None
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  ACOTA:
+    estilo_texto: Acota
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.15
+      dimexe: 0.0
+      dimexo: 0.035
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 7
+      dimscale: 0.0
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 2
+      dimcen: 0.0
+  ACOTA (+PEQUEÑA):
+    estilo_texto: Acota
+    flecha: ''
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.15
+      dimexe: 0.0
+      dimexo: 0.035
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 7
+      dimscale: 0.0
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 2
+      dimcen: 0.0
+  Alcant det:
+    estilo_texto: Alcan det
+    flecha: _ORIGIN
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.05
+      dimexe: 0.0
+      dimexo: 0.05
+      dimgap: 0.05
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 1
+      dimclrt: 256
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimtmove: 2
+      dimcen: 0.1
+  Annotative:
+    estilo_texto: Standard
+    flecha: ''
+    variables:
+      dimtxt: 2.5
+      dimasz: 2.5
+      dimexe: 1.25
+      dimexo: 0.625
+      dimgap: 0.625
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.0
+      dimdsep: 44
+      dimtofl: 1
+      dimzin: 8
+      dimcen: 2.5
+  Anotativo:
+    estilo_texto: Standard
+    flecha: ''
+    variables:
+      dimscale: 0.0
+  BARRAS:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  Barras zapatas:
+    estilo_texto: 50-11
+    flecha: ''
+    variables:
+      dimtxt: 0.11
+      dimasz: 0.1
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.5
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  CONDISENO:
+    estilo_texto: ROMANT
+    flecha: DOT
+    variables:
+      dimtxt: 0.0018
+      dimasz: 0.0005
+      dimexe: 0.0
+      dimexo: 0.001
+      dimgap: 0.0008
+      dimdec: 3
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 2
+      dimclre: 2
+      dimscale: 250.0
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimzin: 5
+      dimtmove: 2
+      dimcen: -0.01
+      dimdle: 0.0005
+  CONF CIM 40:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 11.111
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  COTA DESP:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.1
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  COTA EJES:
+    estilo_texto: 50ejes
+    flecha: _Origin2
+    variables:
+      dimtxt: 0.13
+      dimasz: 0.065
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.01
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 2.5
+      dimfxl: 10.0
+  COTAS:
+    estilo_texto: ESPACIOS
+    flecha: DOT
+    variables:
+      dimtxt: 0.08
+      dimasz: 0.05
+      dimgap: 0.05
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 2
+      dimclre: 2
+      dimclrt: 4
+      dimtofl: 1
+      dimtix: 1
+      dimtmove: 2
+  COTAS 80:
+    estilo_texto: COTAS
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.0015
+      dimasz: 0.001
+      dimexe: 0.001
+      dimexo: 0.000625
+      dimgap: 0.0015
+      dimdec: 2
+      dimtad: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 3
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimcen: 0.005
+      dimdle: 0.002
+      dimfxl: 0.004
+      dimfxlon: 1
+  COTAS INTERNAS:
+    estilo_texto: 50peq
+    flecha: _DOT
+    variables:
+      dimtxt: 2.5
+      dimasz: 0.035
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  Copy of 1-10:
+    estilo_texto: B
+    flecha: ''
+    variables:
+      dimtxt: 0.02
+      dimasz: 0.0195
+      dimgap: 0.015
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 255
+      dimclre: 255
+      dimclrt: 256
+      dimscale: 0.0
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 0.0
+  Copy of 50 - 11 ANGULO:
+    estilo_texto: 50-11
+    flecha: ''
+    variables:
+      dimtxt: 0.11
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 3
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  Copy of ACOTADO50:
+    estilo_texto: ACOTADO100
+    flecha: DOT1
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.015
+      dimexe: 0.09
+      dimexo: 0.09
+      dimgap: 0.03
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 12
+      dimclre: 2
+      dimclrt: 1
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimtmove: 2
+  Copy of COTAS INTERNAS:
+    estilo_texto: 50peq
+    flecha: _DOT
+    variables:
+      dimtxt: 2.5
+      dimasz: 0.035
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.0025
+      dimdec: 2
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.4
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.03
+      dimfxl: 10.0
+  Copy of ESTR VIGAS ZC 8.75:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 11.428571
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  Copy of ESTR VIGAS ZNC CIMEN:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 5.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  Cotas-500:
+    estilo_texto: Standard
+    flecha: ''
+    variables:
+      dimtxt: 0.8
+      dimasz: 0.8
+      dimexe: 0.8
+      dimgap: 0.2
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 256
+  CotasAg-50:
+    estilo_texto: Standard
+    flecha: ''
+    variables:
+      dimtxt: 0.08
+      dimasz: 0.07
+      dimexe: 0.05
+      dimexo: 0.0125
+      dimgap: 0.02
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 256
+  CotasAg-50RE:
+    estilo_texto: Standard
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.085
+      dimexe: 0.05
+      dimexo: 0.0125
+      dimgap: 0.02
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 256
+  DET 75-13.5:
+    estilo_texto: 75-13.5
+    flecha: ''
+    variables:
+      dimtxt: 0.08
+      dimasz: 0.045
+      dimexe: 0.04
+      dimexo: 0.01
+      dimgap: 0.04
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 256
+      dimlfac: 1000.0
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 0.18
+  DETALLE 3 VECES:
+    estilo_texto: 50-13
+    flecha: ''
+    variables:
+      dimtxt: 0.13
+      dimasz: 0.055
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimscale: 0.0
+      dimlfac: 0.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.02
+      dimfxl: 10.0
+  DIM100:
+    estilo_texto: ROMANS
+    flecha: _DOTSMALL
+    variables:
+      dimtxt: 0.14
+      dimasz: 0.2
+      dimexe: 0.06
+      dimexo: 0.06
+      dimgap: 0.02
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 2
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimtmove: 1
+      dimfxl: 0.06
+      dimfxlon: 1
+  DIM200:
+    estilo_texto: ROMANS
+    flecha: _DOTSMALL
+    variables:
+      dimtxt: 0.4
+      dimasz: 0.5
+      dimexo: 0.18
+      dimgap: 0.05
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 2
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimtmove: 2
+      dimfxl: 0.18
+      dimfxlon: 1
+  Diagonal:
+    estilo_texto: Arial_2
+    flecha: ''
+    variables:
+      dimtxt: 0.127532
+      dimasz: 0.410105
+      dimexe: 0.393701
+      dimexo: 0.246063
+      dimgap: 0.016404
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+  Diagonal_-_Arial_2_5_mm:
+    estilo_texto: Arial_B
+    flecha: ''
+    variables:
+      dimtxt: 0.183647
+      dimasz: 0.656168
+      dimexe: 0.82021
+      dimgap: 0.0
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimlwd: 18
+      dimlwe: 18
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimdle: 0.328084
+      dimfxl: 0.82021
+      dimfxlon: 1
+  Diagonal_-_Arial_2_5_mm_1:
+    estilo_texto: Arial_B_2
+    flecha: ''
+    variables:
+      dimtxt: 0.183647
+      dimasz: 0.656168
+      dimexe: 0.82021
+      dimgap: 0.0
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimlwd: 18
+      dimlwe: 18
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimdle: 0.328084
+      dimfxl: 0.82021
+      dimfxlon: 1
+  Diagonal_-_Arial_2_5_mm_2:
+    estilo_texto: Arial_B
+    flecha: ''
+    variables:
+      dimtxt: 0.183647
+      dimasz: 0.656168
+      dimexe: 0.82021
+      dimgap: 0.0
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimlwd: 18
+      dimlwe: 18
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 1
+      dimdle: 0.328084
+      dimfxl: 0.82021
+      dimfxlon: 1
+  Diagonal_1:
+    estilo_texto: Arial_2
+    flecha: ''
+    variables:
+      dimtxt: 0.127532
+      dimasz: 0.410105
+      dimexe: 0.393701
+      dimexo: 0.246063
+      dimgap: 0.016404
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 1
+  Diagonal_2:
+    estilo_texto: Arial_2
+    flecha: ''
+    variables:
+      dimtxt: 0.127532
+      dimasz: 0.410105
+      dimexe: 0.393701
+      dimexo: 0.246063
+      dimgap: 0.016404
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+  Diagonal_3:
+    estilo_texto: Arial_2
+    flecha: ''
+    variables:
+      dimtxt: 0.127532
+      dimasz: 0.410105
+      dimexe: 0.393701
+      dimexo: 0.246063
+      dimgap: 0.016404
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+  E.C.CONF:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 16.666
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  E.C.CONF 6cm:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 16.6666
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  E.C.CONF X4.5:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 22.222222
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  E.C.CONF X5:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 20.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  E.N.C.CONF X7.5:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 13.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  EC NO CONF:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 10.52
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  EC NO CONF 9.5:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 10.526316
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  EC NO CONF X10:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 10.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  EC NO CONF X9:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 11.111111
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESC25:
+    estilo_texto: COTAS
+    flecha: _ORIGIN
+    variables:
+      dimtxt: 0.08
+      dimasz: 0.05
+      dimexe: 0.0
+      dimexo: 0.05
+      dimgap: 0.02
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 1
+      dimclrt: 256
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 0.5
+      dimtofl: 1
+      dimtmove: 2
+      dimcen: 0.05
+  ESC50:
+    estilo_texto: ARIAL
+    flecha: ''
+    variables:
+      dimtxt: 0.13
+      dimasz: 0.1
+      dimexe: 0.01
+      dimexo: 0.01
+      dimgap: 0.015
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 8
+      dimclre: 1
+      dimclrt: 2
+      dimscale: 0.0
+      dimtofl: 1
+      dimsah: 1
+      dimzin: 4
+      dimtmove: 2
+  ESC_1-50__2mm:
+    estilo_texto: Champagne & Limousines_B_2
+    flecha: ''
+    variables:
+      dimtxt: 0.098949
+      dimasz: 0.164042
+      dimexe: 0.164042
+      dimgap: 0.082021
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimfxl: 0.164042
+      dimfxlon: 1
+  ESC_1-50__2mm_1:
+    estilo_texto: Champagne & Limousines_B_2
+    flecha: ''
+    variables:
+      dimtxt: 0.098949
+      dimasz: 0.164042
+      dimexe: 0.164042
+      dimgap: 0.082021
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimfxl: 0.164042
+      dimfxlon: 1
+  ESC_1-50__2mm_2:
+    estilo_texto: Champagne & Limousines_B_2
+    flecha: ''
+    variables:
+      dimtxt: 0.098949
+      dimasz: 0.164042
+      dimexe: 0.164042
+      dimgap: 0.082021
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimfxl: 0.164042
+      dimfxlon: 1
+  ESC_1-50__2mm_3:
+    estilo_texto: Champagne & Limousines_B_2
+    flecha: ''
+    variables:
+      dimtxt: 0.098949
+      dimasz: 0.164042
+      dimexe: 0.164042
+      dimgap: 0.082021
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 1
+      dimfxl: 0.164042
+      dimfxlon: 1
+  ESC_1-50__2mm_4:
+    estilo_texto: Champagne & Limousines_B_2
+    flecha: ''
+    variables:
+      dimtxt: 0.098949
+      dimasz: 0.164042
+      dimexe: 0.164042
+      dimgap: 0.082021
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.3048
+      dimtofl: 1
+      dimtix: 1
+      dimsah: 1
+      dimfxl: 0.164042
+      dimfxlon: 1
+  ESTR VIGAS:
+    estilo_texto: 75 PEQ
+    flecha: _OPEN90
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 6.25
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZC:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 16.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZC CIMEN:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 10.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZC X45:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 10.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZC X60:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 7.407407
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZCX30:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 16.667
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZCX35:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 16.667
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZCX40:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 11.7647
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZCX45:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 10.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZCX50:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 9.090909
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNC:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 8.3333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNC 40:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 5.714285
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNC CIMEN:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 5.714285
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNC X30:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 8.333333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNC X35:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 8.3333
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNC X40:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 5.7142
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNC X50:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 4.444444
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNC X60:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 3.636364
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNCX40:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 6.25
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ESTR VIGAS ZNCX45:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 5.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  Estilo_Generado__1:
+    estilo_texto: Estilo_Generado_1
+    flecha: ARROWHEAD_6
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.095
+      dimexo: 0.0
+      dimdec: 2
+      dimclrd: 250
+      dimclre: 250
+      dimclrt: 1
+      dimtofl: 1
+  Estilo_Generado__2:
+    estilo_texto: Estilo_Generado_1
+    flecha: ARROWHEAD_6
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.095
+      dimexo: 0.0
+      dimdec: 2
+      dimclrd: 250
+      dimclre: 250
+      dimclrt: 1
+      dimtofl: 1
+      dimtmove: 2
+  Estilo_Generado__3:
+    estilo_texto: Estilo_Generado_1
+    flecha: ARROWHEAD_6
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.095
+      dimexo: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 250
+      dimclre: 250
+      dimclrt: 1
+      dimtofl: 1
+  Estilo_Generado__4:
+    estilo_texto: Estilo_Generado_1
+    flecha: ARROWHEAD_6
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.095
+      dimexo: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 250
+      dimclre: 250
+      dimclrt: 1
+      dimtofl: 1
+      dimtmove: 2
+  Estilo_Generado__5:
+    estilo_texto: Estilo_Generado_1
+    flecha: ARROWHEAD_11
+    variables:
+      dimtxt: 0.075
+      dimasz: 0.0475
+      dimdec: 2
+      dimtad: 1
+      dimclrd: 7
+      dimclre: 7
+      dimclrt: 7
+      dimtofl: 1
+  Estilo_Generado__6:
+    estilo_texto: Estilo_Generado_1
+    flecha: ARROWHEAD_11
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.0475
+      dimdec: 2
+      dimtad: 1
+      dimclrd: 7
+      dimclre: 7
+      dimclrt: 7
+      dimtofl: 1
+  H 125-25:
+    estilo_texto: 125-25
+    flecha: ''
+    variables:
+      dimtxt: 0.25
+      dimasz: 0.2
+      dimexe: 0.05
+      dimexo: 0.02
+      dimgap: 0.02
+      dimdec: 2
+      dimdsep: 44
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 2.5
+      dimfxl: 1.25
+  INT_20:
+    estilo_texto: ESCALA 20
+    flecha: ''
+    variables:
+      dimtxt: 0.04
+      dimasz: 0.02
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 4
+      dimcen: 0.025
+      dimfxl: 10.0
+  ISO-25:
+    estilo_texto: Standard
+    flecha: ''
+    variables:
+      dimtxt: 2.5
+      dimasz: 2.5
+      dimexe: 1.25
+      dimexo: 0.625
+      dimgap: 0.625
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimdsep: 44
+      dimtofl: 1
+      dimzin: 8
+      dimcen: 2.5
+  L-100:
+    estilo_texto: B
+    flecha: _ORIGIN
+    variables:
+      dimtxt: 0.15
+      dimasz: 0.09
+      dimgap: 0.075
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 8
+      dimclre: 43
+      dimclrt: 256
+      dimscale: 0.0
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 0.0
+  L-50:
+    estilo_texto: B
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.12
+      dimgap: 0.04
+      dimdec: 2
+      dimtad: 1
+      dimclrd: 8
+      dimclre: 8
+      dimclrt: 256
+      dimscale: 0.0
+      dimtofl: 1
+      dimtix: 1
+      dimzin: 4
+      dimtmove: 2
+      dimcen: 0.0
+  MatAndSec:
+    estilo_texto: Style2
+    flecha: ''
+    variables:
+      dimtxt: 0.0015
+      dimasz: 0.0025
+      dimexe: 0.0015
+      dimexo: 0.0015
+      dimgap: 0.0009
+      dimdec: 2
+      dimtad: 1
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 2
+      dimscale: 20.0
+      dimlfac: 1000.0
+      dimtofl: 1
+      dimtix: 1
+      dimtmove: 2
+      dimcen: 0.0
+      dimdle: 0.0005
+  SECCIONES:
+    estilo_texto: Acota
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.0
+      dimexo: 0.035
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 7
+      dimscale: 0.0
+      dimlfac: 0.5
+      dimtix: 1
+      dimtmove: 2
+      dimcen: 0.0
+  SOLA:
+    estilo_texto: Acota
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.15
+      dimexe: 0.0
+      dimexo: 0.035
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 1
+      dimclre: 1
+      dimclrt: 7
+      dimscale: 0.0
+      dimlfac: 0.33333
+      dimtix: 1
+      dimsah: 1
+      dimtmove: 2
+      dimcen: 0.0
+  Standard:
+    estilo_texto: Standard
+    flecha: ''
+    variables: {}
+  TAMAÑO:
+    estilo_texto: Standard
+    flecha: _ArchTick
+    variables:
+      dimtxt: 0.12
+      dimasz: 0.05
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimscale: 0.5
+      dimlfac: 0.999
+      dimatfit: 0
+      dimtmove: 2
+      dimcen: 0.05
+  ZAP:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  ZAPAT:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  ZC COLUMNETA:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 10.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  ZNC COLUMNETA:
+    estilo_texto: ESTRIBOS
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.06
+      dimexe: 0.03
+      dimexo: 0.03
+      dimgap: 0.003
+      dimdec: 0
+      dimtad: 1
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimlfac: 5.0
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.025
+      dimfxl: 10.0
+  cota georef:
+    estilo_texto: Standard
+    flecha: ''
+    variables:
+      dimtxt: 0.6
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+  cotas 1 25:
+    estilo_texto: ESPACIOS
+    flecha: DOT
+    variables:
+      dimtxt: 0.08
+      dimasz: 0.05
+      dimgap: 0.05
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 2
+      dimclre: 2
+      dimclrt: 4
+      dimlfac: 0.5
+      dimtofl: 1
+      dimtix: 1
+      dimtmove: 2
+  cype_arrow:
+    estilo_texto: CYPETXT_0.15_romans
+    flecha: ''
+    variables:
+      dimasz: 0.075
+      dimexe: 0.0375
+      dimexo: 0.0375
+      dimgap: 0.0
+      dimtih: 0
+      dimtoh: 0
+      dimtmove: 2
+  cype_oblique:
+    estilo_texto: 50-11
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.08
+      dimexe: 0.015
+      dimexo: 0.015
+      dimgap: 0.0
+      dimtih: 0
+      dimtoh: 0
+      dimtmove: 2
+  escala 1 25:
+    estilo_texto: ESPACIOS
+    flecha: DOT
+    variables:
+      dimtxt: 0.08
+      dimasz: 0.05
+      dimgap: 0.05
+      dimdec: 2
+      dimtad: 1
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 2
+      dimclre: 2
+      dimclrt: 4
+      dimlfac: 0.2
+      dimtofl: 1
+      dimtix: 1
+      dimtmove: 2
+  placas:
+    estilo_texto: 50-10
+    flecha: ''
+    variables:
+      dimtxt: 0.1
+      dimasz: 0.07
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.0
+      dimfxl: 10.0
+  zapatas:
+    estilo_texto: 50-11
+    flecha: _Oblique
+    variables:
+      dimtxt: 0.11
+      dimasz: 0.09
+      dimexe: 0.025
+      dimexo: 0.07
+      dimgap: 0.0
+      dimdec: 2
+      dimtih: 0
+      dimtoh: 0
+      dimclrd: 256
+      dimclre: 256
+      dimclrt: 7
+      dimlwd: -1
+      dimlwe: -1
+      dimtofl: 1
+      dimzin: 1
+      dimcen: 0.02
+      dimfxl: 10.0

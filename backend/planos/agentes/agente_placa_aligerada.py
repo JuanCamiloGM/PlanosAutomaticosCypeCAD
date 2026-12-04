@@ -11,6 +11,7 @@ from planos.core.modelos.parametros_placa import ParametrosPlaca
 from planos.core.modelos.punto import Punto
 from planos.core.modelos.resultado_agente import ResultadoAgente
 from planos.core.servicios.extractor_segmentos import ExtractorSegmentos
+from planos.core.servicios.ordenador_panos import OrdenadorPanos
 from planos.core.tipos.alineacion_texto import AlineacionTexto
 from planos.core.tipos.orientacion import Orientacion
 from planos.core.tipos.severidad import Severidad
@@ -21,14 +22,22 @@ from planos.core.tipos.tipo_entidad import TipoEntidad
 class AgentePlacaAligerada(AgenteBase):
     """Dibuja las viguetas de la placa aligerada en cada paño (entre vigas) con el ancho, la
     separación entre ejes y la orientación que confirmó el usuario, y las acota con el estilo
-    pequeño de viguetas, dentro del paño (nunca encima de vigas ni columnas)."""
+    pequeño de viguetas, dentro del paño (nunca encima de vigas ni columnas).
+
+    Cada vigueta va de cara a cara de viga, centrada en el paño. Los paños que el usuario marcó
+    como vacíos (escalera, huecos) quedan sin viguetas. El nombre de la vigueta va dentro de
+    ella, en cada tramo."""
 
     nombre = "placa_aligerada"
     descripcion = "Dibuja y acota las viguetas de la placa aligerada"
     requiere = ('plantas',)
 
+    ESTILO_ROTULO = "50 - 10 VIGUETAS"
     ALTURA_ROTULO = 0.06
-    FRACCIONES_COTA = (0.25, 0.5, 0.75, 0.15, 0.85)
+    DISTANCIA_COTA = 0.6  # la fila de cotas va a esta distancia de la cara de la viga (como en las entregas)
+    FRACCIONES_COTA = (0.25, 0.75, 0.5, 0.15, 0.85)
+    MEDIDA_ANGOSTA = 0.2  # bajo esta medida el texto no cabe entre las líneas de cota
+    DESPLAZAMIENTO_TEXTO = 0.1
 
     def __init__(self, geometria: IGeometriaPaneles) -> None:
         self._geo = geometria
@@ -42,6 +51,7 @@ class AgentePlacaAligerada(AgenteBase):
         self._preparar_capas(ctx, "VIGUETAS", "VIGUETAS-TEXTO", cfg.capa_cotas)
         estilo = cfg.estilos_cota[cfg.cota_viguetas]
         ctx.salida.asegurar_estilo_texto(cfg.estilos_texto[estilo.estilo_texto])
+        ctx.salida.asegurar_estilo_texto(cfg.estilos_texto[self.ESTILO_ROTULO])
         ctx.salida.asegurar_estilo_cota(estilo)
         hizo = False
         for planta in plantas:
@@ -66,23 +76,29 @@ class AgentePlacaAligerada(AgenteBase):
             e.caja for e in ents
             if e.capa == cype.capa_columna and e.tipo in (TipoEntidad.POLILINEA, TipoEntidad.CIRCULO) and e.caja
         ]
-        escaleras = [e.caja for e in ents if e.capa.startswith("ESC_") and e.caja]
-        excluir = [Caja.union(escaleras)] if escaleras else []
-        panos = self._geo.panos(caras, columnas, excluir, max(0.6, p.separacion_ejes))
+        panos = OrdenadorPanos().ordenar(
+            self._geo.panos(caras, columnas, [], max(0.6, p.separacion_ejes)), planta.transformacion.inversa().aplicar
+        )
+        fuera = [n for n in p.vacios if n > len(panos)]
+        if fuera:
+            res.agregar(Severidad.AVISO, f"{planta.etiqueta}: los paños vacíos {fuera} no existen (hay {len(panos)})")
+        textos = [e.caja for e in ents if e.tipo.es_texto and e.caja]
         total, sin_cota = 0, 0
-        for pano in panos:
+        for numero, pano in enumerate(panos, start=1):
+            if numero in p.vacios:
+                continue
             n = self._viguetas_pano(ctx, planta, pano, p)
             total += n
-            if n and not self._acotar(ctx, planta, pano, p):
+            if n and not self._acotar(ctx, planta, pano, p, textos):
                 sin_cota += 1
         res.metricas[f"viguetas {planta.etiqueta}"] = total
         res.agregar(
             Severidad.INFO,
-            f"{planta.etiqueta}: {total} viguetas en {len(panos)} paños "
+            f"{planta.etiqueta}: {total} viguetas en {len(panos) - len(set(p.vacios) & set(range(1, len(panos) + 1)))} paños "
             f"(ancho {p.ancho_vigueta:.2f} m, ejes cada {p.separacion_ejes:.2f} m, {p.orientacion.value})",
         )
-        if escaleras:
-            res.agregar(Severidad.INFO, f"{planta.etiqueta}: el paño de la escalera se dejó sin viguetas")
+        if p.vacios:
+            res.agregar(Severidad.INFO, f"{planta.etiqueta}: paños sin placa (vacíos) {sorted(p.vacios)}")
         if sin_cota:
             res.agregar(Severidad.AVISO, f"{planta.etiqueta}: {sin_cota} paños sin lugar libre para la cota de viguetas")
 
@@ -109,43 +125,68 @@ class AgentePlacaAligerada(AgenteBase):
             centro = (izq + der) / 2
             a, b = (Punto(centro, caja.ymin - 1), Punto(centro, caja.ymax + 1)) if vertical else (
                 Punto(caja.xmin - 1, centro), Punto(caja.xmax + 1, centro))
-            tramos = self._geo.recortar(pano, a, b)
-            if tramos:
-                t0, t1 = max(tramos, key=lambda t: t[0].distancia(t[1]))
+            texto = f"VT ({p.ancho_vigueta:.2f}X{p.altura_placa:.2f})"
+            largo_texto = 0.6 * self.ALTURA_ROTULO * len(texto)
+            for t0, t1 in self._geo.recortar(pano, a, b):
+                if t0.distancia(t1) < 1.3 * largo_texto:
+                    continue  # tramo corto: el nombre no cabe dentro de la vigueta
                 medio = Punto((t0.x + t1.x) / 2, (t0.y + t1.y) / 2)
                 planta.ids.append(ctx.salida.agregar_texto(
-                    f"VT ({p.ancho_vigueta:.2f}X{p.altura_placa:.2f})", medio, self.ALTURA_ROTULO, "50-10",
+                    texto, medio, self.ALTURA_ROTULO, self.ESTILO_ROTULO,
                     "VIGUETAS-TEXTO", self.nombre, AlineacionTexto.CENTRO_MEDIO, 90.0 if vertical else 0.0,
                 ))
             n += 1
         return n
 
-    def _acotar(self, ctx, planta: Bloque, pano: list[Punto], p: ParametrosPlaca) -> bool:
+    def _acotar(self, ctx, planta: Bloque, pano: list[Punto], p: ParametrosPlaca, textos: list[Caja]) -> bool:
         cfg = ctx.configuracion
         lo, hi = self._geo.extension(pano, p.orientacion)
         posiciones = self._posiciones(lo, hi, p)
-        puntos = [lo] + [v for par in posiciones for v in par] + [hi]
+        internos = [v for par in posiciones for v in par]
         caja = Caja.de_puntos(pano)
         vertical = p.orientacion is Orientacion.VERTICAL
-        for f in self.FRACCIONES_COTA:
+        if vertical:
+            candidatas = [caja.ymin + self.DISTANCIA_COTA, caja.ymax - self.DISTANCIA_COTA]
+            candidatas += [caja.ymin + f * caja.alto for f in self.FRACCIONES_COTA]
+        else:
+            candidatas = [caja.xmin + self.DISTANCIA_COTA, caja.xmax - self.DISTANCIA_COTA]
+            candidatas += [caja.xmin + f * caja.ancho for f in self.FRACCIONES_COTA]
+        for c in candidatas:
             # Línea de cota perpendicular a las viguetas; debe quedar completa dentro del paño.
             if vertical:
-                y = caja.ymin + f * caja.alto
+                y = c
                 tramos = self._geo.recortar(pano, Punto(lo - 0.01, y), Punto(hi + 0.01, y))
-                largo = sum(t0.distancia(t1) for t0, t1 in tramos)
             else:
-                x = caja.xmin + f * caja.ancho
+                x = c
                 tramos = self._geo.recortar(pano, Punto(x, lo - 0.01), Punto(x, hi + 0.01))
-                largo = sum(t0.distancia(t1) for t0, t1 in tramos)
-            if len(tramos) != 1 or largo < (hi - lo) - 0.005:
+            if len(tramos) != 1 or not internos:
                 continue
+            # La cadena va de cara a cara de viga a esta altura (los paños pueden no ser rectos).
+            t0, t1 = tramos[0]
+            ini, fin = sorted((t0.x, t1.x) if vertical else (t0.y, t1.y))
+            if ini > internos[0] + 1e-6 or fin < internos[-1] - 1e-6:
+                continue
+            franja = (
+                Caja(ini, y - 2 * self.DESPLAZAMIENTO_TEXTO, fin, y + self.DESPLAZAMIENTO_TEXTO) if vertical
+                else Caja(x - 2 * self.DESPLAZAMIENTO_TEXTO, ini, x + self.DESPLAZAMIENTO_TEXTO, fin)
+            )
+            if any(franja.se_solapa(t) for t in textos):
+                continue  # la fila de cotas no se monta sobre textos de CYPE
+            puntos = [ini] + internos + [fin]
             for a, b in zip(puntos, puntos[1:]):
                 if b - a < 1e-6:
                     continue
+                # Medidas angostas (la vigueta de 0.10): el texto sale abajo con línea guía.
+                fuera = (b - a) < self.MEDIDA_ANGOSTA
+                medio = (a + b) / 2
                 if vertical:
                     p1, p2, ub, ang = Punto(a, y), Punto(b, y), Punto(a, y), 0
+                    texto = Punto(medio + self.DESPLAZAMIENTO_TEXTO, y - self.DESPLAZAMIENTO_TEXTO) if fuera else None
                 else:
                     p1, p2, ub, ang = Punto(x, a), Punto(x, b), Punto(x, a), 90
-                planta.ids.append(ctx.salida.agregar_cota_lineal(p1, p2, ub, ang, cfg.cota_viguetas, cfg.capa_cotas, self.nombre))
+                    texto = Punto(x - self.DESPLAZAMIENTO_TEXTO, medio + self.DESPLAZAMIENTO_TEXTO) if fuera else None
+                planta.ids.append(ctx.salida.agregar_cota_lineal(
+                    p1, p2, ub, ang, cfg.cota_viguetas, cfg.capa_cotas, self.nombre, texto_en=texto
+                ))
             return True
         return False

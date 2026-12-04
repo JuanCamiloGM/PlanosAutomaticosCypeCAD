@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import fields
+from dataclasses import fields, replace
 
 import yaml
 
@@ -46,6 +46,11 @@ class RepositorioConfiguracionYaml(IRepositorioConfiguracion):
             n: DefEstiloCota(n, d["estilo_texto"], dict(d.get("variables") or {}))
             for n, d in estilos_y["estilos_cota"].items()
         }
+        plantilla = self._leer_opcional("plantilla.yaml")
+        capas_plantilla = self._capas_plantilla(plantilla.get("capas") or {})
+        capas = {n: self._con_plantilla(c, capas_plantilla.get(n)) for n, c in capas.items()}
+        textos = self._textos_plantilla(textos, plantilla.get("estilos_texto") or {})
+        cotas = self._cotas_plantilla(cotas, plantilla.get("estilos_cota") or {})
         usos = estilos_y.get("usos", {})
         config = Configuracion(
             capas=capas,
@@ -61,6 +66,7 @@ class RepositorioConfiguracionYaml(IRepositorioConfiguracion):
             capa_cotas=usos.get("capa_cotas", "ACOTA"),
             rotulo=self._leer("rotulo.yaml") | {"reserva_columnas_alto": hoja_y.get("hoja", {}).get("reserva_columnas_alto", 8.0)},
             cuadro=self._leer("cuadro.yaml"),
+            capas_plantilla=capas_plantilla,
         )
         self._validar(config)
         return config
@@ -69,6 +75,52 @@ class RepositorioConfiguracionYaml(IRepositorioConfiguracion):
         ruta = os.path.join(self._carpeta, nombre)
         with open(ruta, encoding="utf-8") as f:
             return yaml.safe_load(f) or {}
+
+    def _leer_opcional(self, nombre: str) -> dict:
+        return self._leer(nombre) if os.path.isfile(os.path.join(self._carpeta, nombre)) else {}
+
+    @staticmethod
+    def _capas_plantilla(datos: dict) -> dict[str, DefCapa]:
+        return {
+            n: DefCapa(
+                nombre=n,
+                color=int(d["color"]),
+                tipo_linea=d.get("tipo_linea") or "Continuous",
+                grosor_mm=d.get("grosor"),
+                no_imprimir=not d.get("imprimir", True),
+            )
+            for n, d in datos.items()
+        }
+
+    @staticmethod
+    def _con_plantilla(capa: DefCapa, de_plantilla: DefCapa | None) -> DefCapa:
+        """La plantilla del usuario manda en el aspecto; el estándar, en quién puede escribir."""
+        if de_plantilla is None:
+            return capa
+        return replace(capa, color=de_plantilla.color, tipo_linea=de_plantilla.tipo_linea, grosor_mm=de_plantilla.grosor_mm)
+
+    @staticmethod
+    def _textos_plantilla(textos: dict[str, DefEstiloTexto], datos: dict) -> dict[str, DefEstiloTexto]:
+        salida = dict(textos)
+        for n in textos:
+            d = datos.get(n)
+            if d:
+                salida[n] = DefEstiloTexto(n, d.get("fuente") or textos[n].fuente, float(d.get("altura") or 0.0),
+                                           float(d.get("factor_ancho") or 1.0))
+        return salida
+
+    @staticmethod
+    def _cotas_plantilla(cotas: dict[str, DefEstiloCota], datos: dict) -> dict[str, DefEstiloCota]:
+        salida = dict(cotas)
+        for n, ec in cotas.items():
+            d = datos.get(n)
+            if not d:
+                continue
+            variables = {**ec.variables, **(d.get("variables") or {})}
+            if d.get("flecha"):
+                variables["dimblk"] = d["flecha"]
+            salida[n] = DefEstiloCota(n, d.get("estilo_texto") or ec.estilo_texto, variables)
+        return salida
 
     @staticmethod
     def _dc(clase, datos: dict):

@@ -37,7 +37,7 @@ class AgenteTitulos(AgenteBase):
                 altura = cfg.altura_planta
             texto = "{\\T%s;%s}" % (cfg.factor_espaciado, "\\P".join(lineas))
             pos = Punto(b.caja.centro.x, b.caja.ymin - cfg.separacion_debajo)
-            b.ids.append(ctx.salida.agregar_mtexto(texto, pos, altura, cfg.estilo, "TITULO", self.nombre, AlineacionTexto.CENTRO_ARRIBA))
+            b.ids.append(ctx.salida.agregar_mtexto(texto, pos, altura, cfg.estilo, "TITULO", self.nombre, AlineacionTexto.CENTRO_ARRIBA, fondo=True))
             b.caja = ctx.salida.caja_de(b.ids)
             res.agregar(Severidad.INFO, " / ".join(lineas))
         return True

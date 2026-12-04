@@ -5,6 +5,7 @@ from collections import Counter
 
 from planos.core.contratos.i_agente import IAgente
 from planos.core.contratos.i_analista_proyecto import IAnalistaProyecto
+from planos.core.contratos.i_geometria_paneles import IGeometriaPaneles
 from planos.core.contratos.i_renderizador_marcos import IRenderizadorMarcos
 from planos.core.contratos.i_explorador_proyecto import IExploradorProyecto
 from planos.core.contratos.i_fabrica_documentos import IFabricaDocumentos
@@ -14,6 +15,9 @@ from planos.core.modelos.configuracion import Configuracion
 from planos.core.modelos.datos_proyecto import DatosProyecto
 from planos.core.modelos.expediente_proyecto import ExpedienteProyecto
 from planos.core.servicios.detector_decisiones import DetectorDecisiones
+from planos.core.servicios.extractor_segmentos import ExtractorSegmentos
+from planos.core.servicios.ordenador_panos import OrdenadorPanos
+from planos.core.tipos.tipo_entidad import TipoEntidad
 from planos.core.servicios.lector_tabla_losa import LectorTablaLosa
 from planos.core.servicios.selector_fuentes import SelectorFuentes
 from planos.core.tipos.tipo_marco import TipoMarco
@@ -32,7 +36,9 @@ class AnalizarProyecto:
         carpeta_cache: str,
         analista: IAnalistaProyecto,
         renderizador: IRenderizadorMarcos | None = None,
+        geometria: IGeometriaPaneles | None = None,
     ) -> None:
+        self._geometria = geometria
         self._analista = analista
         self._renderizador = renderizador
         self._explorador = explorador
@@ -74,16 +80,49 @@ class AnalizarProyecto:
             losa = lector.leer(nivel, textos)
             if losa is not None:
                 analisis.losas[nivel] = losa
+        marcas_panos = self._panos(analisis, ctx, marcos)
         if not analisis.niveles:
             analisis.avisos.append(
                 "No hay plantas estructurales de CYPE en este proyecto (¿falta exportar EST.DWG?): "
                 "solo se armará lo de cimentación. Los N+x.dwg sin marcos de CYPE son fondos de arquitectura."
             )
-        analisis.dictamen = self._analista.analizar(self._expediente(analisis, ctx, marcos))
+        expediente = self._expediente(analisis, ctx, marcos)
+        self._imagenes_panos(expediente, ctx, marcos, marcas_panos)
+        analisis.dictamen = self._analista.analizar(expediente)
         return analisis, ctx
 
-    MAX_IMAGENES = 8
+    MAX_IMAGENES = 8  # imágenes de marcos en duda; las de paños numerados van aparte (una por planta)
     ANCHO_IMAGEN = 1400
+
+    def _panos(self, analisis: AnalisisProyecto, ctx: ContextoEjecucion, plantas) -> dict[str, list]:
+        """Paños de cada planta numerados como los numerará el agente de placa aligerada."""
+        marcas: dict[str, list] = {}
+        if self._geometria is None:
+            return marcas
+        columna = self._config.cype.capa_columna
+        for m in plantas:
+            ents = ctx.documentos_fuente[m.fuente].entidades(ids=m.ids)
+            caras = ExtractorSegmentos().extraer([e for e in ents if e.capa == "VIG_CARAS"])
+            cols = [e.caja for e in ents if e.capa == columna and e.caja and e.tipo in (TipoEntidad.POLILINEA, TipoEntidad.CIRCULO)]
+            nivel = m.titulo or m.clave
+            losa = analisis.losas.get(nivel)
+            minimo = max(0.6, (losa.intereje or 0.0) if losa else 0.0)
+            panos = OrdenadorPanos().ordenar(self._geometria.panos(caras, cols, [], minimo))
+            analisis.panos[m.clave] = {"nivel": nivel, "cantidad": len(panos)}
+            marcas[m.clave] = [(self._geometria.punto_interior(p), str(i)) for i, p in enumerate(panos, start=1)]
+        return marcas
+
+    def _imagenes_panos(self, expediente: ExpedienteProyecto, ctx: ContextoEjecucion, plantas, marcas) -> None:
+        if self._renderizador is None or not self._analista.necesita_imagenes:
+            return
+        for m in plantas:
+            if not marcas.get(m.clave):
+                continue
+            try:
+                png = self._renderizador.png_con_marcas(ctx.documentos_fuente[m.fuente], m.caja, self.ANCHO_IMAGEN, marcas[m.clave])
+            except Exception:  # noqa: BLE001 - una imagen que falla no detiene el análisis
+                continue
+            expediente.imagenes.append((f"paños numerados {m.titulo or m.clave} (marco {m.clave})", png))
 
     def _expediente(self, analisis: AnalisisProyecto, ctx: ContextoEjecucion, plantas) -> ExpedienteProyecto:
         decisiones = DetectorDecisiones().detectar(ctx.fuentes, ctx.documentos_fuente)

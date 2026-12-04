@@ -66,6 +66,9 @@ class GenerarPlanos:
             os.makedirs(ctx.carpeta_salida, exist_ok=True)
             base = f"{ctx.datos.codigo or 'PLANOS'}_PLANOS-IA"
             dxf = os.path.join(ctx.carpeta_salida, base + ".dxf")
+            cambiadas = ctx.salida.aplicar_propiedades_capas(ctx.configuracion.capas_plantilla.values())
+            if cambiadas:
+                res.agregar(Severidad.INFO, f"{len(cambiadas)} capas con el color y la línea de la plantilla", ", ".join(cambiadas))
             vacias = ctx.salida.eliminar_capas_vacias()
             if vacias:
                 res.agregar(Severidad.INFO, f"Capas vacías eliminadas: {', '.join(vacias)}")

@@ -4,6 +4,7 @@ from collections.abc import Iterable
 
 import ezdxf
 from ezdxf.addons import Importer
+from ezdxf.lldxf import const
 from ezdxf.document import Drawing
 from ezdxf.enums import MTextEntityAlignment, TextEntityAlignment
 
@@ -126,7 +127,9 @@ class DocumentoEzdxf(IDocumentoDibujo):
         self._exigir_escritura()
         if estilo.nombre in self._doc.styles:
             return
-        self._doc.styles.add(estilo.nombre, font=estilo.fuente).dxf.width = estilo.factor_ancho
+        nuevo = self._doc.styles.add(estilo.nombre, font=estilo.fuente)
+        nuevo.dxf.width = estilo.factor_ancho
+        nuevo.dxf.height = estilo.altura
 
     def asegurar_estilo_cota(self, estilo: DefEstiloCota) -> None:
         self._exigir_escritura()
@@ -350,6 +353,7 @@ class DocumentoEzdxf(IDocumentoDibujo):
         autor: str,
         alineacion: AlineacionTexto = AlineacionTexto.IZQUIERDA_ARRIBA,
         ancho: float = 0.0,
+        fondo: bool = False,
     ) -> str:
         self._exigir_escritura()
         self._validar_capa(capa)
@@ -358,6 +362,8 @@ class DocumentoEzdxf(IDocumentoDibujo):
             atributos["width"] = ancho
         m = self._msp.add_mtext(texto, dxfattribs=atributos)
         m.set_location((posicion.x, posicion.y), attachment_point=self._ALINEACION_MTEXTO[alineacion])
+        if fondo:
+            m.set_bg_color("canvas", scale=1.2)
         return self._registrar(m, autor)
 
     def agregar_achurado(self, contorno: list[Punto], patron: str, escala: float, capa: str, autor: str) -> str:
@@ -365,9 +371,9 @@ class DocumentoEzdxf(IDocumentoDibujo):
         self._validar_capa(capa)
         h = self._msp.add_hatch(dxfattribs={"layer": capa})
         if patron.upper() == "SOLID":
-            h.set_solid_fill()
+            h.set_solid_fill(color=const.BYLAYER)
         else:
-            h.set_pattern_fill(patron, scale=escala)
+            h.set_pattern_fill(patron, color=const.BYLAYER, scale=escala)
         h.paths.add_polyline_path([(p.x, p.y) for p in contorno], is_closed=True)
         return self._registrar(h, autor)
 
@@ -378,15 +384,16 @@ class DocumentoEzdxf(IDocumentoDibujo):
         self._validar_capa(capa)
         h = self._msp.add_hatch(dxfattribs={"layer": capa})
         if patron.upper() == "SOLID":
-            h.set_solid_fill()
+            h.set_solid_fill(color=const.BYLAYER)
         else:
-            h.set_pattern_fill(patron, scale=escala)
+            h.set_pattern_fill(patron, color=const.BYLAYER, scale=escala)
         camino = h.paths.add_edge_path()
         camino.add_arc((centro.x, centro.y), radio, 0, 360)
         return self._registrar(h, autor)
 
     def agregar_cota_lineal(
-        self, p1: Punto, p2: Punto, ubicacion: Punto, angulo: float, estilo: str, capa: str, autor: str
+        self, p1: Punto, p2: Punto, ubicacion: Punto, angulo: float, estilo: str, capa: str, autor: str,
+        texto_en: Punto | None = None,
     ) -> str:
         self._exigir_escritura()
         self._validar_capa(capa)
@@ -400,6 +407,8 @@ class DocumentoEzdxf(IDocumentoDibujo):
             dimstyle=estilo,
             dxfattribs={"layer": capa},
         )
+        if texto_en is not None:
+            cota.set_location((texto_en.x, texto_en.y), leader=True, relative=False)
         cota.render()
         return self._registrar(cota.dimension, autor)
 
@@ -411,6 +420,31 @@ class DocumentoEzdxf(IDocumentoDibujo):
         return list(self._no_importadas)
 
     _CAPAS_FIJAS = ("0", "Defpoints")
+
+    def aplicar_propiedades_capas(self, capas: Iterable[DefCapa]) -> list[str]:
+        self._exigir_escritura()
+        cambiadas = []
+        for capa in capas:
+            if capa.nombre not in self._doc.layers:
+                continue
+            capa_dxf = self._doc.layers.get(capa.nombre)
+            antes = (capa_dxf.dxf.color, capa_dxf.dxf.linetype, capa_dxf.dxf.lineweight)
+            capa_dxf.dxf.color = capa.color
+            if capa.tipo_linea in self._doc.linetypes or self._agregar_tipo_linea(capa.tipo_linea):
+                capa_dxf.dxf.linetype = capa.tipo_linea
+            capa_dxf.dxf.lineweight = -3 if capa.grosor_mm is None else int(round(capa.grosor_mm * 100))
+            capa_dxf.dxf.plot = 0 if capa.no_imprimir else 1
+            if antes != (capa_dxf.dxf.color, capa_dxf.dxf.linetype, capa_dxf.dxf.lineweight):
+                cambiadas.append(capa.nombre)
+        return cambiadas
+
+    def _agregar_tipo_linea(self, nombre: str) -> bool:
+        definicion = CatalogoTiposLinea().definicion(nombre)
+        if definicion is None:
+            return False
+        descripcion, patron = definicion
+        self._doc.linetypes.add(nombre, pattern=patron, description=descripcion)
+        return True
 
     def eliminar_capas_vacias(self) -> list[str]:
         self._exigir_escritura()
