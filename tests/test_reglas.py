@@ -180,8 +180,9 @@ def test_hoj04_fila_de_zapatas_y_vcim_alineados_por_eje_no_es_desorden():
     from planos.core.servicios.reglas.regla_orden_hojas import ReglaOrdenHojas
 
     ctx = _ctx()
-    for nombre, tipo, x, y0, y1 in (("C1", TipoBloque.DESPIECE_ZAPATA, 0, 0, 2), ("C2", TipoBloque.DESPIECE_ZAPATA, 3, 0, 2),
-                                    ("Pórtico 1", TipoBloque.DESPIECE_VCIM, 6, -0.5, 2.8)):
+    filas = (("C1", TipoBloque.DESPIECE_ZAPATA, 0, -3.0, 2), ("C2", TipoBloque.DESPIECE_ZAPATA, 3, 0, 2),  # C1 alta
+             ("Pórtico 1", TipoBloque.DESPIECE_VCIM, 6, 0.5, 2.8), ("Pórtico 2", TipoBloque.DESPIECE_VCIM, 0, -6, -4))
+    for nombre, tipo, x, y0, y1 in filas:
         i = ctx.salida.agregar_linea(Punto(x, y0), Punto(x + 2, y1), "VIGUETAS", "x")
         ctx.bloques.append(Bloque(nombre, tipo, [i], Caja(x, y0, x + 2, y1), nombre, hoja=0))
     assert _estado(ReglaOrdenHojas(), ctx) is EstadoRegla.CUMPLE

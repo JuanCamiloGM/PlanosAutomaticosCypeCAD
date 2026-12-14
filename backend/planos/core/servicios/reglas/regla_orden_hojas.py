@@ -31,7 +31,8 @@ class ReglaOrdenHojas(IReglaVerificable):
 
     def _lectura(self, ctx: ContextoEjecucion) -> list[Bloque]:
         """Cada hoja se lee por filas: un bloque está en la fila si se superpone en altura con ella
-        (los bloques de una fila no comparten el borde de arriba: los despieces se alinean por el eje)."""
+        (en una fila no coinciden los bordes: los despieces se alinean por el eje y las zapatas
+        altas bajan más que los VCIM de al lado)."""
         orden = []
         for i in range(len(ctx.hojas)):
             bloques = sorted((b for b in ctx.bloques if b.hoja == i and b.ids), key=lambda b: -b.caja.ymax)
@@ -49,8 +50,8 @@ class ReglaOrdenHojas(IReglaVerificable):
     def _misma_fila(fila: list[Bloque], b: Bloque) -> bool:
         techo = max(x.caja.ymax for x in fila)
         piso = min(x.caja.ymin for x in fila)
-        comun = min(techo, b.caja.ymax) - max(piso, b.caja.ymin)
-        return comun > 0.5 * min(b.caja.alto, techo - piso)
+        # Las filas del acomodo nunca se superponen en altura: tocar la franja ya es estar en ella.
+        return min(techo, b.caja.ymax) - max(piso, b.caja.ymin) > 0.01
 
     @staticmethod
     def _nivel(etiqueta: str) -> float | None:
