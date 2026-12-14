@@ -151,6 +151,10 @@ class IDocumentoDibujo(ABC):
         """Entidades de CYPE que no se pudieron copiar (tipo no soportado). Deben ir al reporte."""
 
     @abstractmethod
+    def propiedades_capas(self) -> dict[str, DefCapa]:
+        """Color, tipo y grosor de línea de cada capa del dibujo (solo lectura)."""
+
+    @abstractmethod
     def aplicar_propiedades_capas(self, capas: Iterable[DefCapa]) -> list[str]:
         """Da a las capas que ya existen el color, tipo y grosor de línea indicados (la plantilla
         del usuario). No toca entidades. Devuelve las capas cambiadas."""

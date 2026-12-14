@@ -13,6 +13,8 @@ class SerializadorReporte:
             "inicio": r.inicio,
             "fin": r.fin,
             "integridad_ok": r.integridad_ok,
+            "entregable": r.entregable,
+            "reglas": r.reglas,
             "total_errores": r.total_errores,
             "total_avisos": r.total_avisos,
             "metricas": r.metricas,

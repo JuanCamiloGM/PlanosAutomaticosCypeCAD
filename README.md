@@ -129,6 +129,16 @@ python herramientas\extraer_plantilla.py [ruta de la plantilla]
 Volver a correrlo cuando cambie la plantilla. Las capas propias del programa que no existen en
 la plantilla toman el color de su equivalente (p. ej. VIGUETAS como VIG_CARAS).
 
+## Reglas e inspector
+
+`config/catalogos/reglas.yaml` es la lista de todo lo acordado con el usuario y la definición
+de "listo". Cada regla automática tiene su verificación en `backend/planos/core/servicios/reglas/`
+(una clase por regla). El **inspector de reglas** corre al final de cada generación, sobre el plano
+ya guardado, y mide el dibujo, no lo que dicen los agentes. Si falla una regla de severidad
+`error`, el plano queda **no entregable**. Las reglas `visual` las revisa el orquestador hoja por
+hoja. Una prueba exige que toda regla automática tenga su verificación, y cada error que reporte
+el usuario se agrega como regla y como prueba (`tests/test_reglas.py`).
+
 ## Pruebas
 
 - `python -m pytest` — pruebas unitarias y de arquitectura (no necesitan AutoCAD).

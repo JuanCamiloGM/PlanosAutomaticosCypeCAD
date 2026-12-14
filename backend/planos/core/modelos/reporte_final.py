@@ -16,6 +16,8 @@ class ReporteFinal:
     archivos: list[str] = field(default_factory=list)
     integridad_ok: bool = False
     metricas: dict[str, float | int | str] = field(default_factory=dict)
+    reglas: list[dict] = field(default_factory=list)  # resultado de cada regla acordada
+    entregable: bool = False  # ninguna regla de severidad error falla
 
     @property
     def total_errores(self) -> int:

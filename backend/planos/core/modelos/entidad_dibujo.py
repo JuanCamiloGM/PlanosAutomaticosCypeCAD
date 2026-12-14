@@ -20,6 +20,10 @@ class EntidadDibujo:
     altura: float | None = None
     radio: float | None = None
     cerrada: bool = False
+    estilo: str | None = None  # estilo de texto o de cota
+    color: int = 256  # color propio de la entidad (256 = PorCapa)
+    fondo: bool = False  # texto con fondo enmascarado
+    rotacion: float = 0.0  # grados: rotación del texto o dirección de la cota
 
     @property
     def texto_plano(self) -> str:

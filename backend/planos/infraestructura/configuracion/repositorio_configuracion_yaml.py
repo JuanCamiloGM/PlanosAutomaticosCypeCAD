@@ -13,6 +13,8 @@ from planos.core.modelos.config_titulos import ConfigTitulos
 from planos.core.modelos.config_zapatas import ConfigZapatas
 from planos.core.modelos.configuracion import Configuracion
 from planos.core.modelos.def_capa import DefCapa
+from planos.core.modelos.def_regla import DefRegla
+from planos.core.tipos.severidad import Severidad
 from planos.core.modelos.def_estilo_cota import DefEstiloCota
 from planos.core.modelos.def_estilo_texto import DefEstiloTexto
 
@@ -69,6 +71,7 @@ class RepositorioConfiguracionYaml(IRepositorioConfiguracion):
             rotulo=self._leer("rotulo.yaml") | {"reserva_columnas_alto": hoja_y.get("hoja", {}).get("reserva_columnas_alto", 8.0)},
             cuadro=self._leer("cuadro.yaml"),
             capas_plantilla=capas_plantilla,
+            reglas=self._reglas(self._leer_opcional("reglas.yaml").get("reglas") or {}),
         )
         self._validar(config)
         return config
@@ -80,6 +83,16 @@ class RepositorioConfiguracionYaml(IRepositorioConfiguracion):
 
     def _leer_opcional(self, nombre: str) -> dict:
         return self._leer(nombre) if os.path.isfile(os.path.join(self._carpeta, nombre)) else {}
+
+    @staticmethod
+    def _reglas(datos: dict) -> dict[str, DefRegla]:
+        reglas = {}
+        for i, d in datos.items():
+            if d.get("verificacion") not in ("automatica", "visual"):
+                raise ValueError(f"Regla {i}: verificacion debe ser automatica o visual")
+            reglas[i] = DefRegla(i, d["titulo"], Severidad(d.get("severidad", "error")),
+                                 d["verificacion"] == "automatica", d.get("origen", ""))
+        return reglas
 
     @staticmethod
     def _capas_plantilla(datos: dict) -> dict[str, DefCapa]:

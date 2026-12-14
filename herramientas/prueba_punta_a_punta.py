@@ -8,8 +8,9 @@ Por cada proyecto verifica, de verdad y sin simular nada:
   2. `generar` sin numeración se rechaza.
   3. `generar` con datos de prueba termina: integridad OK, sin críticos, hojas E1..En
      consecutivas, doble firma en toda hoja con cimentación, DWG y DXF escritos.
-  4. `renderizar` dibuja la hoja 1 del DWG generado.
-  5. La carpeta del proyecto (DWG de CYPE, entregas, memoria) queda intacta: mismos archivos,
+  4. Ninguna regla de severidad error del catálogo (config/catalogos/reglas.yaml) falla.
+  5. `renderizar` dibuja la hoja 1 del DWG generado.
+  6. La carpeta del proyecto (DWG de CYPE, entregas, memoria) queda intacta: mismos archivos,
      mismo tamaño y fecha antes y después.
 Los planos de prueba se escriben en --salida, nunca en la carpeta del proyecto.
 """
@@ -139,6 +140,13 @@ class PruebaPuntaAPunta:
     @staticmethod
     def _verificar_generacion(r: dict, gen: dict, carpeta: str) -> None:
         r["integridad_ok"] = gen["integridad_ok"]
+        r["entregable"] = gen.get("entregable")
+        r["reglas_fallan"] = [f"{x['id']} ({x['severidad']}): {'; '.join(x['detalles'][:3])}" for x in gen.get("reglas_fallan", [])]
+        for x in gen.get("reglas_fallan", []):
+            destino = r["errores"] if x["severidad"] == "error" else r["avisos"]
+            destino.append(f"REGLA {x['id']} {x['titulo']}: {'; '.join(x['detalles'][:3])}")
+        if not gen.get("reglas_cumplen"):
+            r["errores"].append("El inspector de reglas no corrió")
         r["total_errores"] = gen["total_errores"]
         r["total_avisos"] = gen["total_avisos"]
         r["hojas"] = len(gen["hojas"])

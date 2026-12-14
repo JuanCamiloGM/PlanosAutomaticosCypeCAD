@@ -85,12 +85,21 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
    ```
    `creciente` = izquierda→derecha en X y abajo→arriba en Y.
 6. **Generar** y leer el resumen.
-7. **Revisar** (sea estricto; ver la lista de abajo). Renderice el DWG generado y mire cada hoja.
+7. **Revisar**, en este orden y sin saltarse nada:
+   a. **Reglas automáticas.** El resumen de `generar` trae `entregable`, `reglas_fallan`,
+      `reglas_cumplen` y `reglas_visuales` (catálogo `config/catalogos/reglas.yaml` del programa).
+      Si `entregable` es false, el plano NO se entrega: diga qué regla falla y dónde (los
+      `detalles` lo indican). Los avisos se informan al usuario.
+   b. **Reglas visuales.** Renderice TODAS las hojas y revise cada regla de `reglas_visuales`
+      una por una, diciendo para cada una "cumple" o "no cumple: dónde". No dé nada por bueno
+      sin mirarlo.
+   c. Nunca diga "listo" si hay una regla de error que falla o una visual que no revisó.
 8. **Corregir.** Si el problema se resuelve con otra respuesta (otra opción de una decisión,
    otra orientación, otro nivel), ajuste la solicitud y vuelva a generar (máximo 3 vueltas;
    cada corrida queda en su propia carpeta con fecha). Si no, anótelo como pendiente del
    programa. Nunca "arregle" el DWG por fuera.
-9. **Entregar** un resumen corto: ruta del DWG y del `reporte.html`, hojas (E1..En y su
+9. **Entregar** un resumen corto: si es entregable, la tabla de reglas (cumplen / fallan /
+   visuales revisadas), ruta del DWG y del `reporte.html`, hojas (E1..En y su
    contenido), qué decidió usted y qué decidió el usuario, avisos que el usuario debe revisar
    (memoria vs. cuadro de especificaciones, insumos faltantes) y pendientes del programa.
 

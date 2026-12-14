@@ -33,3 +33,19 @@ def test_la_plantilla_manda_en_el_aspecto_de_las_capas():
     assert cambiadas == ["VIG_CARAS"]
     capa = doc.drawing.layers.get("VIG_CARAS")
     assert capa.dxf.color == 4 and capa.dxf.lineweight == 9
+
+
+def test_la_plantilla_no_se_pierde_al_cerrar_la_copia_desde_cype():
+    """Error encontrado por el inspector (CAP-01): al cerrar la importación, la librería volvía a
+    escribir las capas con el color de CYPE y VIG_CARAS quedaba azul en vez del cian de la plantilla."""
+    from planos.core.modelos.transformacion import Transformacion
+
+    fabrica = FabricaDocumentosEzdxf()
+    cype = fabrica.nuevo("EST")
+    cype.asegurar_capa(DefCapa("VIG_CARAS", 5, agentes=("todos",)))
+    linea = cype.agregar_linea(Punto(0, 0), Punto(1, 0), "VIG_CARAS", "cype")
+    salida = fabrica.nuevo("salida")
+    salida.importar(cype, [linea], Transformacion.identidad())
+    salida.aplicar_propiedades_capas([DefCapa("VIG_CARAS", 4, "Continuous", 0.09)])
+    salida.eliminar_capas_vacias()
+    assert salida.propiedades_capas()["VIG_CARAS"].color == 4

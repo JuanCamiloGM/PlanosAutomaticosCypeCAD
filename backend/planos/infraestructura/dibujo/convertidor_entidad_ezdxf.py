@@ -37,6 +37,9 @@ class ConvertidorEntidadEzdxf:
         altura: float | None = None
         radio: float | None = None
         cerrada = False
+        estilo: str | None = None
+        fondo = False
+        rotacion = 0.0
         if tipo_dxf == "LINE":
             puntos = [self._p(e.dxf.start), self._p(e.dxf.end)]
         elif tipo_dxf == "LWPOLYLINE":
@@ -56,15 +59,19 @@ class ConvertidorEntidadEzdxf:
         elif tipo_dxf == "TEXT":
             puntos = [self._p(e.dxf.insert)]
             texto, altura = e.dxf.text, float(e.dxf.height)
+            estilo, rotacion = e.dxf.get("style", "Standard"), float(e.dxf.get("rotation", 0.0))
         elif tipo_dxf == "MTEXT":
             puntos = [self._p(e.dxf.insert)]
             texto, altura = e.text, float(e.dxf.char_height)
+            estilo, rotacion = e.dxf.get("style", "Standard"), float(e.get_rotation())
+            fondo = bool(e.dxf.get("bg_fill", 0))
         elif tipo_dxf == "DIMENSION":
             puntos = [self._p(e.dxf.defpoint)]
             for k in ("defpoint2", "defpoint3", "defpoint4", "defpoint5"):
                 if e.dxf.hasattr(k):
                     puntos.append(self._p(e.dxf.get(k)))
             texto = e.dxf.get("text", "")
+            estilo, rotacion = e.dxf.get("dimstyle", "Standard"), float(e.dxf.get("angle", 0.0))
         elif tipo_dxf == "HATCH":
             puntos = self._puntos_achurado(e)
             texto = f"{e.dxf.pattern_name}@{round(float(e.dxf.pattern_scale), 6)}"
@@ -86,6 +93,10 @@ class ConvertidorEntidadEzdxf:
             altura=altura,
             radio=radio,
             cerrada=cerrada,
+            estilo=estilo,
+            color=int(e.dxf.get("color", 256)),
+            fondo=fondo,
+            rotacion=rotacion,
         )
 
     @staticmethod

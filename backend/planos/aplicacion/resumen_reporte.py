@@ -11,6 +11,10 @@ class ResumenReporte:
         return {
             "codigo_proyecto": r.codigo_proyecto,
             "integridad_ok": r.integridad_ok,
+            "entregable": r.entregable,
+            "reglas_fallan": [x for x in r.reglas if x["estado"] == "falla"],
+            "reglas_visuales": [{"id": x["id"], "titulo": x["titulo"]} for x in r.reglas if x["estado"] == "visual"],
+            "reglas_cumplen": [x["id"] for x in r.reglas if x["estado"] == "cumple"],
             "total_errores": r.total_errores,
             "total_avisos": r.total_avisos,
             "hojas": r.hojas,

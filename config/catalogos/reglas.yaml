@@ -1,0 +1,65 @@
+# Reglas acordadas con el usuario: la definición de "listo".
+# verificacion: automatica = el inspector la mide en el DXF generado en cada corrida;
+#               visual     = la revisa el orquestador (Claude) en las imágenes de las hojas, con esta lista.
+# severidad: error = el plano no se entrega si falla; aviso = se entrega, pero el reporte lo señala.
+# Toda regla automática debe tener su verificación en backend/planos/core/servicios/reglas (lo exige una prueba).
+
+reglas:
+  # ------------------------------------------------------------------ integridad y alcance
+  INT-01: {titulo: "Lo exportado por CYPE no se altera (solo mover, copiar, reflejar o estirar líneas de referencia)", severidad: error, verificacion: automatica, origen: "regla no negociable 1"}
+  INT-02: {titulo: "Cada agente escribe solo en sus capas", severidad: error, verificacion: automatica, origen: "regla no negociable 3"}
+  INT-03: {titulo: "Nunca se escribe en las carpetas del proyecto salvo PLANOS-IA; la carpeta queda intacta", severidad: error, verificacion: automatica, origen: "regla no negociable 3 (prueba de punta a punta y GuardiaRutas)"}
+
+  # ------------------------------------------------------------------ hojas y rótulo
+  HOJ-01: {titulo: "Todo queda dentro del área útil de su hoja (A1, 1:50), sin tocar el rótulo", severidad: error, verificacion: automatica, origen: "formato de entrega"}
+  HOJ-02: {titulo: "Ningún bloque se monta sobre otro", severidad: error, verificacion: automatica, origen: "orden y lógica"}
+  HOJ-03: {titulo: "Hojas numeradas E1..En sin saltos", severidad: error, verificacion: automatica, origen: "proceso del usuario"}
+  HOJ-04: {titulo: "Orden: cimentación, plantas de menor a mayor nivel, vigas por piso y número", severidad: error, verificacion: automatica, origen: "proceso del usuario"}
+  ROT-01: {titulo: "Cada hoja con el código EST-XXXX-SG de ESTE proyecto y ningún otro código", severidad: error, verificacion: automatica, origen: "hallazgo: entregas con código de otro proyecto"}
+  ROT-02: {titulo: "Doble firma (geotecnista) en toda hoja con cimentación o despiece de columnas", severidad: error, verificacion: automatica, origen: "decisión 2026-12-01"}
+  ROT-03: {titulo: "Contenido, profesionales, dirección y año correctos en el rótulo", severidad: error, verificacion: visual, origen: "proceso del usuario"}
+
+  # ------------------------------------------------------------------ aspecto (plantilla)
+  CAP-01: {titulo: "Capas con el color, tipo y grosor de línea de la plantilla EST-0000-PLANTILLA", severidad: error, verificacion: automatica, origen: "regla 2026-12-04"}
+  CAP-02: {titulo: "Achurados PorCapa (sin color fijo)", severidad: error, verificacion: automatica, origen: "error reportado 2026-12-04: columnas blancas"}
+  CAP-03: {titulo: "Sin capas vacías en el plano", severidad: aviso, verificacion: automatica, origen: "decisión 2026-12-01"}
+
+  # ------------------------------------------------------------------ cimentación
+  CIM-01: {titulo: "Zapatas con contorno completo (rectangular o cuadrada)", severidad: error, verificacion: automatica, origen: "proceso del usuario"}
+  CIM-02: {titulo: "Cada zapata achurada AR-CONC escala 0.003 en ACHURADO FUERTE", severidad: error, verificacion: automatica, origen: "proceso del usuario"}
+  CIM-03: {titulo: "Cada zapata acotada en ambos sentidos (capa ACOTA)", severidad: error, verificacion: automatica, origen: "proceso del usuario"}
+  CIM-04: {titulo: "Vigas de CYPE retiradas de la planta y vigas V-0xx copiadas por columna común", severidad: error, verificacion: visual, origen: "proceso del usuario"}
+  CIM-05: {titulo: "Despieces de zapata compactos y en orden ascendente", severidad: aviso, verificacion: visual, origen: "proceso del usuario"}
+  CIM-06: {titulo: "VCIM: solo el croquis reflejado, columna hacia arriba", severidad: error, verificacion: visual, origen: "proceso del usuario"}
+
+  # ------------------------------------------------------------------ plantas
+  PLA-01: {titulo: "Título PLANTA ESTRUCTURAL / nivel / 1:50 con el estilo de la plantilla (50-16, 0.25, fondo)", severidad: error, verificacion: automatica, origen: "proceso del usuario y plantilla"}
+  PLA-02: {titulo: "Columnas en planta rellenas con SOLID en ACHURADO FUERTE", severidad: error, verificacion: automatica, origen: "regla 2026-12-01"}
+  PLA-03: {titulo: "La escalera de CYPE se deja", severidad: aviso, verificacion: visual, origen: "regla 2026-12-01"}
+
+  # ------------------------------------------------------------------ ejes
+  EJE-01: {titulo: "Un eje pasa por cada columna (capa ejes); una columna desfasada deja su eje al que pasa por más columnas y queda como aviso", severidad: aviso, verificacion: automatica, origen: "proceso del usuario"}
+  EJE-02: {titulo: "Cada eje con su nombre en ambos extremos", severidad: error, verificacion: automatica, origen: "proceso del usuario"}
+  EJE-03: {titulo: "Ejes a menos de 1 m del anterior se nombran con prima (1, 1')", severidad: error, verificacion: automatica, origen: "regla 2026-12-01"}
+  EJE-04: {titulo: "Letras y sentido de numeración como los pidió el usuario", severidad: error, verificacion: automatica, origen: "regla 2026-12-01: siempre se pregunta"}
+  EJE-05: {titulo: "Cotas entre ejes consecutivos", severidad: error, verificacion: automatica, origen: "proceso del usuario"}
+
+  # ------------------------------------------------------------------ placa aligerada
+  VGT-01: {titulo: "Ninguna vigueta se mete en una viga o columna", severidad: error, verificacion: automatica, origen: "error reportado 2026-12-04"}
+  VGT-02: {titulo: "Los paños vacíos (escalera, huecos) quedan sin viguetas", severidad: error, verificacion: automatica, origen: "error reportado 2026-12-04"}
+  VGT-03: {titulo: "Viguetas del ancho y separación de la solicitud, centradas en el paño", severidad: error, verificacion: automatica, origen: "error reportado 2026-12-04"}
+  VGT-04: {titulo: "Riostras con separación máxima = menor entre 10 veces el espesor de la placa y 4 m", severidad: error, verificacion: automatica, origen: "regla 2026-12-14"}
+  VGT-05: {titulo: "El nombre de cada vigueta va dentro de ella", severidad: error, verificacion: automatica, origen: "error reportado 2026-12-04"}
+  VGT-06: {titulo: "Cada paño con viguetas tiene su fila de cotas con el estilo de viguetas", severidad: aviso, verificacion: automatica, origen: "proceso del usuario"}
+  TXT-01: {titulo: "Textos y cotas del programa no se montan sobre otros textos", severidad: error, verificacion: automatica, origen: "error reportado 2026-12-04"}
+
+  # ------------------------------------------------------------------ despiece de vigas
+  VIG-01: {titulo: "Un piso por hoja de vigas", severidad: error, verificacion: automatica, origen: "referencia EST-0386 E6/E7"}
+  VIG-02: {titulo: "Pórticos en orden ascendente en cada fila y filas en orden (un pórtico corto puede completar una fila)", severidad: error, verificacion: automatica, origen: "referencia EST-0386 E6/E7"}
+  VIG-03: {titulo: "Filas alineadas por el eje de la viga e igualadas en altura (STRETCH)", severidad: aviso, verificacion: automatica, origen: "error reportado 2026-12-04; STRETCH según lo cargada que esté la viga"}
+  VIG-04: {titulo: "Las vigas metálicas no van en los despieces", severidad: error, verificacion: automatica, origen: "regla 2026-12-03"}
+  VIG-05: {titulo: "Nombre del pórtico junto al primer eje", severidad: aviso, verificacion: visual, origen: "proceso del usuario"}
+
+  # ------------------------------------------------------------------ memoria y completitud
+  MEM-01: {titulo: "Cuadro de especificaciones igual a la memoria; lo que falte queda PENDIENTE y en el reporte", severidad: aviso, verificacion: automatica, origen: "decisión 2026-12-01"}
+  GEN-01: {titulo: "Si falta un insumo, la corrida sigue y el reporte lo dice", severidad: aviso, verificacion: visual, origen: "decisión 2026-12-01"}

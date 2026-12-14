@@ -34,6 +34,41 @@ from planos.core.modelos.decision import Decision
 from planos.core.modelos.resultado_agente import ResultadoAgente
 from planos.core.servicios.aplicador_decisiones import AplicadorDecisiones
 from planos.core.servicios.detector_hojas import DetectorHojas
+from planos.core.servicios.inspector_reglas import InspectorReglas
+from planos.core.servicios.reglas.regla_achurado_columnas import ReglaAchuradoColumnas
+from planos.core.servicios.reglas.regla_achurado_zapatas import ReglaAchuradoZapatas
+from planos.core.servicios.reglas.regla_achurados_por_capa import ReglaAchuradosPorCapa
+from planos.core.servicios.reglas.regla_bloques_sin_solape import ReglaBloquesSinSolape
+from planos.core.servicios.reglas.regla_capas_plantilla import ReglaCapasPlantilla
+from planos.core.servicios.reglas.regla_capas_por_agente import ReglaCapasPorAgente
+from planos.core.servicios.reglas.regla_codigo_rotulo import ReglaCodigoRotulo
+from planos.core.servicios.reglas.regla_contorno_zapatas import ReglaContornoZapatas
+from planos.core.servicios.reglas.regla_cotas_ejes import ReglaCotasEjes
+from planos.core.servicios.reglas.regla_cotas_viguetas import ReglaCotasViguetas
+from planos.core.servicios.reglas.regla_cotas_zapatas import ReglaCotasZapatas
+from planos.core.servicios.reglas.regla_cuadro_memoria import ReglaCuadroMemoria
+from planos.core.servicios.reglas.regla_dentro_del_area import ReglaDentroDelArea
+from planos.core.servicios.reglas.regla_doble_firma import ReglaDobleFirma
+from planos.core.servicios.reglas.regla_eje_por_columna import ReglaEjePorColumna
+from planos.core.servicios.reglas.regla_filas_alineadas import ReglaFilasAlineadas
+from planos.core.servicios.reglas.regla_integridad import ReglaIntegridad
+from planos.core.servicios.reglas.regla_nombre_vigueta import ReglaNombreVigueta
+from planos.core.servicios.reglas.regla_nombres_ejes import ReglaNombresEjes
+from planos.core.servicios.reglas.regla_numeracion_ejes import ReglaNumeracionEjes
+from planos.core.servicios.reglas.regla_numeracion_hojas import ReglaNumeracionHojas
+from planos.core.servicios.reglas.regla_orden_hojas import ReglaOrdenHojas
+from planos.core.servicios.reglas.regla_orden_porticos import ReglaOrdenPorticos
+from planos.core.servicios.reglas.regla_panos_vacios import ReglaPanosVacios
+from planos.core.servicios.reglas.regla_prima_ejes import ReglaPrimaEjes
+from planos.core.servicios.reglas.regla_riostras import ReglaRiostras
+from planos.core.servicios.reglas.regla_salida_fuera_del_proyecto import ReglaSalidaFueraDelProyecto
+from planos.core.servicios.reglas.regla_separacion_viguetas import ReglaSeparacionViguetas
+from planos.core.servicios.reglas.regla_sin_capas_vacias import ReglaSinCapasVacias
+from planos.core.servicios.reglas.regla_sin_vigas_metalicas import ReglaSinVigasMetalicas
+from planos.core.servicios.reglas.regla_textos_sin_montar import ReglaTextosSinMontar
+from planos.core.servicios.reglas.regla_titulo_planta import ReglaTituloPlanta
+from planos.core.servicios.reglas.regla_un_piso_por_hoja import ReglaUnPisoPorHoja
+from planos.core.servicios.reglas.regla_viguetas_fuera_de_vigas import ReglaViguetasFueraDeVigas
 from planos.core.tipos.estado_agente import EstadoAgente
 from planos.core.tipos.severidad import Severidad
 from planos.infraestructura.analista.analista_claude import AnalistaClaude
@@ -153,9 +188,50 @@ class Contenedor:
             raise RuntimeError(f"No se encontró AutoCAD (accoreconsole) en {self.ajustes.accoreconsole}")
         return self.conversor
 
+    def inspector(self) -> InspectorReglas:
+        """Una verificación por regla automática del catálogo (config/catalogos/reglas.yaml)."""
+        geo = GeometriaPanelesShapely()
+        verificaciones = [
+            ReglaAchuradoColumnas(),
+            ReglaAchuradoZapatas(),
+            ReglaAchuradosPorCapa(),
+            ReglaBloquesSinSolape(),
+            ReglaCapasPlantilla(),
+            ReglaCapasPorAgente(),
+            ReglaCodigoRotulo(),
+            ReglaContornoZapatas(),
+            ReglaCotasEjes(),
+            ReglaCotasViguetas(geo),
+            ReglaCotasZapatas(),
+            ReglaCuadroMemoria(),
+            ReglaDentroDelArea(),
+            ReglaDobleFirma(),
+            ReglaEjePorColumna(),
+            ReglaFilasAlineadas(),
+            ReglaIntegridad(),
+            ReglaNombreVigueta(geo),
+            ReglaNombresEjes(),
+            ReglaNumeracionEjes(),
+            ReglaNumeracionHojas(),
+            ReglaOrdenHojas(),
+            ReglaOrdenPorticos(),
+            ReglaPanosVacios(geo),
+            ReglaPrimaEjes(),
+            ReglaRiostras(geo),
+            ReglaSalidaFueraDelProyecto(self.ajustes.subcarpeta_salida),
+            ReglaSeparacionViguetas(geo),
+            ReglaSinCapasVacias(),
+            ReglaSinVigasMetalicas(),
+            ReglaTextosSinMontar(),
+            ReglaTituloPlanta(),
+            ReglaUnPisoPorHoja(),
+            ReglaViguetasFueraDeVigas(geo),
+        ]
+        return InspectorReglas(self.configuracion.reglas, verificaciones)
+
     def generar(self, notificador: INotificador) -> GenerarPlanos:
         escritor = EscritorReporteCompuesto([EscritorReporteJson(), EscritorReporteHtml()])
-        return GenerarPlanos(self.agentes()[1:], self.fabrica, self.conversor, escritor, notificador)
+        return GenerarPlanos(self.agentes()[1:], self.fabrica, self.conversor, escritor, notificador, self.inspector())
 
     def contexto(
         self,

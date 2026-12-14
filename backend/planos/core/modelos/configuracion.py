@@ -7,6 +7,7 @@ from planos.core.modelos.config_placa import ConfigPlaca
 from planos.core.modelos.config_titulos import ConfigTitulos
 from planos.core.modelos.config_zapatas import ConfigZapatas
 from planos.core.modelos.def_capa import DefCapa
+from planos.core.modelos.def_regla import DefRegla
 from planos.core.modelos.def_estilo_cota import DefEstiloCota
 from planos.core.modelos.def_estilo_texto import DefEstiloTexto
 
@@ -33,6 +34,7 @@ class Configuracion:
     # Capas de la plantilla de dibujo del usuario (EST-0000-PLANTILLA): sus propiedades mandan
     # también sobre las capas que trae CYPE (colores, tipo y grosor de línea).
     capas_plantilla: dict[str, DefCapa] = field(default_factory=dict)
+    reglas: dict[str, DefRegla] = field(default_factory=dict)  # catálogo de reglas acordadas
 
     def capa(self, nombre: str) -> DefCapa:
         if nombre not in self.capas:

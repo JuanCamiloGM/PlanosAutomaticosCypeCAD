@@ -421,8 +421,25 @@ class DocumentoEzdxf(IDocumentoDibujo):
 
     _CAPAS_FIJAS = ("0", "Defpoints")
 
+    def propiedades_capas(self) -> dict[str, DefCapa]:
+        return {
+            c.dxf.name: DefCapa(
+                c.dxf.name, int(c.dxf.color), c.dxf.linetype,
+                None if c.dxf.lineweight < 0 else c.dxf.lineweight / 100, not bool(c.dxf.get("plot", 1)),
+            )
+            for c in self._doc.layers
+        }
+
+    def _cerrar_importaciones(self) -> None:
+        """Termina las copias desde CYPE (trae bloques, estilos y capas que faltan). Debe ir antes
+        de tocar las capas: al cerrar, la librería vuelve a escribir las capas con los datos de CYPE."""
+        for imp in self._importadores.values():
+            imp.finalize()
+        self._importadores.clear()
+
     def aplicar_propiedades_capas(self, capas: Iterable[DefCapa]) -> list[str]:
         self._exigir_escritura()
+        self._cerrar_importaciones()
         cambiadas = []
         for capa in capas:
             if capa.nombre not in self._doc.layers:
@@ -448,9 +465,7 @@ class DocumentoEzdxf(IDocumentoDibujo):
 
     def eliminar_capas_vacias(self) -> list[str]:
         self._exigir_escritura()
-        for imp in self._importadores.values():  # los bloques importados también usan capas
-            imp.finalize()
-        self._importadores.clear()
+        self._cerrar_importaciones()  # los bloques importados también usan capas
         usadas = {e.dxf.layer for e in self._msp} | {e.dxf.layer for b in self._doc.blocks for e in b}
         vacias = sorted(
             c.dxf.name for c in self._doc.layers if c.dxf.name not in usadas and c.dxf.name not in self._CAPAS_FIJAS
@@ -460,9 +475,7 @@ class DocumentoEzdxf(IDocumentoDibujo):
         return vacias
 
     def guardar(self, ruta: str) -> None:
-        for imp in self._importadores.values():
-            imp.finalize()
-        self._importadores.clear()
+        self._cerrar_importaciones()
         self._doc.saveas(ruta)
 
     @staticmethod
