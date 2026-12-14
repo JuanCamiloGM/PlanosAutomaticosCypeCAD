@@ -29,6 +29,11 @@ zapatas:
   tolerancia_cuadrada: 0.005
   desfase_cota: 0.3
 
+placa:
+  # Riostras: separación máxima = el menor entre factor_espesor x espesor de la placa y separacion_maxima.
+  factor_espesor: 10.0
+  separacion_maxima: 4.0
+
 titulos:
   estilo: "50-16"
   altura_planta: 0.25

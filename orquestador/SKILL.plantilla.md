@@ -106,6 +106,7 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
 - Placa aligerada: cada vigueta (par de líneas a 0.10) va de cara a cara de viga, centrada en el
   paño, con su nombre dentro; una fila de cotas por paño cerca de un borde, con los 0.10 afuera
   y línea guía; nada sobre vigas, columnas ni textos de CYPE; los vacíos (escalera) libres.
+  Riostras: separación máxima = menor entre 10 veces el espesor de la placa y 4 m (regla del usuario).
 - Aspecto: capas, colores, tipos de línea y estilos salen de la plantilla del usuario
   (`config/catalogos/plantilla.yaml`, extraída de EST-0000-PLANTILLA.dwg). Achurados PorCapa.
 - Columnas en planta con achurado SOLID. La escalera de CYPE se deja.

@@ -10,6 +10,7 @@ from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
 from planos.core.modelos.parametros_placa import ParametrosPlaca
 from planos.core.modelos.punto import Punto
 from planos.core.modelos.resultado_agente import ResultadoAgente
+from planos.core.servicios.calculador_riostras import CalculadorRiostras
 from planos.core.servicios.extractor_segmentos import ExtractorSegmentos
 from planos.core.servicios.ordenador_panos import OrdenadorPanos
 from planos.core.tipos.alineacion_texto import AlineacionTexto
@@ -24,7 +25,8 @@ class AgentePlacaAligerada(AgenteBase):
     separación entre ejes y la orientación que confirmó el usuario, y las acota con el estilo
     pequeño de viguetas, dentro del paño (nunca encima de vigas ni columnas).
 
-    Cada vigueta va de cara a cara de viga, centrada en el paño. Los paños que el usuario marcó
+    Cada vigueta va de cara a cara de viga, centrada en el paño. Las riostras cruzan el paño de
+    cara a cara de viga, con separación máxima de 10 veces el espesor de la placa o 4 m. Los paños que el usuario marcó
     como vacíos (escalera, huecos) quedan sin viguetas. El nombre de la vigueta va dentro de
     ella, en cada tramo."""
 
@@ -83,24 +85,31 @@ class AgentePlacaAligerada(AgenteBase):
         if fuera:
             res.agregar(Severidad.AVISO, f"{planta.etiqueta}: los paños vacíos {fuera} no existen (hay {len(panos)})")
         textos = [e.caja for e in ents if e.tipo.es_texto and e.caja]
-        total, sin_cota = 0, 0
+        total, sin_cota, n_riostras = 0, 0, 0
         for numero, pano in enumerate(panos, start=1):
             if numero in p.vacios:
                 continue
-            n = self._viguetas_pano(ctx, planta, pano, p)
+            n, riostras = self._viguetas_pano(ctx, planta, pano, p)
             total += n
-            if n and not self._acotar(ctx, planta, pano, p, textos):
+            n_riostras += len(riostras)
+            if n and not self._acotar(ctx, planta, pano, p, textos + riostras):
                 sin_cota += 1
         res.metricas[f"viguetas {planta.etiqueta}"] = total
         res.agregar(
             Severidad.INFO,
             f"{planta.etiqueta}: {total} viguetas en {len(panos) - len(set(p.vacios) & set(range(1, len(panos) + 1)))} paños "
-            f"(ancho {p.ancho_vigueta:.2f} m, ejes cada {p.separacion_ejes:.2f} m, {p.orientacion.value})",
+            f"(ancho {p.ancho_vigueta:.2f} m, ejes cada {p.separacion_ejes:.2f} m, {p.orientacion.value}); "
+            f"{n_riostras} riostras (separación máx. {self._smax(ctx, p):.2f} m)",
         )
         if p.vacios:
             res.agregar(Severidad.INFO, f"{planta.etiqueta}: paños sin placa (vacíos) {sorted(p.vacios)}")
         if sin_cota:
             res.agregar(Severidad.AVISO, f"{planta.etiqueta}: {sin_cota} paños sin lugar libre para la cota de viguetas")
+
+    @staticmethod
+    def _smax(ctx: ContextoEjecucion, p: ParametrosPlaca) -> float:
+        cfg = ctx.configuracion.placa
+        return CalculadorRiostras(cfg.factor_espesor, cfg.separacion_maxima).separacion_maxima(p.altura_placa)
 
     def _posiciones(self, lo: float, hi: float, p: ParametrosPlaca) -> list[tuple[float, float]]:
         ancho = hi - lo
@@ -111,12 +120,32 @@ class AgentePlacaAligerada(AgenteBase):
         borde = (ancho + libre - n * p.separacion_ejes) / 2
         return [(lo + borde + k * p.separacion_ejes, lo + borde + k * p.separacion_ejes + p.ancho_vigueta) for k in range(n)]
 
-    def _viguetas_pano(self, ctx, planta: Bloque, pano: list[Punto], p: ParametrosPlaca) -> int:
+    def _viguetas_pano(self, ctx, planta: Bloque, pano: list[Punto], p: ParametrosPlaca) -> tuple[int, list[Caja]]:
+        """Dibuja viguetas y riostras del paño. Devuelve cuántas viguetas y las franjas de las
+        riostras (para que la fila de cotas no caiga encima)."""
         lo, hi = self._geo.extension(pano, p.orientacion)
         caja = Caja.de_puntos(pano)
         vertical = p.orientacion is Orientacion.VERTICAL
-        n = 0
-        for izq, der in self._posiciones(lo, hi, p):
+        posiciones = self._posiciones(lo, hi, p)
+        if not posiciones:
+            return 0, []
+        # Riostras: transversales a las viguetas, a lo largo de la luz (de cara a cara de viga).
+        luz_desde, luz_hasta = (caja.ymin, caja.ymax) if vertical else (caja.xmin, caja.xmax)
+        cfg = ctx.configuracion.placa
+        riostras = CalculadorRiostras(cfg.factor_espesor, cfg.separacion_maxima).posiciones(
+            luz_desde, luz_hasta, p.altura_placa, p.ancho_vigueta
+        )
+        franjas = []
+        for r0, r1 in riostras:
+            for borde in (r0, r1):
+                a, b = (Punto(caja.xmin - 1, borde), Punto(caja.xmax + 1, borde)) if vertical else (
+                    Punto(borde, caja.ymin - 1), Punto(borde, caja.ymax + 1))
+                for t0, t1 in self._geo.recortar(pano, a, b):
+                    planta.ids.append(ctx.salida.agregar_linea(t0, t1, "VIGUETAS", self.nombre))
+            franjas.append(Caja(caja.xmin, r0, caja.xmax, r1) if vertical else Caja(r0, caja.ymin, r1, caja.ymax))
+        texto = f"VT ({p.ancho_vigueta:.2f}X{p.altura_placa:.2f})"
+        largo_texto = 0.6 * self.ALTURA_ROTULO * len(texto)
+        for izq, der in posiciones:
             for borde in (izq, der):
                 a, b = (Punto(borde, caja.ymin - 1), Punto(borde, caja.ymax + 1)) if vertical else (
                     Punto(caja.xmin - 1, borde), Punto(caja.xmax + 1, borde))
@@ -125,18 +154,25 @@ class AgentePlacaAligerada(AgenteBase):
             centro = (izq + der) / 2
             a, b = (Punto(centro, caja.ymin - 1), Punto(centro, caja.ymax + 1)) if vertical else (
                 Punto(caja.xmin - 1, centro), Punto(caja.xmax + 1, centro))
-            texto = f"VT ({p.ancho_vigueta:.2f}X{p.altura_placa:.2f})"
-            largo_texto = 0.6 * self.ALTURA_ROTULO * len(texto)
+            # El nombre va dentro de la vigueta, en cada tramo entre vigas y riostras.
             for t0, t1 in self._geo.recortar(pano, a, b):
-                if t0.distancia(t1) < 1.3 * largo_texto:
-                    continue  # tramo corto: el nombre no cabe dentro de la vigueta
-                medio = Punto((t0.x + t1.x) / 2, (t0.y + t1.y) / 2)
-                planta.ids.append(ctx.salida.agregar_texto(
-                    texto, medio, self.ALTURA_ROTULO, self.ESTILO_ROTULO,
-                    "VIGUETAS-TEXTO", self.nombre, AlineacionTexto.CENTRO_MEDIO, 90.0 if vertical else 0.0,
-                ))
-            n += 1
-        return n
+                for u0, u1 in self._tramos_entre_riostras(t0, t1, riostras, vertical):
+                    if u0.distancia(u1) < 1.3 * largo_texto:
+                        continue  # tramo corto: el nombre no cabe dentro de la vigueta
+                    medio = Punto((u0.x + u1.x) / 2, (u0.y + u1.y) / 2)
+                    planta.ids.append(ctx.salida.agregar_texto(
+                        texto, medio, self.ALTURA_ROTULO, self.ESTILO_ROTULO,
+                        "VIGUETAS-TEXTO", self.nombre, AlineacionTexto.CENTRO_MEDIO, 90.0 if vertical else 0.0,
+                    ))
+        return len(posiciones), franjas
+
+    @staticmethod
+    def _tramos_entre_riostras(t0: Punto, t1: Punto, riostras, vertical: bool) -> list[tuple[Punto, Punto]]:
+        coord = (lambda q: q.y) if vertical else (lambda q: q.x)
+        a, b = sorted((t0, t1), key=coord)
+        cortes = [coord(a)] + [v for r in riostras if coord(a) < r[0] and r[1] < coord(b) for v in r] + [coord(b)]
+        punto = (lambda v: Punto(a.x, v)) if vertical else (lambda v: Punto(v, a.y))
+        return [(punto(cortes[k]), punto(cortes[k + 1])) for k in range(0, len(cortes) - 1, 2)]
 
     def _acotar(self, ctx, planta: Bloque, pano: list[Punto], p: ParametrosPlaca, textos: list[Caja]) -> bool:
         cfg = ctx.configuracion

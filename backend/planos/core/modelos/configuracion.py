@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from planos.core.modelos.config_cype import ConfigCype
 from planos.core.modelos.config_ejes import ConfigEjes
 from planos.core.modelos.config_hoja import ConfigHoja
+from planos.core.modelos.config_placa import ConfigPlaca
 from planos.core.modelos.config_titulos import ConfigTitulos
 from planos.core.modelos.config_zapatas import ConfigZapatas
 from planos.core.modelos.def_capa import DefCapa
@@ -20,6 +21,7 @@ class Configuracion:
     hoja: ConfigHoja = field(default_factory=ConfigHoja)
     ejes: ConfigEjes = field(default_factory=ConfigEjes)
     zapatas: ConfigZapatas = field(default_factory=ConfigZapatas)
+    placa: ConfigPlaca = field(default_factory=ConfigPlaca)
     titulos: ConfigTitulos = field(default_factory=ConfigTitulos)
     cype: ConfigCype = field(default_factory=ConfigCype)
     cota_general: str = "50 - 10"

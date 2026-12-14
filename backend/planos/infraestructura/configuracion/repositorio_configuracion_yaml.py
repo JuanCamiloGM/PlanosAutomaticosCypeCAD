@@ -8,6 +8,7 @@ import yaml
 from planos.core.contratos.i_repositorio_configuracion import IRepositorioConfiguracion
 from planos.core.modelos.config_ejes import ConfigEjes
 from planos.core.modelos.config_hoja import ConfigHoja
+from planos.core.modelos.config_placa import ConfigPlaca
 from planos.core.modelos.config_titulos import ConfigTitulos
 from planos.core.modelos.config_zapatas import ConfigZapatas
 from planos.core.modelos.configuracion import Configuracion
@@ -59,6 +60,7 @@ class RepositorioConfiguracionYaml(IRepositorioConfiguracion):
             hoja=self._dc(ConfigHoja, hoja_y.get("hoja", {})),
             ejes=self._dc(ConfigEjes, hoja_y.get("ejes", {})),
             zapatas=self._dc(ConfigZapatas, hoja_y.get("zapatas", {})),
+            placa=self._dc(ConfigPlaca, hoja_y.get("placa", {})),
             titulos=self._dc(ConfigTitulos, hoja_y.get("titulos", {})),
             cota_general=usos.get("cota_general", "50 - 10"),
             cota_viguetas=usos.get("cota_viguetas", "50 - 10 - VIGUETAS"),
