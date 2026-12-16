@@ -28,5 +28,5 @@ estilos_cota:
 usos:
   cota_general: "50 - 10"
   cota_viguetas: "50 - 10 - VIGUETAS"
-  cota_ejes: "COTA EJES"
+  cota_ejes: "50 - 10"   # medido en las entregas 0386 y 0377: las cotas entre ejes usan "50 - 10"
   capa_cotas: ACOTA
