@@ -3,6 +3,7 @@
 # lleva doble firma, se omite la casilla del geotecnista y el resto se corre a la derecha.
 alto: 2.193
 borde_casilla: 0.15
+ancho_marco: 0.05        # marco y rótulo con línea gruesa, como en las entregas
 altura_titulo: 0.15
 altura_valor: 0.15
 altura_lista: 0.125

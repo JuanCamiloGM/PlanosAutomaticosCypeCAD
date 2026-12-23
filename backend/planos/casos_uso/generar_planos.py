@@ -112,6 +112,9 @@ class GenerarPlanos:
             cambiadas = ctx.salida.aplicar_propiedades_capas(ctx.configuracion.capas_plantilla.values())
             if cambiadas:
                 res.agregar(Severidad.INFO, f"{len(cambiadas)} capas con el color y la línea de la plantilla", ", ".join(cambiadas))
+            fuentes = ctx.salida.aplicar_fuentes(ctx.configuracion.estilos_plantilla.values())
+            if fuentes:
+                res.agregar(Severidad.INFO, "Textos con la fuente de la plantilla", ", ".join(fuentes))
             ctx.salida.guardar(dxf)
             res.metricas["archivo_dxf"] = dxf
             if self._conversor is None:

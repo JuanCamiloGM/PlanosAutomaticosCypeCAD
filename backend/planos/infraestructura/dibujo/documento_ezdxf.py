@@ -167,6 +167,9 @@ class DocumentoEzdxf(IDocumentoDibujo):
                 self._no_importadas.append(f"{origen.nombre}:{handle} ({entidad.dxftype()})")
                 continue
             nueva = self._msp[-1]
+            if nueva.dxftype() == "DIMENSION":
+                # La cota llega sin su dibujo (AutoCAD la rehace con otro aspecto): se conserva el de CYPE.
+                nueva.post_bind_hook()
             if transformacion.es_espejo and nueva.dxftype() in self._TIPOS_SIN_ESPEJO:
                 raise ValueError(f"No se permite espejar {nueva.dxftype()} (se volvería ilegible)")
             if transformacion != Transformacion.identidad():
@@ -296,10 +299,12 @@ class DocumentoEzdxf(IDocumentoDibujo):
         self._validar_capa(capa)
         return self._registrar(self._msp.add_line((a.x, a.y), (b.x, b.y), dxfattribs={"layer": capa}), autor)
 
-    def agregar_polilinea(self, puntos: list[Punto], capa: str, autor: str, cerrada: bool = False) -> str:
+    def agregar_polilinea(self, puntos: list[Punto], capa: str, autor: str, cerrada: bool = False, ancho: float = 0.0) -> str:
         self._exigir_escritura()
         self._validar_capa(capa)
         pl = self._msp.add_lwpolyline([(p.x, p.y) for p in puntos], close=cerrada, dxfattribs={"layer": capa})
+        if ancho > 0:
+            pl.dxf.const_width = ancho
         return self._registrar(pl, autor)
 
     def agregar_circulo(self, centro: Punto, radio: float, capa: str, autor: str) -> str:
@@ -420,6 +425,16 @@ class DocumentoEzdxf(IDocumentoDibujo):
         return list(self._no_importadas)
 
     _CAPAS_FIJAS = ("0", "Defpoints")
+
+    def aplicar_fuentes(self, estilos: Iterable[DefEstiloTexto]) -> list[str]:
+        self._exigir_escritura()
+        self._cerrar_importaciones()
+        cambiados = []
+        for e in estilos:
+            if e.nombre in self._doc.styles and self._doc.styles.get(e.nombre).dxf.font.lower() != e.fuente.lower():
+                self._doc.styles.get(e.nombre).dxf.font = e.fuente
+                cambiados.append(e.nombre)
+        return cambiados
 
     def propiedades_capas(self) -> dict[str, DefCapa]:
         return {

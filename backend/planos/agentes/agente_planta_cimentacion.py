@@ -27,10 +27,12 @@ class AgentePlantaCimentacion(AgenteBase):
         if not marcos:
             res.agregar(Severidad.AVISO, "No hay planta de cimentación en los DWG de CYPE")
             return False
-        if len(marcos) > 1:
-            res.agregar(Severidad.AVISO, f"Hay {len(marcos)} marcos de cimentación; se usa el primero")
-        marco = marcos[0]
         cype = ctx.configuracion.cype
+        # CYPE reparte la cimentación en varios marcos: uno con la planta y otros con los despieces.
+        plantas = [m for m in marcos if ctx.documentos_fuente[m.fuente].entidades(ids=m.ids, capas=[cype.capa_contorno_zapata])]
+        if len(plantas) > 1:
+            res.agregar(Severidad.AVISO, f"Hay {len(plantas)} plantas de cimentación; se usa la primera")
+        marco = (plantas or marcos)[0]
         fuente = ctx.documentos_fuente[marco.fuente]
         entidades = fuente.entidades(ids=marco.ids)
         nucleo = [e.caja for e in entidades if e.capa in (cype.capa_contorno_zapata, cype.capa_columna) and e.caja]

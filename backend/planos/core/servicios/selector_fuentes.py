@@ -9,10 +9,22 @@ class SelectorFuentes:
     """Cuando CYPE exportó el mismo contenido en varios DWG (p. ej. ZAPATAS.DWG y EST.DWG),
     se usa el DWG modificado más recientemente. Devuelve los marcos elegidos y los avisos."""
 
+    PREFIJO_CIMENTACION = "V-0"
+
     def elegir(self, fuentes: list[FuenteCype], tipo: TipoMarco) -> tuple[list[Marco], list[str]]:
         con_tipo = [f for f in fuentes if any(m.tipo is tipo for m in f.marcos)]
         if not con_tipo:
             return [], []
+        if tipo in (TipoMarco.PLANTA_VCIM, TipoMarco.DESPIECE_VCIM):
+            # Las vigas de cimentación se llaman V-0xx: si un DWG las trae así, ese manda sobre
+            # otro exportado sin esa numeración, aunque sea más reciente.
+            con_nombre = [f for f in con_tipo if all(
+                v.startswith(self.PREFIJO_CIMENTACION) for m in f.marcos if m.tipo is tipo for v in m.nombres_vigas)]
+            if con_nombre and len(con_nombre) < len(con_tipo):
+                elegida = max(con_nombre, key=lambda f: f.fecha_modificacion)
+                otras = ", ".join(f.nombre for f in con_tipo if f is not elegida)
+                return [m for m in elegida.marcos if m.tipo is tipo], [
+                    f"'{tipo.value}': se usó '{elegida.nombre}' porque trae las vigas como V-0xx (en {otras} tienen otros nombres)"]
         elegida = max(con_tipo, key=lambda f: f.fecha_modificacion)
         avisos = []
         if len(con_tipo) > 1:

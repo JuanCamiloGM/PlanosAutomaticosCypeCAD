@@ -6,10 +6,13 @@ from planos.core.modelos.caja import Caja
 from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
 from planos.core.modelos.resultado_agente import ResultadoAgente
 from planos.core.modelos.transformacion import Transformacion
+from planos.core.servicios.asignador_cotas import AsignadorCotas
 from planos.core.servicios.asignador_por_etiquetas import AsignadorPorEtiquetas
 from planos.core.servicios.ordenador_nombres import OrdenadorNombres
 from planos.core.tipos.severidad import Severidad
 from planos.core.tipos.tipo_bloque import TipoBloque
+from planos.core.tipos.tipo_entidad import TipoEntidad
+from planos.core.tipos.tipo_marco import TipoMarco
 
 
 class AgenteDespieceZapatas(AgenteBase):
@@ -26,9 +29,12 @@ class AgenteDespieceZapatas(AgenteBase):
             res.agregar(Severidad.AVISO, "No hay marco de cimentación con despieces")
             return False
         cype = ctx.configuracion.cype
-        fuente = ctx.documentos_fuente[planta.marco_origen.split("#")[0]]
-        marco = next(m for f in ctx.fuentes for m in f.marcos if m.clave == planta.marco_origen)
-        entidades = fuente.entidades(ids=marco.ids)
+        nombre_fuente = planta.marco_origen.split("#")[0]
+        fuente = ctx.documentos_fuente[nombre_fuente]
+        # Los despieces pueden venir en el mismo marco de la planta o repartidos en otros.
+        marcos = [m for f in ctx.fuentes if f.nombre == nombre_fuente for m in f.marcos if m.tipo is TipoMarco.PLANTA_CIMENTACION]
+        marco = next(m for m in marcos if m.clave == planta.marco_origen)
+        entidades = fuente.entidades(ids=[i for m in marcos for i in m.ids])
         nucleo = [e.caja for e in entidades if e.capa in (cype.capa_contorno_zapata, cype.capa_columna) and e.caja]
         region_planta = Caja.union(nucleo).ampliada(0.4)
         cargas = [e for e in entidades if e.capa in cype.capas_cuadro_cargas]
@@ -49,7 +55,10 @@ class AgenteDespieceZapatas(AgenteBase):
         etiquetas, ids_etiquetas, extra = self._unir_renglones(textos)
         segundos_renglones = {i for lista in extra.values() for i in lista}
         despiece = [e for e in despiece if e.id not in segundos_renglones]
-        grupos, sin_asignar, problemas = AsignadorPorEtiquetas().asignar(etiquetas, despiece, ids_etiquetas)
+        grupos, sin_asignar, problemas = AsignadorPorEtiquetas().asignar(
+            etiquetas, [e for e in despiece if e.tipo is not TipoEntidad.COTA], ids_etiquetas
+        )
+        sin_asignar += AsignadorCotas().asignar(grupos, [e for e in despiece if e.tipo is TipoEntidad.COTA], despiece)
         for g in grupos:
             g.ids += extra.get(g.etiqueta, [])
         for p in problemas:

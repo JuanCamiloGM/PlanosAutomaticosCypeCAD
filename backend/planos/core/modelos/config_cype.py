@@ -19,9 +19,7 @@ class ConfigCype:
     capa_contorno_viga_acero: str = "ALZ_CONT_VIG_ACERO"
     # Líneas verticales de referencia que el STRETCH puede alargar o acortar (nada más).
     capas_elasticas: tuple[str, ...] = ("ALZ_REF_COT_LIN_AUX_COTA", "ALZ_COT_COT_LIN_APOYOS")
-    # Las secciones transversales de un despiece (capas SEC_*) van al lado del alzado: no se
-    # estiran ni cuentan para alinear la fila.
-    prefijo_secciones: str = "SEC"
+    capa_contorno_seccion: str = "SEC_CONT_VIG_HORMIGON_SECCION"
     capa_portico: str = "ALZ_REF_REFERENCIA_PORTICO"
     capa_circulo_columna_alzado: str = "ALZ_REF_REF_REFERENCIA"
     prefijos_despiece_cimentacion: tuple[str, ...] = ("CIM_",)

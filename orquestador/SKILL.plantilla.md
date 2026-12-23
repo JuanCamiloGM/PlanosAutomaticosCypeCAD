@@ -119,7 +119,7 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
 - Aspecto: capas, colores, tipos de línea y estilos salen de la plantilla del usuario
   (`config/catalogos/plantilla.yaml`, extraída de EST-0000-PLANTILLA.dwg). Achurados PorCapa.
 - Columnas en planta con achurado SOLID. La escalera de CYPE se deja.
-- Despiece de vigas: un piso por hoja, orden de pórtico, filas alineadas por el eje de la
+- Despiece de vigas: de corrido por piso y número (sin hojas a medio llenar), orden de pórtico, filas alineadas por el eje de la
   viga y además igualadas en altura (STRETCH de las líneas de referencia: burbujas de ejes y
   cotas a la misma altura en toda la fila), ~0.3 m entre filas, nombre del pórtico junto al
   primer eje. Si un pórtico no se pudo estirar, el reporte lo dice. Las vigas metálicas no van
@@ -135,7 +135,9 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
 
 ## Qué no hacer
 
-- No suponer la numeración de ejes ni datos del rótulo.
+- No suponer la numeración de ejes ni datos del rótulo, y no generar con "PENDIENTE" en el rótulo ni
+  sin haber preguntado los paños vacíos: primero se pregunta, después se genera.
+- No generar si falta la memoria de cálculo sin avisar antes: el cuadro saldría todo PENDIENTE.
 - No usar herramientas de dibujo por fuera del programa ni editar archivos de CYPE o entregas.
 - No borrar corridas anteriores en PLANOS-IA.
 - No dar por buena una corrida con errores sin decirle al usuario cuáles son.

@@ -85,9 +85,8 @@ class AgenteCompaginador(AgenteBase):
         return True
 
     def _seccion(self, b: Bloque) -> str:
-        """Cada piso de vigas empieza hoja nueva (como en las entregas: una hoja por piso)."""
-        seccion = self.SECCIONES[b.tipo]
-        return f"{seccion}_piso{b.piso}" if b.tipo is TipoBloque.DESPIECE_VIGA else seccion
+        """Las vigas van de corrido por piso y número: un piso puede empezar donde terminó el anterior."""
+        return self.SECCIONES[b.tipo]
 
     @staticmethod
     def _hoja(ctx: ContextoEjecucion, i: int) -> Hoja:

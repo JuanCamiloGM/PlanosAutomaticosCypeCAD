@@ -186,3 +186,50 @@ def test_hoj04_fila_de_zapatas_y_vcim_alineados_por_eje_no_es_desorden():
         i = ctx.salida.agregar_linea(Punto(x, y0), Punto(x + 2, y1), "VIGUETAS", "x")
         ctx.bloques.append(Bloque(nombre, tipo, [i], Caja(x, y0, x + 2, y1), nombre, hoja=0))
     assert _estado(ReglaOrdenHojas(), ctx) is EstadoRegla.CUMPLE
+
+
+def test_int04_el_stretch_mueve_la_seccion_entera():
+    """Error de EST-0398: las barras de la sección están en capas ARM_* y se movían con el alzado."""
+    from planos.agentes.agente_alineador_vigas import AgenteAlineadorVigas
+    from planos.core.modelos.resultado_agente import ResultadoAgente
+    from planos.core.modelos.transformacion import Transformacion
+    from planos.core.servicios.reglas.regla_secciones_enteras import ReglaSeccionesEnteras
+    from planos.core.tipos.estado_agente import EstadoAgente
+
+    ctx = _ctx()
+    cype = FabricaDocumentosEzdxf().nuevo("EST")
+    capas = ("ALZ_CONT_VIG_HORMIGON", "ALZ_REF_COT_LIN_AUX_COTA", "ARM_LONGITUDINAL_#5", "SEC_CONT_VIG_HORMIGON_SECCION", "ALZ_REF_REF_REFERENCIA")
+    for c in capas:
+        cype.asegurar_capa(DefCapa(c, 7, agentes=("todos",)))
+    for n, (x, alto) in enumerate(((0.0, 3.0), (10.0, 1.5)), start=1):
+        ids = [
+            cype.agregar_linea(Punto(x, 0), Punto(x + 5, 0), capas[0], "cype"),
+            cype.agregar_linea(Punto(x, -1), Punto(x, alto - 0.2), capas[1], "cype"),
+            cype.agregar_circulo(Punto(x, alto - 0.1), 0.1, capas[4], "cype"),
+            cype.agregar_polilinea([Punto(x + 6, -0.3), Punto(x + 6.5, -0.3), Punto(x + 6.5, 0.9), Punto(x + 6, 0.9)], capas[3], "cype", cerrada=True),
+            cype.agregar_circulo(Punto(x + 6.1, 0.8), 0.01, capas[2], "cype"),
+            cype.agregar_circulo(Punto(x + 6.1, -0.2), 0.01, capas[2], "cype"),
+        ]
+        nuevos = ctx.salida.importar(cype, ids, Transformacion.identidad())
+        ctx.bloques.append(Bloque(f"Pórtico {n}", TipoBloque.DESPIECE_VIGA, nuevos, ctx.salida.caja_de(nuevos), f"Pórtico {n}",
+                                  orden=(1, n), piso=1, hoja=0, ancla=ctx.salida.caja_de(nuevos).ymax))
+    AgenteAlineadorVigas()._trabajar(ctx, ResultadoAgente("a", "a", EstadoAgente.OK))
+    assert _estado(ReglaFilasAlineadas(), ctx) is EstadoRegla.CUMPLE
+    assert _estado(ReglaSeccionesEnteras(), ctx) is EstadoRegla.CUMPLE
+    barra = next(i for i in ctx.bloques[1].ids if ctx.salida.entidades(ids=[i])[0].capa == capas[2])
+    ctx.salida.transformar([barra], Transformacion.traslacion(0, 0.3))
+    assert _estado(ReglaSeccionesEnteras(), ctx) is EstadoRegla.FALLA
+
+
+def test_vcim_manda_el_dwg_con_nombres_v0():
+    from planos.core.modelos.fuente_cype import FuenteCype
+    from planos.core.modelos.marco import Marco
+    from planos.core.servicios.selector_fuentes import SelectorFuentes
+    from planos.core.tipos.tipo_marco import TipoMarco
+
+    def fuente(nombre, fecha, viga):
+        marco = Marco(nombre, 0, Caja(0, 0, 1, 1), TipoMarco.PLANTA_VCIM, "", (), (viga,))
+        return FuenteCype(nombre, "", "", fecha, (marco,))
+
+    marcos, _ = SelectorFuentes().elegir([fuente("EST", 1.0, "V-001"), fuente("VCIM", 2.0, "V-101")], TipoMarco.PLANTA_VCIM)
+    assert marcos[0].fuente == "EST"

@@ -9,6 +9,7 @@ reglas:
   INT-01: {titulo: "Lo exportado por CYPE no se altera (solo mover, copiar, reflejar o estirar líneas de referencia)", severidad: error, verificacion: automatica, origen: "regla no negociable 1"}
   INT-02: {titulo: "Cada agente escribe solo en sus capas", severidad: error, verificacion: automatica, origen: "regla no negociable 3"}
   INT-03: {titulo: "Nunca se escribe en las carpetas del proyecto salvo PLANOS-IA; la carpeta queda intacta", severidad: error, verificacion: automatica, origen: "regla no negociable 3 (prueba de punta a punta y GuardiaRutas)"}
+  INT-04: {titulo: "Cada sección de viga conserva sus barras y estribos en su sitio", severidad: error, verificacion: automatica, origen: "error encontrado en EST-0398: el STRETCH corría el hierro de la sección"}
 
   # ------------------------------------------------------------------ hojas y rótulo
   HOJ-01: {titulo: "Todo queda dentro del área útil de su hoja (A1, 1:50), sin tocar el rótulo", severidad: error, verificacion: automatica, origen: "formato de entrega"}
@@ -31,6 +32,7 @@ reglas:
   CIM-04: {titulo: "Vigas de CYPE retiradas de la planta y vigas V-0xx copiadas por columna común", severidad: error, verificacion: visual, origen: "proceso del usuario"}
   CIM-05: {titulo: "Despieces de zapata compactos y en orden ascendente", severidad: aviso, verificacion: visual, origen: "proceso del usuario"}
   CIM-06: {titulo: "VCIM: solo el croquis reflejado, columna hacia arriba", severidad: error, verificacion: visual, origen: "proceso del usuario"}
+  CIM-07: {titulo: "Cada despiece de zapata conserva sus propias cotas (ancho, largo y alto)", severidad: error, verificacion: automatica, origen: "error encontrado en EST-0398: la cota de alto quedaba en la zapata vecina"}
 
   # ------------------------------------------------------------------ plantas
   PLA-01: {titulo: "Título PLANTA ESTRUCTURAL / nivel / 1:50 con el estilo de la plantilla (50-16, 0.25, fondo)", severidad: error, verificacion: automatica, origen: "proceso del usuario y plantilla"}
@@ -54,12 +56,14 @@ reglas:
   TXT-01: {titulo: "Textos y cotas del programa no se montan sobre otros textos", severidad: error, verificacion: automatica, origen: "error reportado 2026-12-04"}
 
   # ------------------------------------------------------------------ despiece de vigas
-  VIG-01: {titulo: "Un piso por hoja de vigas", severidad: error, verificacion: automatica, origen: "referencia EST-0386 E6/E7"}
+  VIG-01: {titulo: "Vigas de corrido por piso y número, sin dejar hojas a medio llenar", severidad: error, verificacion: automatica, origen: "proceso del usuario; en su entrega un piso empieza donde termina el anterior"}
   VIG-02: {titulo: "Pórticos en orden ascendente en cada fila y filas en orden (un pórtico corto puede completar una fila)", severidad: error, verificacion: automatica, origen: "referencia EST-0386 E6/E7"}
   VIG-03: {titulo: "Filas alineadas por el eje de la viga e igualadas en altura (STRETCH)", severidad: aviso, verificacion: automatica, origen: "error reportado 2026-12-04; STRETCH según lo cargada que esté la viga"}
   VIG-04: {titulo: "Las vigas metálicas no van en los despieces", severidad: error, verificacion: automatica, origen: "regla 2026-12-03"}
   VIG-05: {titulo: "Nombre del pórtico junto al primer eje", severidad: aviso, verificacion: visual, origen: "proceso del usuario"}
 
   # ------------------------------------------------------------------ memoria y completitud
+  COM-01: {titulo: "Todos los despieces de zapata que exportó CYPE están en el plano", severidad: error, verificacion: automatica, origen: "error encontrado en EST-0398: faltaban C1 a C12"}
+  COM-02: {titulo: "Se avisa del contenido de CYPE que no se llevó al plano (columnas, escaleras, cargas)", severidad: aviso, verificacion: automatica, origen: "error encontrado en EST-0398: el reporte no lo decía"}
   MEM-01: {titulo: "Cuadro de especificaciones igual a la memoria; lo que falte queda PENDIENTE y en el reporte", severidad: aviso, verificacion: automatica, origen: "decisión 2026-12-01"}
   GEN-01: {titulo: "Si falta un insumo, la corrida sigue y el reporte lo dice", severidad: aviso, verificacion: visual, origen: "decisión 2026-12-01"}

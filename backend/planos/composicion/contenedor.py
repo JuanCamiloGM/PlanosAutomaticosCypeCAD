@@ -43,6 +43,7 @@ from planos.core.servicios.reglas.regla_capas_plantilla import ReglaCapasPlantil
 from planos.core.servicios.reglas.regla_capas_por_agente import ReglaCapasPorAgente
 from planos.core.servicios.reglas.regla_codigo_rotulo import ReglaCodigoRotulo
 from planos.core.servicios.reglas.regla_contorno_zapatas import ReglaContornoZapatas
+from planos.core.servicios.reglas.regla_cotas_despiece_zapata import ReglaCotasDespieceZapata
 from planos.core.servicios.reglas.regla_cotas_ejes import ReglaCotasEjes
 from planos.core.servicios.reglas.regla_cotas_viguetas import ReglaCotasViguetas
 from planos.core.servicios.reglas.regla_cotas_zapatas import ReglaCotasZapatas
@@ -67,7 +68,10 @@ from planos.core.servicios.reglas.regla_sin_capas_vacias import ReglaSinCapasVac
 from planos.core.servicios.reglas.regla_sin_vigas_metalicas import ReglaSinVigasMetalicas
 from planos.core.servicios.reglas.regla_textos_sin_montar import ReglaTextosSinMontar
 from planos.core.servicios.reglas.regla_titulo_planta import ReglaTituloPlanta
-from planos.core.servicios.reglas.regla_un_piso_por_hoja import ReglaUnPisoPorHoja
+from planos.core.servicios.reglas.regla_contenido_sin_usar import ReglaContenidoSinUsar
+from planos.core.servicios.reglas.regla_despieces_completos import ReglaDespiecesCompletos
+from planos.core.servicios.reglas.regla_hojas_de_vigas_llenas import ReglaHojasDeVigasLlenas
+from planos.core.servicios.reglas.regla_secciones_enteras import ReglaSeccionesEnteras
 from planos.core.servicios.reglas.regla_viguetas_fuera_de_vigas import ReglaViguetasFueraDeVigas
 from planos.core.tipos.estado_agente import EstadoAgente
 from planos.core.tipos.severidad import Severidad
@@ -224,7 +228,11 @@ class Contenedor:
             ReglaSinVigasMetalicas(),
             ReglaTextosSinMontar(),
             ReglaTituloPlanta(),
-            ReglaUnPisoPorHoja(),
+            ReglaContenidoSinUsar(),
+            ReglaCotasDespieceZapata(),
+            ReglaDespiecesCompletos(),
+            ReglaHojasDeVigasLlenas(),
+            ReglaSeccionesEnteras(),
             ReglaViguetasFueraDeVigas(geo),
         ]
         return InspectorReglas(self.configuracion.reglas, verificaciones)

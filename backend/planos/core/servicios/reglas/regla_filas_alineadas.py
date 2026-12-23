@@ -5,6 +5,7 @@ from planos.core.modelos.caja import Caja
 from planos.core.modelos.contexto_ejecucion import ContextoEjecucion
 from planos.core.modelos.resultado_regla import ResultadoRegla
 from planos.core.servicios.reglas.filas_vigas import FilasVigas
+from planos.core.servicios.separador_seccion import SeparadorSeccion
 
 
 class ReglaFilasAlineadas(IReglaVerificable):
@@ -21,8 +22,7 @@ class ReglaFilasAlineadas(IReglaVerificable):
             if len(fila) < 2:
                 continue
             revisados += len(fila)
-            prefijo = ctx.configuracion.cype.prefijo_secciones
-            alzados = {b.id: self._alzado(ctx, b.ids, prefijo) for b, _, _ in fila}
+            alzados = {b.id: self._alzado(ctx, b.ids) for b, _, _ in fila}
             arriba = max(c.ymax for c in alzados.values())
             abajo = min(c.ymin for c in alzados.values())
             hoja = ctx.hojas[fila[0][0].hoja].nombre
@@ -33,5 +33,7 @@ class ReglaFilasAlineadas(IReglaVerificable):
         return ResultadoRegla.de(fallas, revisados)
 
     @staticmethod
-    def _alzado(ctx: ContextoEjecucion, ids: list[str], prefijo: str) -> Caja:
-        return Caja.union(e.caja for e in ctx.salida.entidades(ids=ids) if e.caja is not None and not e.capa.startswith(prefijo))
+    def _alzado(ctx: ContextoEjecucion, ids: list[str]) -> Caja:
+        ents = ctx.salida.entidades(ids=ids)
+        partes = SeparadorSeccion(ctx.configuracion.cype).separar(ents)
+        return Caja.union(e.caja for e in (partes[0] if partes else ents) if e.caja is not None)

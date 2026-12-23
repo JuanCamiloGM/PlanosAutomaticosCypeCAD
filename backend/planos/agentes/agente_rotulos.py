@@ -43,9 +43,9 @@ class AgenteRotulos(AgenteBase):
         return True
 
     # ------------------------------------------------------------------------------------
-    def _rect(self, ctx, x0, y0, x1, y1, capa) -> None:
+    def _rect(self, ctx, x0, y0, x1, y1, capa, ancho: float = 0.0) -> None:
         pts = [Punto(x0, y0), Punto(x1, y0), Punto(x1, y1), Punto(x0, y1)]
-        ctx.salida.agregar_polilinea(pts, capa, self.nombre, cerrada=True)
+        ctx.salida.agregar_polilinea(pts, capa, self.nombre, cerrada=True, ancho=ancho)
 
     def _txt(self, ctx, texto, x, y, h, alin=AlineacionTexto.IZQUIERDA_ARRIBA) -> None:
         ctx.salida.agregar_texto(texto, Punto(x, y), h, self._cfg["estilo"], "ROTULO", self.nombre, alin)
@@ -56,7 +56,8 @@ class AgenteRotulos(AgenteBase):
         self._rect(ctx, p.xmin, p.ymin, p.xmax, p.ymax, "ROTULO-BORDE")
         m = conf_h.margen_marco
         ix0, iy0, ix1, iy1 = p.xmin + m, p.ymin + m, p.xmax - m, p.ymax - m
-        self._rect(ctx, ix0, iy0, ix1, iy1, "ROTULO")
+        grueso = float(cfg.get("ancho_marco", 0.0))
+        self._rect(ctx, ix0, iy0, ix1, iy1, "ROTULO", grueso)
         alto, borde = float(cfg["alto"]), float(cfg["borde_casilla"])
         casillas = [c for c in cfg["casillas"] if hoja.requiere_doble_firma or not c.get("solo_doble_firma")]
         derecha = ix1 - borde
@@ -65,7 +66,7 @@ class AgenteRotulos(AgenteBase):
             izquierda = derecha - float(c["ancho"])
             posiciones[c["clave"]] = (izquierda, derecha)
             derecha = izquierda - borde
-        self._rect(ctx, derecha, iy0, ix1, iy0 + alto, "ROTULO")
+        self._rect(ctx, derecha, iy0, ix1, iy0 + alto, "ROTULO", grueso)
         y0, y1 = iy0 + 0.146, iy0 + alto - 0.116
         for clave, (a, b) in posiciones.items():
             if clave != "fecha_version":

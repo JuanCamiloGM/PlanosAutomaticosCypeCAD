@@ -84,7 +84,7 @@ class IDocumentoDibujo(ABC):
 
     @abstractmethod
     def agregar_polilinea(
-        self, puntos: list[Punto], capa: str, autor: str, cerrada: bool = False
+        self, puntos: list[Punto], capa: str, autor: str, cerrada: bool = False, ancho: float = 0.0
     ) -> str: ...
 
     @abstractmethod
@@ -149,6 +149,10 @@ class IDocumentoDibujo(ABC):
     @abstractmethod
     def no_importadas(self) -> list[str]:
         """Entidades de CYPE que no se pudieron copiar (tipo no soportado). Deben ir al reporte."""
+
+    @abstractmethod
+    def aplicar_fuentes(self, estilos: Iterable[DefEstiloTexto]) -> list[str]:
+        """Pone la fuente de la plantilla a los estilos de texto que ya existen. No toca textos."""
 
     @abstractmethod
     def propiedades_capas(self) -> dict[str, DefCapa]:

@@ -71,6 +71,10 @@ class RepositorioConfiguracionYaml(IRepositorioConfiguracion):
             rotulo=self._leer("rotulo.yaml") | {"reserva_columnas_alto": hoja_y.get("hoja", {}).get("reserva_columnas_alto", 8.0)},
             cuadro=self._leer("cuadro.yaml"),
             capas_plantilla=capas_plantilla,
+            estilos_plantilla={
+                n: DefEstiloTexto(n, d["fuente"], float(d.get("altura") or 0.0), float(d.get("factor_ancho") or 1.0))
+                for n, d in (plantilla.get("estilos_texto") or {}).items() if d.get("fuente")
+            },
             reglas=self._reglas(self._leer_opcional("reglas.yaml").get("reglas") or {}),
         )
         self._validar(config)

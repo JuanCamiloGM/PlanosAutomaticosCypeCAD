@@ -40,6 +40,10 @@ class RenderizadorMarcosMatplotlib(IRenderizadorMarcos):
             e.id for e in documento.entidades() if e.caja is None or any(e.caja.se_solapa(z, 0.01) for z in zonas)
         }
         fig = plt.figure(figsize=self._tamano(zonas[0], ancho_px), dpi=self.DPI)
+        # En blanco y negro el fondo enmascarado taparía el texto: se quita solo mientras se dibuja.
+        enmascarados = [(m, m.dxf.bg_fill) for m in doc.modelspace().query("MTEXT") if m.dxf.get("bg_fill", 0)]
+        for m, _ in enmascarados:
+            m.dxf.bg_fill = 0
         try:
             ax = fig.add_axes([0, 0, 1, 1])
             config = Configuration(background_policy=BackgroundPolicy.WHITE, color_policy=ColorPolicy.BLACK)
@@ -61,6 +65,8 @@ class RenderizadorMarcosMatplotlib(IRenderizadorMarcos):
                 imagenes.append(salida.getvalue())
             return imagenes
         finally:
+            for m, valor in enmascarados:
+                m.dxf.bg_fill = valor
             plt.close(fig)
 
     def _tamano(self, zona: Caja, ancho_px: int) -> tuple[float, float]:

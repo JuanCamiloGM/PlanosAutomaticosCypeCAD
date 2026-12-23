@@ -34,6 +34,7 @@ class Configuracion:
     # Capas de la plantilla de dibujo del usuario (EST-0000-PLANTILLA): sus propiedades mandan
     # también sobre las capas que trae CYPE (colores, tipo y grosor de línea).
     capas_plantilla: dict[str, DefCapa] = field(default_factory=dict)
+    estilos_plantilla: dict[str, DefEstiloTexto] = field(default_factory=dict)
     reglas: dict[str, DefRegla] = field(default_factory=dict)  # catálogo de reglas acordadas
 
     def capa(self, nombre: str) -> DefCapa:

@@ -110,7 +110,7 @@ Los agentes no corren solos: el **maestro coordinador** los ejecuta uno por uno.
 
 ## Despiece de vigas
 
-Un piso por hoja, en orden de pórtico; cada fila alineada por el eje de las vigas (viga y cotas
+De corrido por piso y en orden de pórtico (un piso empieza donde termina el anterior); cada fila alineada por el eje de las vigas (viga y cotas
 a la misma altura), separación de 0.3 m entre filas. Si una fila no cabe, se adelanta un pórtico
 del mismo piso. Las vigas metálicas se eliminan siempre de los despieces (no de las plantas).
 El STRETCH (estirar en altura) existe y solo puede alargar líneas verticales de referencia;
