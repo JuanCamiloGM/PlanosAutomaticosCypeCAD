@@ -118,6 +118,9 @@ misma altura, solo la vista YY con sus niveles y barras, la sección arriba y el
 - **Secciones.** CYPE repite la sección en cada piso. Va una por cada armado distinto (barras,
   estribos o medidas). Si solo hay una, va sin título; si hay varias, llevan "Sección B-B" y sus marcas
   de corte. El corte dentro de la zapata solo se usa si ese armado no está en el resto de la columna.
+- **Traslapos.** Un corte en la zona de traslapo muestra barras repetidas (14#5 se ve como 21#5): no va.
+  Se reconoce sumando las barras que CYPE dibuja al lado del alzado; si la suma no da igual a la que
+  escribió CYPE en la sección, no se descarta nada.
 - **Estribos.** Si el alzado tiene varias separaciones, el título lo aclara.
 - **Niveles.** Si el nombre del nivel y su cota no dicen lo mismo, van los dos y el reporte lo avisa: se
   corrige en CYPE, el programa no cambia datos.

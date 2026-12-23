@@ -120,8 +120,8 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
   (`config/catalogos/plantilla.yaml`, extraída de EST-0000-PLANTILLA.dwg). Achurados PorCapa.
 - Columnas en planta con achurado SOLID. La escalera de CYPE se deja.
 - Despiece de columnas (como EST-0377 y EST-0386): solo la vista YY, base a la misma altura, sección
-  arriba y título abajo. Más de una sección solo si CYPE dibuja cortes distintos (cambio de armado o de
-  medida, o corte en un traslapo), con su título y sus marcas de corte. Diga al usuario en cuáles y si los niveles no coinciden
+  arriba y título abajo. Más de una sección solo si cambia el armado o la medida del concreto; nunca un corte en
+  la zona de traslapo (regla del usuario). Si van varias, con su título y sus marcas de corte. Diga al usuario en cuáles y si los niveles no coinciden
   con sus cotas (se corrige en CYPE). La base sobre la zapata todavía no se dibuja.
 - Escaleras: cada una completa, con su título y su tabla. Si CYPE no exportó la escalera y el
   proyecto tiene, dígalo.

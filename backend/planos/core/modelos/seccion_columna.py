@@ -18,3 +18,8 @@ class SeccionColumna:
     y_corte: float
     firma: tuple[str, ...]
     separacion: str  # p. ej. "c/8"
+    firma_sin_traslapo: tuple[str, ...]  # descontando las barras repetidas por el traslapo
+
+    @property
+    def en_traslapo(self) -> bool:
+        return self.firma != self.firma_sin_traslapo

@@ -7,6 +7,8 @@ from planos.core.modelos.config_cype import ConfigCype
 from planos.core.modelos.despiece_columna import DespieceColumna
 from planos.core.modelos.entidad_dibujo import EntidadDibujo
 from planos.core.modelos.seccion_columna import SeccionColumna
+from planos.core.modelos.tramo_barra import TramoBarra
+from planos.core.servicios.calculador_barras_columna import CalculadorBarrasColumna
 from planos.core.tipos.tipo_entidad import TipoEntidad
 
 
@@ -25,6 +27,7 @@ class SeparadorColumnas:
 
     def __init__(self, cype: ConfigCype) -> None:
         self._cype = cype
+        self._barras = CalculadorBarrasColumna(cype)
 
     def separar(self, entidades: list[EntidadDibujo]) -> tuple[list[DespieceColumna], list[str]]:
         # El cuadro de materiales es aparte del despiece (a veces se mete en el recuadro de una columna).
@@ -86,7 +89,7 @@ class SeparadorColumnas:
         cuerpo_xx, cuerpo_yy = self._cuerpo(vista_xx), self._cuerpo(vista_yy)
         if cuerpo_xx is None or cuerpo_yy is None:
             return None, [f"{etiqueta}: no se encontraron las dos vistas del alzado; no se pudo separar"]
-        secciones, fallas = self._secciones(etiqueta, zona_secciones, rotulos, marcas)
+        secciones, fallas = self._secciones(etiqueta, zona_secciones, rotulos, marcas, self._barras.tramos(vista_yy, cuerpo_yy.xmax))
         if fallas:
             return None, fallas
         return DespieceColumna(
@@ -112,7 +115,8 @@ class SeparadorColumnas:
 
     # ------------------------------------------------------------------ secciones
     def _secciones(
-        self, etiqueta: str, ents: list[EntidadDibujo], rotulos: list[EntidadDibujo], marcas: list[EntidadDibujo]
+        self, etiqueta: str, ents: list[EntidadDibujo], rotulos: list[EntidadDibujo], marcas: list[EntidadDibujo],
+        tramos: list[TramoBarra],
     ) -> tuple[list[SeccionColumna], list[str]]:
         """Cada sección tiene su título debajo, y pueden venir en varias columnas de dibujo."""
         titulos = [(m.group(1), e) for e in rotulos if (m := self._SECCION.match(e.texto_plano.strip()))]
@@ -135,11 +139,13 @@ class SeparadorColumnas:
         for letra, titulo in titulos:
             propias = grupos[letra]
             corte = self._marca(letra, marcas)
+            y_corte = Caja.union(e.caja for e in corte).ymax if corte else titulo.caja.ymin
+            firma = self._firma(propias)
             secciones.append(SeccionColumna(
                 letra=letra, ids=tuple(e.id for e in propias), ids_titulo=(titulo.id,),
                 ids_marca=tuple(e.id for e in corte), caja=Caja.union(e.caja for e in propias),
-                y_corte=Caja.union(e.caja for e in corte).ymax if corte else titulo.caja.ymin,
-                firma=self._firma(propias), separacion=self._separacion(propias),
+                y_corte=y_corte, firma=firma, separacion=self._separacion(propias),
+                firma_sin_traslapo=self._barras.sin_traslapo(firma, tramos, y_corte) if corte else firma,
             ))
         montadas = [f"{a.letra} y {b.letra}" for i, a in enumerate(secciones) for b in secciones[i + 1:]
                     if a.caja.se_solapa(b.caja, -self.TOL)]

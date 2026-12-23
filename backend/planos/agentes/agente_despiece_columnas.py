@@ -36,8 +36,11 @@ class AgenteDespieceColumnas(AgenteBase):
             niveles += [n for n in x.despiece.niveles_distintos if n not in niveles]
             distintas = SelectorSeccionesColumna().distintas(x.despiece)
             if len(distintas) > 1:
-                res.agregar(Severidad.INFO, f"{'='.join(x.nombres)}: la sección no es igual en toda la altura (cambio de armado o de medida, o corte en un traslapo); van {len(distintas)}",
+                res.agregar(Severidad.INFO, f"{'='.join(x.nombres)}: la sección no es igual en toda la altura (cambia el armado o la medida); van {len(distintas)}",
                             "; ".join(f"Sección {s.letra}: {', '.join(s.firma)}" for s in distintas))
+            if solapadas := [s.letra for s in distintas if s.en_traslapo]:
+                res.agregar(Severidad.AVISO, f"{'='.join(x.nombres)}: CYPE solo cortó en zona de traslapo; "
+                            f"la sección {', '.join(solapadas)} muestra barras repetidas")
         if niveles:
             res.agregar(Severidad.AVISO, "En el despiece de columnas el nombre del nivel y su cota no coinciden; van los dos. "
                         "Corrija las cotas en CYPE y reexporte", "; ".join(niveles))

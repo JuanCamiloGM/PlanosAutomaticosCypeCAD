@@ -39,6 +39,7 @@ class ConfigCype:
     capa_barras_seccion_columna: str = "PILCPSECC_ARM_LONG_REFERENCIA"
     capa_perfil_seccion_columna: str = "SECC_PERFIL"
     capa_estribos_seccion_columna: str = "ARM_TRANSVERSAL_REFERENCIA"
+    prefijo_barras_columna: str = "ARM_LONGITUDINAL_"  # más el diámetro
     capas_materiales_columna: tuple[str, ...] = (
         "ALZADO_LINEAS_DE_LA_TABLA_DE_COMPUTO_DEL_CUADRO_DE_COLUMNAS",
         "ALZADO_TEXTOS_DE_LA_TABLA_DE_COMPUTO_DEL_CUADRO_DE_COLUMNAS",
