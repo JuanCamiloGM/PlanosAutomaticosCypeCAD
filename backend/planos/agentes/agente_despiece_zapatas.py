@@ -55,10 +55,14 @@ class AgenteDespieceZapatas(AgenteBase):
         etiquetas, ids_etiquetas, extra = self._unir_renglones(textos)
         segundos_renglones = {i for lista in extra.values() for i in lista}
         despiece = [e for e in despiece if e.id not in segundos_renglones]
+        cotas = [e for e in despiece if e.tipo is TipoEntidad.COTA]
+        prolongaciones = [e for e in despiece if e.tipo is TipoEntidad.LINEA and e.capa == cype.capa_cotas_cimentacion] if cotas else []
+        aparte = {e.id for e in cotas + prolongaciones}
         grupos, sin_asignar, problemas = AsignadorPorEtiquetas().asignar(
-            etiquetas, [e for e in despiece if e.tipo is not TipoEntidad.COTA], ids_etiquetas
+            etiquetas, [e for e in despiece if e.id not in aparte], ids_etiquetas
         )
-        sin_asignar += AsignadorCotas().asignar(grupos, [e for e in despiece if e.tipo is TipoEntidad.COTA], despiece)
+        sin_asignar += AsignadorCotas().asignar(grupos, cotas, [e for e in despiece if e.id not in aparte])
+        sin_asignar += AsignadorCotas().asignar_prolongaciones(grupos, prolongaciones, cotas)
         for g in grupos:
             g.ids += extra.get(g.etiqueta, [])
         for p in problemas:

@@ -12,3 +12,4 @@ class PiezaPagina:
     seccion: str
     grupo: str
     ancla: float = 0.0
+    familia: str = ""  # solo se alinean por el ancla los de la misma familia (vigas, columnas...)

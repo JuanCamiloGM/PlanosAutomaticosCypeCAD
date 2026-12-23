@@ -43,12 +43,15 @@ class EmpaquetadorEstantes:
                 if e.grupo != en_fila[0].grupo:
                     break
                 i += 1
-            # Alineación por eje: todos los elementos de la fila con el eje a la misma altura.
-            profundidad = max((e.ancla for e in en_fila), default=0.0)
+            # Alineación por eje: los de la misma familia, con el eje a la misma altura. Dos familias
+            # en una fila (vigas y columnas, columnas y cuadro) no comparten eje: cada una sube al tope.
+            profundidad: dict[str, float] = {}
+            for e in en_fila:
+                profundidad[e.familia] = max(profundidad.get(e.familia, 0.0), e.ancla)
             por_clave = {e.clave: e for e in en_fila}
             for i, u in enumerate(ubicaciones):
                 if u.fila == fila and u.clave in por_clave:
-                    desfase = profundidad - por_clave[u.clave].ancla
+                    desfase = profundidad[por_clave[u.clave].familia] - por_clave[u.clave].ancla
                     ubicaciones[i] = Ubicacion(u.clave, u.x, u.y_sup - desfase, u.fila, desfase)
                     alto_fila = max(alto_fila, desfase + por_clave[u.clave].alto)
             y_sup -= alto_fila + separacion

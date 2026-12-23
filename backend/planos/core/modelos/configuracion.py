@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+from planos.core.modelos.config_columnas import ConfigColumnas
 from planos.core.modelos.config_cype import ConfigCype
 from planos.core.modelos.config_ejes import ConfigEjes
 from planos.core.modelos.config_hoja import ConfigHoja
@@ -24,6 +25,7 @@ class Configuracion:
     zapatas: ConfigZapatas = field(default_factory=ConfigZapatas)
     placa: ConfigPlaca = field(default_factory=ConfigPlaca)
     titulos: ConfigTitulos = field(default_factory=ConfigTitulos)
+    columnas: ConfigColumnas = field(default_factory=ConfigColumnas)
     cype: ConfigCype = field(default_factory=ConfigCype)
     cota_general: str = "50 - 10"
     cota_viguetas: str = "50 - 10 - VIGUETAS"

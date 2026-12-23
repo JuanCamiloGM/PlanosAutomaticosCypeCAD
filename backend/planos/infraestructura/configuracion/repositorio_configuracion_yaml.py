@@ -6,6 +6,7 @@ from dataclasses import fields, replace
 import yaml
 
 from planos.core.contratos.i_repositorio_configuracion import IRepositorioConfiguracion
+from planos.core.modelos.config_columnas import ConfigColumnas
 from planos.core.modelos.config_ejes import ConfigEjes
 from planos.core.modelos.config_hoja import ConfigHoja
 from planos.core.modelos.config_placa import ConfigPlaca
@@ -64,6 +65,7 @@ class RepositorioConfiguracionYaml(IRepositorioConfiguracion):
             zapatas=self._dc(ConfigZapatas, hoja_y.get("zapatas", {})),
             placa=self._dc(ConfigPlaca, hoja_y.get("placa", {})),
             titulos=self._dc(ConfigTitulos, hoja_y.get("titulos", {})),
+            columnas=self._dc(ConfigColumnas, hoja_y.get("columnas", {})),
             cota_general=usos.get("cota_general", "50 - 10"),
             cota_viguetas=usos.get("cota_viguetas", "50 - 10 - VIGUETAS"),
             cota_ejes=usos.get("cota_ejes", "COTA EJES"),

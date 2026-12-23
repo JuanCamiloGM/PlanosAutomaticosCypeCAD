@@ -40,3 +40,12 @@ titulos:
   altura_cimentacion: 0.15
   factor_espaciado: 0.9
   separacion_debajo: 1.0
+
+columnas:
+  # Título "DESPIECE DE COLUMNAS / C1=C2=..." medido en las entregas EST-0377 y EST-0386.
+  estilo: "50-11"
+  altura_titulo: 0.10
+  nombres_por_linea: 6
+  separacion_titulo: 0.35
+  separacion_secciones: 0.45
+  separacion_nombre_nivel: 0.05

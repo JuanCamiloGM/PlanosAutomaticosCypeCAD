@@ -10,8 +10,6 @@ class ReglaContenidoSinUsar(IReglaVerificable):
 
     id = "COM-02"
     CONTENIDOS = {
-        "despiece de columnas": "PILCP_ARM_LONG_REFERENCIA",
-        "despiece de escaleras": "ESC_BARRAS_ARMADURA_LONGITUDINAL",
         "cuadro de cargas a cimentación": "CARGCIM",
     }
 

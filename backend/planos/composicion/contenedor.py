@@ -9,6 +9,8 @@ from planos.agentes.agente_alineador_vigas import AgenteAlineadorVigas
 from planos.agentes.agente_compaginador import AgenteCompaginador
 from planos.agentes.agente_cotas_cimentacion import AgenteCotasCimentacion
 from planos.agentes.agente_cuadro_especificaciones import AgenteCuadroEspecificaciones
+from planos.agentes.agente_despiece_columnas import AgenteDespieceColumnas
+from planos.agentes.agente_despiece_escaleras import AgenteDespieceEscaleras
 from planos.agentes.agente_despiece_vcim import AgenteDespieceVcim
 from planos.agentes.agente_despiece_zapatas import AgenteDespieceZapatas
 from planos.agentes.agente_diagramador_vigas import AgenteDiagramadorVigas
@@ -68,6 +70,10 @@ from planos.core.servicios.reglas.regla_sin_capas_vacias import ReglaSinCapasVac
 from planos.core.servicios.reglas.regla_sin_vigas_metalicas import ReglaSinVigasMetalicas
 from planos.core.servicios.reglas.regla_textos_sin_montar import ReglaTextosSinMontar
 from planos.core.servicios.reglas.regla_titulo_planta import ReglaTituloPlanta
+from planos.core.servicios.reglas.regla_columnas_alineadas import ReglaColumnasAlineadas
+from planos.core.servicios.reglas.regla_columnas_completas import ReglaColumnasCompletas
+from planos.core.servicios.reglas.regla_columnas_con_despiece import ReglaColumnasConDespiece
+from planos.core.servicios.reglas.regla_escaleras_completas import ReglaEscalerasCompletas
 from planos.core.servicios.reglas.regla_contenido_sin_usar import ReglaContenidoSinUsar
 from planos.core.servicios.reglas.regla_despieces_completos import ReglaDespiecesCompletos
 from planos.core.servicios.reglas.regla_hojas_de_vigas_llenas import ReglaHojasDeVigasLlenas
@@ -131,6 +137,8 @@ class Contenedor:
             AgenteTitulos(),
             AgenteDespieceZapatas(),
             AgenteDespieceVcim(),
+            AgenteDespieceColumnas(),
+            AgenteDespieceEscaleras(),
             AgenteDiagramadorVigas(),
             AgenteCuadroEspecificaciones(),
             AgenteCompaginador(),
@@ -231,6 +239,10 @@ class Contenedor:
             ReglaContenidoSinUsar(),
             ReglaCotasDespieceZapata(),
             ReglaDespiecesCompletos(),
+            ReglaColumnasConDespiece(),
+            ReglaColumnasCompletas(),
+            ReglaColumnasAlineadas(),
+            ReglaEscalerasCompletas(),
             ReglaHojasDeVigasLlenas(),
             ReglaSeccionesEnteras(),
             ReglaViguetasFueraDeVigas(geo),

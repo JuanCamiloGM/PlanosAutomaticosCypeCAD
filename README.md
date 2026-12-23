@@ -72,6 +72,8 @@ a correr `instalar.bat` o `python herramientas\instalar_skill.py`).
 | titulos | "PLANTA ESTRUCTURAL / nivel / 1:50" |
 | despiece_zapatas | Separa los despieces de zapata en orden |
 | despiece_vcim | Refleja solo el croquis (columna hacia arriba); avisa si falta |
+| despiece_columnas | Vista YY, sección arriba y título abajo; una sección por cada armado distinto |
+| despiece_escaleras | Detalle completo de cada escalera, sin su recuadro ni la tabla de acero |
 | diagramador_vigas | Pórticos por piso y número; nombre junto al primer eje; elimina siempre las vigas metálicas (solo en despieces, no en plantas) |
 | cuadro_especificaciones | Cuadro desde la memoria; lo que falte queda PENDIENTE |
 | compaginador | Acomoda en hojas (cimentación, plantas, vigas) |
@@ -107,6 +109,23 @@ Los agentes no corren solos: el **maestro coordinador** los ejecuta uno por uno.
 - Los agentes que dependen de uno revertido no se ejecutan, y el reporte dice por qué.
 - Al final, el **revisor maestro** hace la revisión completa (integridad, rótulos, memoria,
   completitud) y se verifica el DWG que guardó AutoCAD.
+
+## Despiece de columnas y escaleras
+
+Las columnas van como en las entregas de EST-0377 y EST-0386: una al lado de la otra, con la base a la
+misma altura, solo la vista YY con sus niveles y barras, la sección arriba y el título abajo.
+
+- **Secciones.** CYPE repite la sección en cada piso. Va una por cada armado distinto (barras,
+  estribos o medidas). Si solo hay una, va sin título; si hay varias, llevan "Sección B-B" y sus marcas
+  de corte. El corte dentro de la zapata solo se usa si ese armado no está en el resto de la columna.
+- **Estribos.** Si el alzado tiene varias separaciones, el título lo aclara.
+- **Niveles.** Si el nombre del nivel y su cota no dicen lo mismo, van los dos y el reporte lo avisa: se
+  corrige en CYPE, el programa no cambia datos.
+- **Varios DWG.** Se elige columna por columna el despiece más reciente.
+- **Otra escala.** Un marco de columnas exportado a otra escala sale en el análisis como decisión.
+- La base sobre la zapata (concreto ciclópeo, terreno) no la exporta CYPE: es un detalle típico pendiente.
+
+De las escaleras se lleva todo el detalle de CYPE. Si CYPE no las exportó, el reporte lo dice.
 
 ## Despiece de vigas
 

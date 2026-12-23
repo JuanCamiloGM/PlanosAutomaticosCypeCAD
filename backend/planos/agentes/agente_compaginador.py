@@ -27,6 +27,8 @@ class AgenteCompaginador(AgenteBase):
         TipoBloque.RESERVA_COLUMNAS: "cimentacion",
         TipoBloque.DESPIECE_ZAPATA: "cimentacion",
         TipoBloque.DESPIECE_VCIM: "cimentacion",
+        TipoBloque.DESPIECE_COLUMNA: "cimentacion",
+        TipoBloque.DESPIECE_ESCALERA: "cimentacion",
         TipoBloque.CUADRO_ESPECIFICACIONES: "cimentacion",
         TipoBloque.PLANTA_PISO: "plantas",
         TipoBloque.DESPIECE_VIGA: "vigas",
@@ -40,6 +42,8 @@ class AgenteCompaginador(AgenteBase):
         ancho_util = h.ancho_papel - 2 * h.margen_marco - 2 * h.margen_interno
         alto_util = h.alto_papel - 2 * h.margen_marco - 2 * h.margen_interno - h.alto_rotulo
         planta = next(iter(ctx.bloques_de(TipoBloque.PLANTA_CIMENTACION)), None)
+        if ctx.bloques_de(TipoBloque.DESPIECE_COLUMNA):
+            planta = None  # ya están las columnas de CYPE: no hay que reservarles espacio
         if planta is not None:
             # El espacio de columnas ocupa lo que queda libre en la hoja de la planta (con un mínimo).
             minimo = float(ctx.configuracion.rotulo.get("reserva_columnas_alto", 8.0))
@@ -54,7 +58,7 @@ class AgenteCompaginador(AgenteBase):
         orden_tipos = list(TipoBloque)
         bloques = sorted(ctx.bloques, key=lambda b: (orden_tipos.index(b.tipo), b.orden))
         piezas = [
-            PiezaPagina(b.id, b.caja.ancho, b.caja.alto, self._seccion(b), b.grupo or b.tipo.value, b.ancla) for b in bloques
+            PiezaPagina(b.id, b.caja.ancho, b.caja.alto, self._seccion(b), b.grupo or b.tipo.value, b.ancla, b.tipo.value) for b in bloques
         ]
         separaciones = {p.seccion: h.separacion_vigas for p in piezas if p.seccion.startswith("vigas")}
         colocaciones = Paginador(EmpaquetadorEstantes()).paginar(

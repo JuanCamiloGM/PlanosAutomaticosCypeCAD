@@ -62,8 +62,14 @@ reglas:
   VIG-04: {titulo: "Las vigas metálicas no van en los despieces", severidad: error, verificacion: automatica, origen: "regla 2026-12-03"}
   VIG-05: {titulo: "Nombre del pórtico junto al primer eje", severidad: aviso, verificacion: visual, origen: "proceso del usuario"}
 
+  # ------------------------------------------------------------------ columnas y escaleras
+  COL-01: {titulo: "Cada columna de la planta de cimentación tiene un despiece, y solo uno", severidad: error, verificacion: automatica, origen: "comparación con la entrega de EST-0398: faltaban las columnas"}
+  COL-02: {titulo: "Despiece de columna entero: vista YY, barras, niveles y una sección por cada armado distinto", severidad: error, verificacion: automatica, origen: "entregas EST-0377, EST-0381 y EST-0386"}
+  COL-03: {titulo: "Las columnas de una fila arrancan a la misma altura", severidad: error, verificacion: automatica, origen: "entregas EST-0377 y EST-0386"}
+  ESC-01: {titulo: "Cada escalera que exportó CYPE está entera en el plano", severidad: error, verificacion: automatica, origen: "comparación con la entrega de EST-0398"}
+
   # ------------------------------------------------------------------ memoria y completitud
   COM-01: {titulo: "Todos los despieces de zapata que exportó CYPE están en el plano", severidad: error, verificacion: automatica, origen: "error encontrado en EST-0398: faltaban C1 a C12"}
-  COM-02: {titulo: "Se avisa del contenido de CYPE que no se llevó al plano (columnas, escaleras, cargas)", severidad: aviso, verificacion: automatica, origen: "error encontrado en EST-0398: el reporte no lo decía"}
+  COM-02: {titulo: "Se avisa del contenido de CYPE que no se llevó al plano (p. ej. cargas a cimentación)", severidad: aviso, verificacion: automatica, origen: "error encontrado en EST-0398: el reporte no lo decía"}
   MEM-01: {titulo: "Cuadro de especificaciones igual a la memoria; lo que falte queda PENDIENTE y en el reporte", severidad: aviso, verificacion: automatica, origen: "decisión 2026-12-01"}
   GEN-01: {titulo: "Si falta un insumo, la corrida sigue y el reporte lo dice", severidad: aviso, verificacion: visual, origen: "decisión 2026-12-01"}

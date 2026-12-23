@@ -24,3 +24,10 @@ def test_fila_alineada_por_eje_de_viga():
     assert u["A"].fila == u["B"].fila == 0
     assert abs((u["A"].y_sup - 1.0) - (u["B"].y_sup - 2.5)) < 1e-9
     assert u["A"].desfase == 1.5 and u["B"].desfase == 0.0
+
+
+def test_el_cuadro_junto_a_columnas_queda_arriba_y_no_en_la_base():
+    # Error encontrado: el cuadro se colgaba de la base de las columnas y tapaba el rótulo.
+    e = [Elemento("C1", 5, 20, "columnas", 18.0, "columna"), Elemento("cuadro", 5, 9, "cuadro", 0.0, "cuadro")]
+    u = {x.clave: x for x in EmpaquetadorEstantes().empaquetar(e, 20, 0.3)}
+    assert u["cuadro"].fila == 0 and u["cuadro"].desfase == 0.0

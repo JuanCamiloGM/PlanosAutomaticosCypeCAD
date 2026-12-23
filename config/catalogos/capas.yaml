@@ -109,8 +109,8 @@ capas:
     tipo_linea: Continuous
     grosor: null
     origen: existente
-    agentes: []
-    uso: Notas generales que no pertenecen a otra capa.
+    agentes: [despiece_columnas]
+    uso: Título de cada despiece de columnas y notas generales que no pertenecen a otra capa.
 
   MALLAS DE REF:
     color: 170

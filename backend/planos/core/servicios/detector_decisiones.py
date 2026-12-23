@@ -20,7 +20,7 @@ class DetectorDecisiones:
 
     TIPOS_ESCALA = (
         TipoMarco.PLANTA_CIMENTACION, TipoMarco.PLANTA_VCIM, TipoMarco.DESPIECE_VCIM,
-        TipoMarco.PLANTA_PISO, TipoMarco.DESPIECE_VIGAS,
+        TipoMarco.PLANTA_PISO, TipoMarco.DESPIECE_VIGAS, TipoMarco.COLUMNAS,
     )
 
     CAPA_TABLA_LOSA = "TAB_CAR_LOSA"

@@ -10,6 +10,7 @@ class ConfigCype:
     prefijos_mobiliario: tuple[str, ...] = ("TAB_",)
     capa_contorno_zapata: str = "ZAP_CONTORNO"
     capa_columna: str = "COLUMNA_DE_HORMIGON"
+    capa_cotas_cimentacion: str = "CIM_COTAS"
     capa_nombre_columna: str = "COLUMNA_REF"
     capa_referencia_cimentacion: str = "CIM_REFEREN"
     capas_vigas_planta: tuple[str, ...] = ("VIG_CARAS", "VIG_DIM_VIGAS", "VIG_REF_PORTICOS")
@@ -25,7 +26,32 @@ class ConfigCype:
     prefijos_despiece_cimentacion: tuple[str, ...] = ("CIM_",)
     capas_cuadro_cargas: tuple[str, ...] = ("CARGCIM", "SEC_SECCION")
     prefijos_planta_cimentacion: tuple[str, ...] = ("ZAP_", "VIG_", "COLUMNA_")
+    # Despiece de columnas (un recuadro por columna).
+    capa_recuadro_columna: str = "ALZADO_LINEAS_DE_LA_TABLA_DE_DESPIECE"
+    capa_titulo_columna: str = "ALZADO_TITULO_DE_LA_TABLA_DE_DESPIECE"
+    capa_titulos_alzado_columna: str = "ALZADO_TITULOS_DE_LOS_ALZADOS_DE_LAS_COLUMNAS"
+    capa_marcas_corte_columna: str = "ALZADO_SEGMENTOS_DE_CORTE_DE_SECCIONES"
+    capa_nombres_nivel_columna: str = "ALZADO_NOMBRES_DE_LAS_PLANTAS"
+    capas_cotas_nivel_columna: tuple[str, ...] = ("ALZADO_COTAS_DE_LAS_PLANTAS", "ALZADO_COTAS_DE_LAS_LOSAS")
+    capas_cuerpo_columna: tuple[str, ...] = ("ALZADO_COLUMNA_DE_HORMIGON", "ALZADO_COLUMNA_METALICA")
+    prefijos_seccion_columna: tuple[str, ...] = ("PILCPSECC_", "SECC_")
+    capas_contorno_seccion_columna: tuple[str, ...] = ("SECC_HORMIGON", "SECC_METALICA")
+    capa_barras_seccion_columna: str = "PILCPSECC_ARM_LONG_REFERENCIA"
+    capa_perfil_seccion_columna: str = "SECC_PERFIL"
+    capa_estribos_seccion_columna: str = "ARM_TRANSVERSAL_REFERENCIA"
+    capas_materiales_columna: tuple[str, ...] = (
+        "ALZADO_LINEAS_DE_LA_TABLA_DE_COMPUTO_DEL_CUADRO_DE_COLUMNAS",
+        "ALZADO_TEXTOS_DE_LA_TABLA_DE_COMPUTO_DEL_CUADRO_DE_COLUMNAS",
+    )
+    # Despiece de escaleras.
+    prefijo_escalera: str = "ESC_"
+    capa_recuadro_escalera: str = "ESC_RECUADRO_DEL_DETALLE"
+    capa_titulo_escalera: str = "ESC_TITULO_DEL_RECUADRO"
     extra: dict[str, str] = field(default_factory=dict)
 
     def es_mobiliario(self, capa: str) -> bool:
         return capa in self.capas_mobiliario or capa.startswith(self.prefijos_mobiliario)
+
+    def es_alzado_columna(self, capa: str) -> bool:
+        """Capas que solo existen en el despiece de una columna (recuadro, título, niveles, alzado)."""
+        return capa.startswith("ALZADO_")

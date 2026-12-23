@@ -108,7 +108,7 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
 - `integridad_ok` true y ningún `critico`. Agentes `revertidos` por el maestro: diga cuál y por qué.
 - Hojas: cimentación primero (planta con zapatas achuradas, vigas V-0xx copiadas, cotas en
   todas las direcciones; despieces de zapata en orden ascendente; despiece de VCIM con el
-  croquis reflejado y la columna hacia arriba), luego plantas por nivel ascendente lado a lado,
+  croquis reflejado y la columna hacia arriba; columnas y escaleras), luego plantas por nivel ascendente lado a lado,
   luego vigas. Cada planta con título "PLANTA ESTRUCTURAL / nivel / 1:50" del mismo estilo.
 - Ejes: en las líneas de columnas, nombres arriba/abajo/izquierda/derecha, numeración como la
   pidió el usuario, prima (1') si dos ejes están a menos de 1 m, cotas entre ejes.
@@ -119,6 +119,12 @@ del proyecto. La salida final del programa queda en `<proyecto>\PLANOS-IA\<fecha
 - Aspecto: capas, colores, tipos de línea y estilos salen de la plantilla del usuario
   (`config/catalogos/plantilla.yaml`, extraída de EST-0000-PLANTILLA.dwg). Achurados PorCapa.
 - Columnas en planta con achurado SOLID. La escalera de CYPE se deja.
+- Despiece de columnas (como EST-0377 y EST-0386): solo la vista YY, base a la misma altura, sección
+  arriba y título abajo. Más de una sección solo si CYPE dibuja cortes distintos (cambio de armado o de
+  medida, o corte en un traslapo), con su título y sus marcas de corte. Diga al usuario en cuáles y si los niveles no coinciden
+  con sus cotas (se corrige en CYPE). La base sobre la zapata todavía no se dibuja.
+- Escaleras: cada una completa, con su título y su tabla. Si CYPE no exportó la escalera y el
+  proyecto tiene, dígalo.
 - Despiece de vigas: de corrido por piso y número (sin hojas a medio llenar), orden de pórtico, filas alineadas por el eje de la
   viga y además igualadas en altura (STRETCH de las líneas de referencia: burbujas de ejes y
   cotas a la misma altura en toda la fila), ~0.3 m entre filas, nombre del pórtico junto al
